@@ -1322,6 +1322,63 @@ button.popt:active{transform:scale(.97)}
 .wq{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding-bottom:10px}
 .wq .chip{min-height:34px}
 
+/* ================= v2.5 round 5 ================= */
+/* + with the lime accent */
+.tabbar.pill .tplus span{box-shadow:3px 3px 0 var(--lime),inset 0 1px 0 rgba(255,255,255,.5)}
+.tabbar.pill .tplus:active span{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--lime),inset 0 1px 0 rgba(255,255,255,.5)}
+/* home header without the feed label / sort */
+.scr.imm.story{--hd:60px}
+/* chat replies */
+.mw{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;flex-shrink:0;transition:transform 160ms ease;touch-action:pan-y;-webkit-user-select:none;user-select:none;position:relative}
+.mw.me{align-items:flex-end}
+.mw:before{content:'↩';position:absolute;left:-30px;top:50%;transform:translateY(-50%);opacity:0;font-size:18px;color:var(--brand);transition:opacity 120ms}
+.mw.arm:before{opacity:1}
+.mw.hold>*:not(.mquote){filter:brightness(.92)}
+.mw.flash>*:not(.mquote){animation:mflash 1.2s ease}
+@keyframes mflash{0%,40%{box-shadow:0 0 0 3px var(--lime)}100%{box-shadow:0 0 0 0 transparent}}
+.mw .gm{max-width:100%}
+.mquote{display:flex;flex-direction:column;gap:1px;max-width:72%;margin:0 0 -6px;padding:7px 12px 12px;border-radius:16px 16px 6px 16px;background:var(--surface);border-left:3px solid var(--brand);text-align:left;font-size:12.5px;line-height:1.35;color:var(--ink2);opacity:.9}
+.mquote.me{border-left:0;border-right:3px solid var(--lime);border-radius:16px 16px 16px 6px;background:var(--info)}
+.mw:not(.me) .mquote{margin-left:34px}
+.mquote b{font-weight:800;color:var(--ink);font-size:12px}
+.mquote span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rplbar{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 14px;border-top:1px solid var(--divider);background:var(--canvas);flex:none}
+.rplbar .ri{font-size:18px;color:var(--brand)}
+.rplbar .rt{flex:1;min-width:0;display:flex;flex-direction:column;border-left:3px solid var(--brand);padding-left:10px}
+.rplbar .rt b{font:700 13px/1.3 var(--f-b)}.rplbar .rt small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rplbar .rx{width:36px;height:36px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;flex:none}
+.rplbar+.dmin{border-top:0}
+/* roomy comment box */
+.cbar.exp .asbtn{display:none}
+.cbar.exp .cin{flex-wrap:wrap;justify-content:flex-end;align-items:center;border-radius:20px;padding:10px 6px 4px 14px}
+.cbar.exp .cin textarea{flex-basis:100%;max-height:200px;padding:0 8px 6px 0;line-height:1.5;overflow-y:auto}
+.cbar.exp .cin button{width:36px;height:36px}
+.ccnt{font:700 11px/1 var(--f-n);color:var(--muted);margin-right:auto;padding-left:2px}
+.ccnt:empty{display:none}
+.cbar.exp .ccnt{order:-1}
+/* text posts on a background */
+.tpost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px 26px;text-align:center}
+.tpost.line{box-shadow:inset 0 0 0 1px var(--border)}
+.tpost p{margin:0;white-space:pre-wrap;word-break:break-word;font:800 22px/1.4 var(--f-d)}
+.tpost p.xl{font-size:34px;line-height:1.3}.tpost p.l{font-size:27px}.tpost p.m{font-size:21px}.tpost p.s{font:600 17px/1.55 var(--f-b);text-align:left}
+.pd-media .tpost{position:relative;min-height:320px;border-radius:20px}
+.tstage textarea.bgon{color:var(--tfg,#fff);background:var(--tbg)!important;font:800 26px/1.4 var(--f-d);text-align:center;padding-top:60px}
+.tstage textarea.bgon::placeholder{color:currentColor;opacity:.6}
+.tdots .dots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.tdots .dots button{flex:none;width:32px;height:32px;border-radius:10px;box-shadow:0 0 0 1px var(--border)}
+.tdots .dots button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--brand)}
+/* full-size viewer */
+.pv.viewer{z-index:55!important;background:#000;color:#fff;padding-top:var(--st)}
+.vwr-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;flex:none}
+.vwr-top b{font:700 15px/1.2 var(--f-d)}
+.vwr-top .vx{background:rgba(255,255,255,.14);color:#fff}
+.vwr{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;scrollbar-width:none}
+.vwr img{max-width:100%;max-height:100%;object-fit:contain;transition:none}
+.vwr img.z{max-width:none;max-height:none;width:240%;align-self:flex-start}
+.vwr-cap{padding:12px 18px;font:600 15px/1.45 var(--f-b);flex:none}
+.vwr-hint{margin:0;padding:4px 0 calc(var(--sb) + 12px);text-align:center;font-size:12px;opacity:.55;flex:none}
+.pd-media[data-act]{cursor:zoom-in}
+
 </style>
 </head>
 <body>
@@ -1576,7 +1633,7 @@ function pvoiceHTML(it){const v=it.voice,f=fx(v.filter);
 function frameHTML(it,o={}){
  const src=srcOf(it); let m='';
  if(it.kind==='photo') m=`<img class="blur" src="${src}" alt=""><img class="ph" src="${src}" alt="" style="${pfx(it.pf).css?'filter:'+pfx(it.pf).css:''}">${frameDeco(it)}${it.voice?pvoiceHTML(it):''}`;
- else if(it.kind==='text'){const b=BG[it.bg??1];m=`<div class="vbg" style="background:${b.bg}"><span class="deco" style="background:${b.d}"></span><span class="deco2" style="background:${b.d2}"></span></div><div class="tcard"><p>${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`;}
+ else if(it.kind==='text'&&it.tb!=null){m=tpostHTML(it)}else if(it.kind==='text'){const b=BG[it.bg??1];m=`<div class="vbg" style="background:${b.bg}"><span class="deco" style="background:${b.d}"></span><span class="deco2" style="background:${b.d2}"></span></div><div class="tcard"><p>${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`;}
  else if(it.kind==='gif') m=`<img class="blur" src="${src}" alt=""><img class="gf" src="${src}" alt="GIF"><span class="gifb">GIF</span>`;
  else if(it.kind==='voice'){const f=fx(it.filter), b=BG[it.bg||0];
   m=`<div class="vbg" style="background:${b.bg}"><span class="deco" style="background:${b.d}"></span><span class="deco2" style="background:${b.d2}"></span></div>
@@ -1671,7 +1728,7 @@ function bubbleHTML(){
  </div>
  <p class="pad cap" style="margin-top:10px">โพสต์ที่ติดสถานที่จะขึ้นที่นี่ 72 ชม. ไม่มีการแชร์ตำแหน่งของคุณ</p>`;
 }
-function thumbStyle(it){const s=srcOf(it);return it.kind==='voice'||it.kind==='text'?`background:${BG[it.bg||0].bg}`:`background-image:url('${s}')`}
+function thumbStyle(it){const s=srcOf(it);if(it.kind==='text'&&it.tb!=null)return `background:${TBGS[it.tb].bg}`;return it.kind==='voice'||it.kind==='text'?`background:${BG[it.bg||0].bg}`:`background-image:url('${s}')`}
 function renderNotif(){
  const list=[...S.notifs].sort((a,b)=>b.at-a.at);
  app.innerHTML=`<div class="scr"><div class="hdr"><div class="hdr-row"><button class="iconbtn" data-act="notifBack" aria-label="กลับ">${I('back')}</button><div class="uni">แจ้งเตือน</div></div></div>
@@ -2208,9 +2265,9 @@ function renderComposer(){
     <div class="cap" style="text-align:left;margin-top:4px">หรือใช้รูปตัวอย่าง</div><div class="grid">${['../img/samyan.jpg','../img/library.jpg','../img/sala.jpg','../img/av/concert.jpg','../img/av/sneakers.jpg','../img/arts-library.jpg'].map(s=>`<button style="background-image:url('${s}')" data-act="sample" data-arg="${s}"></button>`).join('')}</div></div>`;
    shut=`<div class="shut"><button class="side" data-act="gallery" aria-label="คลังภาพ">${I('img')}</button><button class="shutter" data-act="snap" aria-label="ถ่าย"><i></i></button><button class="side" data-act="flip" aria-label="สลับกล้อง">${I('flip')}</button></div>`;
   } else if(C.mode==='text'){
-   light=true; const sh=(C.txt||'').length<=90, tb=C.tbg!=null?BG[C.tbg]:null, v=C.media&&C.media.kind==='text'&&C.media.voice;
-   stage=`<div class="tstage"><textarea id="ttx" class="${tb&&sh?'bgon':''}" style="${tb?'--tbg:'+tb.bg:''}" maxlength="600" placeholder="คิดอะไรอยู่? บ่น ถาม หรือขอความช่วยเหลือก็ได้">${esc(C.txt||'')}</textarea>
-    <div class="tdots"><span>พื้นหลัง (ข้อความสั้น)</span><div class="dots"><button class="${C.tbg==null?'on':''}" style="background:#fff" data-act="setTbg" data-arg="" aria-label="ไม่มีพื้นหลัง"></button>${BG.map((b,k)=>`<button class="${C.tbg===k?'on':''}" style="background:${b.bg}" data-act="setTbg" data-arg="${k}" aria-label="พื้นหลัง ${k+1}"></button>`).join('')}</div></div>
+   light=true; const sh=(C.txt||'').length<=180, tb=C.tbg!=null?TBGS[C.tbg]:null, v=C.media&&C.media.kind==='text'&&C.media.voice;
+   stage=`<div class="tstage"><textarea id="ttx" class="${tb&&sh?'bgon':''}" style="${tb?'--tbg:'+tb.bg+';--tfg:'+tb.fg:''}" maxlength="600" placeholder="คิดอะไรอยู่? บ่น ถาม หรือขอความช่วยเหลือก็ได้">${esc(C.txt||'')}</textarea>
+    <div class="tdots"><span style="white-space:nowrap">พื้นหลัง</span><div class="dots"><button class="${C.tbg==null?'on':''}" style="background:#fff" data-act="setTbg" data-arg="" aria-label="ไม่มีพื้นหลัง"></button>${TBGS.map((b,k)=>`<button class="${C.tbg===k?'on':''}" style="background:${b.bg}" data-act="setTbg" data-arg="${k}" aria-label="พื้นหลัง ${k+1}"></button>`).join('')}</div></div>
     ${v?`<div class="tvc">${I('mic','sm')}<b>เสียง ${mmss(Math.round(v.dur||0))}</b><span>${fx(v.filter).e} ${fx(v.filter).n}</span><button class="chip" data-act="rmVoiceT">${I('trash','xs')} ลบ</button></div>${v.text?`<p class="cap" style="margin:0">ถอดเสียง: ${esc(v.text)}</p>`:''}`:''}</div>`;
    shut=`<div class="tbar"><button class="btn soft sm" data-act="addVoiceT">${I('mic','sm')} ${v?'อัดเสียงใหม่':'เพิ่มเสียง'}</button><button class="btn primary sm" data-act="textNext">ถัดไป</button></div>`;
   } else if(C.mode==='voice'){
@@ -2224,11 +2281,11 @@ function renderComposer(){
    stage=`<div style="position:absolute;inset:0;overflow:auto;padding:68px 12px 12px;background:var(--surface)"><input id="gq" placeholder="ค้นหา GIF" value="${esc(C.gq||'')}" style="width:100%;height:46px;border-radius:999px;border:1px solid var(--border);background:#fff;padding:0 18px;margin-bottom:10px;outline:0">
     <div class="grid g">${g.map(x=>`<button style="background-image:url('../img/gif/${x[0]}.gif')" data-act="pickGif" data-arg="../img/gif/${x[0]}.gif" aria-label="GIF ${x[0]}"></button>`).join('')}</div><p class="cap">GIF จากผู้ให้บริการ เปิดตัวกรองเนื้อหาปลอดภัย</p></div>`;
   }
-  const modes=reply?'':`<div class="modes"><span class="mpill"></span>${(LAYOUT==='feed'?[['text','ข้อความ']]:[]).concat([['photo','รูป'],['voice','เสียง']]).map(([m,l])=>`<button class="${C.mode===m?'on':''}" data-act="cmode" data-arg="${m}">${l}</button>`).join('')}</div>`;
+  const modes=reply?'':`<div class="modes"><span class="mpill"></span>${[['photo','รูป'],['voice','เสียง'],['text','ข้อความ']].map(([m,l])=>`<button class="${C.mode===m?'on':''}" data-act="cmode" data-arg="${m}">${l}</button>`).join('')}</div>`;
   el.innerHTML=`<div class="cmp-stage ${light?'lightst':''} ${C.swap?'swap':''}">${stage}<div class="cmp-top"><button class="iconbtn w" data-act="closeCmp" aria-label="ปิด">${I('x')}</button>${topChip}</div></div><div class="cmp-bot">${C.mode==='gif'?'':shut}${modes}</div>`;
   C.swap=false; placePill(el,C.pillFrom); C.pillFrom=null;
   if(C.mode==='photo')startCam(); else stopCam();
-  const tt=$('#ttx',el); tt&&tt.addEventListener('input',e=>{C.txt=e.target.value;e.target.classList.toggle('bgon',C.tbg!=null&&C.txt.length<=90)});
+  const tt=$('#ttx',el); tt&&tt.addEventListener('input',e=>{C.txt=e.target.value;e.target.classList.toggle('bgon',C.tbg!=null&&C.txt.length<=180)});
   const gq=$('#gq',el); gq&&gq.addEventListener('input',e=>{C.gq=e.target.value;const pos=e.target.selectionStart;renderComposer();const n=$('#gq',C.el);n.focus();n.setSelectionRange(pos,pos)});
   return;
  }
@@ -2249,7 +2306,7 @@ function renderComposer(){
  const fr=$('.fr',el); if(C.media.kind==='voice'){$('.vwrap',fr).style.right='20px';activate(fr,{loop:true})}else if(C.media.voice)activate(fr,{loop:true});
  bindStickers($('#edstage',el));
 }
-function draftItem(){const m=C.media;return{id:'draft',kind:m.kind,src:m.src,dur:m.dur,text:m.text,bg:C.bg,filter:C.filter,stickers:C.stickers,voice:m.voice||null,capTop:C.capTop,pf:C.pf,frame:C.frame,at:Date.now()}}
+function draftItem(){const m=C.media;return{id:'draft',kind:m.kind,src:m.src,dur:m.dur,text:m.text,bg:C.bg,tb:C.tb??null,filter:C.filter,stickers:C.stickers,voice:m.voice||null,capTop:C.capTop,pf:C.pf,frame:C.frame,at:Date.now()}}
 /* photo + voice: talk over the picture; the transcript becomes a 2-line caption */
 function pvFx(){const v=C.vraw,out=applyFx(v.pcm,v.sr,fx(C.filter)),blob=wavBlob(out,v.sr);if(C.media.voice&&C.media.voice.src)URL.revokeObjectURL(C.media.voice.src);
  C.media.voice={src:URL.createObjectURL(blob),dur:out.length/v.sr,blob,text:v.text,noSR:v.noSR,filter:C.filter}}
@@ -2347,7 +2404,7 @@ async function doPost(){
  if(m.kind==='voice'||(m.kind==='photo'&&m.src.startsWith('data:'))){key=uid('m');const data=m.kind==='voice'?await blobToData(m.blob):m.src;MEM[key]=data;await idb.put(key,data);src=null}
  if(m.voice){const vk=uid('m'),d=await blobToData(m.voice.blob);MEM[vk]=d;await idb.put(vk,d);voice={key:vk,dur:m.voice.dur,text:m.voice.text||'',filter:m.voice.filter}}
  const as=myProf()?{n:S.me.prof.name,img:S.me.prof.img}:null;
- const p={id:uid('p'),by:'me',kind:m.kind,src,key,dur:m.dur,text:m.text||'',bg:C.bg,filter:m.kind==='voice'?C.filter:null,stickers:C.stickers,place:C.place,loc:C.loc||null,showId:C.showId?meLabel():null,prompt:C.stickers.some(s=>s.t==='prompt'),ate:0,ated:false,same:0,samed:false,sf:{},sy:{},pf:C.pf,frame:C.frame,as,voice,capTop:C.capTop,replies:[],at:Date.now()};
+ const p={id:uid('p'),by:'me',kind:m.kind,src,key,dur:m.dur,text:m.text||'',bg:C.bg,tb:C.tb??null,filter:m.kind==='voice'?C.filter:null,stickers:C.stickers,place:C.place,loc:C.loc||null,showId:C.showId?meLabel():null,prompt:C.stickers.some(s=>s.t==='prompt'),ate:0,ated:false,same:0,samed:false,sf:{},sy:{},pf:C.pf,frame:C.frame,as,voice,capTop:C.capTop,replies:[],at:Date.now()};
  S.posts.unshift(p); const first=!S.log.some(l=>l.e==='post_created');
  log('post_created',{pf:p.pf,frame:p.frame,emo:p.stickers.filter(x=>x.t==='emo').length,kind:p.kind,filter:p.filter||(voice&&voice.filter),as_me:!!p.as,photo_voice:!!voice,place:!!p.place,prompt:p.prompt,show_id:!!p.showId,has_transcript:!!p.text,first,secs_since_start:Math.round((Date.now()-S.t0)/1000)});
  closeComposerRaw(); if(SV){SV.el.remove();SV=null} S.tab='home'; S.view='uni'; S.sort='hot'; save(); render(); $('#feed').scrollTop=0;
@@ -2879,7 +2936,7 @@ function renderPostDetail(){
  el.innerHTML=`<div class="pvh"><button class="iconbtn" data-act="closeStack" aria-label="กลับ">${I('back')}</button><b>โพสต์</b><button class="iconbtn sm0" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div>
  <div class="pd-body">
   <div class="pd-auth"><button class="sauth" data-act="profile" data-arg="${p.by}" style="display:flex;border-radius:50%" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div class="t"><button class="sname" data-act="profile" data-arg="${p.by}">${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</button><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div></div>
-  ${p.kind==='text'?`<div class="fbt" style="margin:0 16px">${esc(p.text)}</div>`:`<div class="pd-media">${frameHTML(p)}</div>`}
+  ${p.kind==='text'&&p.tb==null?`<div class="fbt" style="margin:0 16px">${esc(p.text)}</div>`:`<div class="pd-media" ${p.kind==='photo'?`data-act="viewPostImg" data-arg="${p.id}" aria-label="ดูรูปเต็ม"`:''}>${frameHTML(p)}</div>`}
   <div class="pd-acts">${ateBtn(p)}<button class="rb" data-act="pdComments" aria-label="คอมเมนต์"><span class="o">${I('bubble')}</span>${n}</button>${shareBtn(p)}</div>
   ${chips?`<div class="pd-chips">${chips}</div>`:''}
   <div class="pd-ch" id="pdc"><h2 class="h2">คอมเมนต์ ${n}</h2>${n>1?`<div class="seg"><button class="${SV.lsort==='old'?'on':''}" data-act="cmtSort" data-arg="old">ตามเวลา</button><button class="${SV.lsort==='top'?'on':''}" data-act="cmtSort" data-arg="top">เด่น</button></div>`:''}</div>
@@ -3847,6 +3904,93 @@ function dtSetTime(which,k,v,repaint=true){const t=which==='s'?CA.ts:CA.te,d=new
   CA.open=null;log('activity_time_quick',{k});paintDT()},
  caCreate(){if(CA&&CA.timed){if(CA.te<=CA.ts){toast('เวลาจบต้องอยู่หลังเวลาเริ่ม');return}if(CA.te<=Date.now()){toast('ช่วงเวลานี้ผ่านไปแล้ว');return}}caCreate()},
 });}
+
+
+/* ================= v2.5 round 5 (28 Nov): chat replies, clean home header, roomy comment box, text posts with backgrounds, full-size images ================= */
+
+/* ---------- 2 · home header: just the university and the bell (feed stays on Hot) ---------- */
+function hdrHTML(){return `<div class="hdr"><div class="hdr-row"><div class="uni">จุฬาฯ ${VERIFIED}</div><div style="display:flex;gap:8px">${bellBtn()}</div></div></div>`}
+
+/* ---------- 1 · reply to a chat message: swipe right or long-press; the quote jumps back to the original ---------- */
+const RPL={};                                   /* chat key -> message being replied to */
+const ckey=tg=>tg.dm?'dm:'+tg.dm:'gc:'+tg.gc;
+const chatMsgs=tg=>tg.dm?((S.dm[tg.dm]||{}).msgs||[]):((S.gc[tg.gc]||{}).msgs||[]);
+function ensureIds(ms){let ch=false;ms.forEach(m=>{if(!m.id&&!m.sys){m.id=uid('m');ch=true}});if(ch)save()}
+function quoteHTML(m){if(!m.re)return '';const who=m.re.by==='me'?'คุณ':userOf(m.re.by).n;
+ return `<button class="mquote ${m.by==='me'?'me':''}" data-act="jumpMsg" data-arg="${m.re.id}"><b>↩ ${esc(who)}</b><span>${esc(m.re.prev||'')}</span></button>`}
+function wrapMsg(m,html){if(m.sys||m.typing)return html;return `<div class="mw ${m.by==='me'?'me':''}" data-mid="${m.id}">${quoteHTML(m)}${html}</div>`}
+function dmBody(by){const t=S.dm[by]||{msgs:[]},a=userAv(by);ensureIds(t.msgs);
+ return (t.msgs.length?`<div class="dmtime">${ago(t.msgs[0].at)}</div>`:`<div class="dm-empty">${avHTML(a)}<b>${a.n}</b><span>เริ่มแชทกับ ${a.n}<br>ข้อความเห็นกันแค่สองคน</span></div>`)
+  +t.msgs.map(m=>wrapMsg(m,msgHTML(m))).join('')+(DMT[by]&&DMT[by].typing?`<div class="msg typing">กำลังพิมพ์…</div>`:'')}
+function gcBody(id){const g=S.gc[id];const ms=g.msgs;const T=GCT[id];ensureIds(ms);
+ return `<div class="dmtime">${ago(ms.length?ms[0].at:g.at)}</div>`+ms.map((m,i)=>wrapMsg(m,gmsgHTML(m,ms[i-1]))).join('')
+  +(T&&T.typing?`<div class="gm first"><span class="gav2">${avHTML(userAv(T.typing),'sm')}</span><div class="gmc"><b class="gn">${userAv(T.typing).n}</b><div class="msg typing">กำลังพิมพ์…</div></div></div>`:'')}
+function rplStrip(el,tg){const f=$('.dmin',el);if(!f)return;let s=$('.rplbar',el);const r=RPL[ckey(tg)];
+ if(!r){s&&s.remove();return}
+ const who=r.by==='me'?'ตัวเอง':userOf(r.by).n;const h=`<span class="ri">↩</span><span class="rt"><b>ตอบกลับ ${esc(who)}</b><small>${esc(mprev(r))}</small></span><button type="button" class="rx" aria-label="ยกเลิกการตอบกลับ">${I('x','sm')}</button>`;
+ if(!s){s=document.createElement('div');s.className='rplbar';f.before(s)}s.innerHTML=h;$('.rx',s).onclick=()=>{delete RPL[ckey(tg)];rplStrip(el,tg)}}
+function startReply(el,tg,mid){const m=chatMsgs(tg).find(x=>x.id===mid);if(!m||m.sys)return;RPL[ckey(tg)]=m;rplStrip(el,tg);
+ const i=$('.dmin input',el);i&&i.focus();if(navigator.vibrate)navigator.vibrate(12);log('chat_reply_started',{where:tg.dm?'dm':'group'})}
+function bindReplies(el,tg){const b=$('.dmb',el);if(!b||b.dataset.rb)return;b.dataset.rb=1;let s=null;
+ b.addEventListener('pointerdown',e=>{const w=e.target.closest('[data-mid]');if(!w)return;s={w,x:e.clientX,y:e.clientY,t:setTimeout(()=>{if(s){startReply(el,tg,s.w.dataset.mid);s.w.classList.add('hold');setTimeout(()=>w.classList.remove('hold'),300);s=null}},480)}});
+ b.addEventListener('pointermove',e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){clearTimeout(s.t);s.w.style.transform='';s=null;return}
+  if(dx>6){clearTimeout(s.t);s.w.style.transform=`translateX(${Math.min(dx,70)}px)`;s.w.classList.toggle('arm',dx>50)}});
+ const end=()=>{if(!s)return;clearTimeout(s.t);const w=s.w,arm=w.classList.contains('arm');w.style.transform='';w.classList.remove('arm');if(arm)startReply(el,tg,w.dataset.mid);s=null};
+ b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+ b.addEventListener('contextmenu',e=>{const w=e.target.closest('[data-mid]');if(w){e.preventDefault()}})}
+{const _chatBar=chatBar;chatBar=function(el,tg){_chatBar(el,tg);bindReplies(el,tg);rplStrip(el,tg);
+ if(!S.rplTip){S.rplTip=1;save();setTimeout(()=>toast('ปัดข้อความไปทางขวา หรือกดค้าง เพื่อตอบกลับข้อความนั้น'),700)}}}
+{const _send=chatSend;chatSend=function(tg,m){const r=RPL[ckey(tg)];if(r){m=Object.assign({},m,{re:{id:r.id,by:r.by,prev:mprev(r).slice(0,80)}});delete RPL[ckey(tg)];
+  const el=PV.find(e=>tg.dm?e.dataset.dm===tg.dm:e.dataset.gc===tg.gc);el&&rplStrip(el,tg);log('chat_reply_sent',{where:tg.dm?'dm':'group',type:msgType(m)})}
+ _send(tg,m)}}
+
+/* ---------- 3 · comment box grows like Facebook / Instagram ---------- */
+function bindCbar(el){const t=$('#ctx',el),mic=$('#talk',el),snd=$('.csend',el),bar=$('.cbar',el);if(!t)return;
+ t.value=SV.draft||'';t.setAttribute('enterkeyhint','enter');t.setAttribute('rows','1');
+ const coarse=matchMedia('(pointer:coarse)').matches;
+ const sync=()=>{SV.draft=t.value;const has=!!t.value.trim(),open=has||document.activeElement===t;mic.hidden=has;snd.hidden=!has;bar.classList.toggle('exp',open);
+  t.style.height='auto';t.style.height=Math.min(open?200:40,Math.max(open?56:40,t.scrollHeight))+'px';
+  const c=$('.ccnt',bar);if(c){c.textContent=t.value.length>380?`${t.value.length}/500`:'';}};
+ if(!$('.ccnt',bar))$('.cin',bar).insertAdjacentHTML('beforeend','<span class="ccnt"></span>');
+ t.oninput=sync;t.onfocus=sync;t.onblur=()=>setTimeout(sync,120);
+ t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!coarse){e.preventDefault();A.sendText()}};sync();
+ if(SV.focusInput){SV.focusInput=false;t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+
+/* ---------- 5 · text posts on a coloured background (like Facebook) ---------- */
+const TBGS=[
+ {bg:'#7c3aed',fg:'#fff'},{bg:'linear-gradient(135deg,#7c3aed,#ec4899)',fg:'#fff'},{bg:'linear-gradient(135deg,#0ea5e9,#6366f1)',fg:'#fff'},
+ {bg:'linear-gradient(135deg,#f97316,#e11d48)',fg:'#fff'},{bg:'linear-gradient(135deg,#14b8a6,#65a30d)',fg:'#fff'},{bg:'#0b1026',fg:'#c6f43b'},
+ {bg:'#c6f43b',fg:'#0b1026'},{bg:'linear-gradient(160deg,#fde68a,#fca5a5)',fg:'#0b1026'},{bg:'linear-gradient(160deg,#e4d6ff,#c9f2ea)',fg:'#0b1026'},{bg:'#ffffff',fg:'#0b1026',line:1}];
+const tbOf=it=>it.tb!=null?TBGS[it.tb]:null;
+const tsize=n=>n<=40?'xl':n<=90?'l':n<=180?'m':'s';
+function tpostHTML(it){const t=TBGS[it.tb]||TBGS[0];return `<div class="tpost ${t.line?'line':''}" style="background:${t.bg};color:${t.fg}"><p class="${tsize((it.text||'').length)}">${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`}
+
+/* ---------- 6 · full-size image viewer (posts, comments, chat) ---------- */
+function openViewer(src,o={}){if(!src)return;log('image_viewer_opened',{from:o.from||''});
+ const el=pushPage(`<div class="vwr-top"><button class="iconbtn vx" data-act="back" aria-label="ปิด">${I('x')}</button>${o.title?`<b>${o.title}</b>`:'<span></span>'}<span style="width:44px"></span></div>
+  <div class="vwr"><img src="${src}" alt="${esc(o.alt||'รูปภาพ')}" style="${o.css?'filter:'+o.css:''}" draggable="false"></div>${o.cap?`<div class="vwr-cap">${esc(o.cap)}</div>`:''}<p class="vwr-hint">แตะสองครั้งเพื่อซูม</p>`,'viewer');
+ const box=$('.vwr',el),img=$('img',box);let z=false,last=0;
+ box.addEventListener('click',e=>{const n=Date.now();if(n-last<300){z=!z;const r=img.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+   img.classList.toggle('z',z);if(z)requestAnimationFrame(()=>{box.scrollLeft=fx*img.offsetWidth-box.clientWidth/2;box.scrollTop=fy*img.offsetHeight-box.clientHeight/2});last=0}else last=n})}
+function postImgView(pid){const p=postById(pid);if(!p||p.kind!=='photo')return false;const a=userAv(p.by);
+ const cap=(p.stickers||[]).filter(x=>x.t==='text').map(x=>x.s).join(' · ');openViewer(srcOf(p),{title:a.n,cap,css:pfx(p.pf).css,from:'post'});return true}
+
+{Object.assign(A,{
+ jumpMsg(id,btn){const pv=btn.closest('.pv'),t=pv&&$(`[data-mid="${id}"]`,pv);if(!t){toast('ข้อความต้นทางถูกลบแล้ว');return}
+  t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');log('chat_reply_jump')},
+ chatImg(k){openViewer(MEM[k],{from:'chat'})},
+ viewPostImg(pid){postImgView(pid)},
+ setTbg(k){const t=$('#ttx');if(t)C.txt=t.value;C.tbg=k===''?null:+k;renderComposer()},
+ textNext(){const t=$('#ttx');if(t)C.txt=t.value;const x=(C.txt||'').trim();if(!x&&!(C.media&&C.media.voice)){toast('พิมพ์อะไรสักหน่อย หรือเพิ่มเสียงก็ได้');return}
+  C.media=Object.assign(C.media||{},{kind:'text',text:x});C.bg=null;C.tb=C.tbg;C.stickers=[];stopCam();postSheet()},
+});}
+/* feed: a single tap on a photo post opens it full size (photo + voice keeps tap = play/pause) */
+{const _bf=bindFeed;bindFeed=function(f){_bf(f);let sx=0,sy=0,st=0;
+ f.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st=Date.now()});
+ f.addEventListener('pointerup',e=>{if(e.target.closest('button,a'))return;const sl=e.target.closest('.slide');if(!sl||sl.classList.contains('pq'))return;
+  if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10||Date.now()-st>300)return;const fr=sl.querySelector('.fr');if(!fr||!e.target.closest('.fr'))return;
+  const p=postById(sl.dataset.pid);if(!p||p.kind!=='photo'||p.voice)return;
+  clearTimeout(f._vt);if(f._vlast&&Date.now()-f._vlast<300){f._vlast=0;return}f._vlast=Date.now();f._vt=setTimeout(()=>{f._vlast=0;postImgView(p.id)},300)})}}
 
 
 /* ============ boot ============ */
