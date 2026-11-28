@@ -1156,6 +1156,172 @@ button.popt:active{transform:scale(.97)}
 .lsel b{font:700 15px/1.3 var(--f-d)}.lsel span{font-size:12.5px;color:var(--muted)}
 .lsel.ex{background:#fff1f2}.lsel.ex span{color:#9f1239}
 
+/* ================= v2.5 round 2 ================= */
+.dmb>*,.gmc>*{flex-shrink:0}
+/* date + time picker */
+.dtp{margin-top:4px;padding:14px;border-radius:20px;background:var(--surface)}
+.dq{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}
+.dq .chip{background:var(--canvas);white-space:nowrap;min-height:38px}
+.dtl{font:700 13px/1 var(--f-b);color:var(--ink2);margin:16px 0 8px}
+.drow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px;scroll-snap-type:x proximity}
+.drow::-webkit-scrollbar,.dq::-webkit-scrollbar{display:none}
+.dday{flex:none;width:58px;height:74px;border-radius:16px;background:var(--canvas);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:center;box-shadow:0 0 0 1px var(--border)}
+.dday small{font:700 11px/1 var(--f-b);color:var(--muted)}
+.dday b{font:800 22px/1.1 var(--f-n)}
+.dday span{font:600 10.5px/1 var(--f-b);color:var(--muted)}
+.dday.on{background:var(--brand);box-shadow:3px 3px 0 var(--lime)}
+.dday.on small,.dday.on b,.dday.on span{color:#fff}
+.dslot{flex:none;min-width:68px;height:44px;border-radius:12px;background:var(--canvas);font:700 15px/44px var(--f-n);scroll-snap-align:center;box-shadow:0 0 0 1px var(--border)}
+.dslot.on{background:var(--brand);color:#fff;box-shadow:3px 3px 0 var(--lime)}
+.dslot:disabled{opacity:.35}
+.ddur{display:flex;gap:6px;flex-wrap:wrap}
+.ddur .pick{background:var(--canvas);min-height:40px}
+.ddur .pick.on{background:var(--ink);color:#fff}
+.dsum{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--canvas);font:500 14px/1.4 var(--f-b)}
+.dsum b{font-weight:700}
+/* chat bar with media */
+.dmin .cplus,.dmin .cmic{width:42px;height:42px;border-radius:50%;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.dmin .cmic{background:var(--info);color:var(--brand)}
+.dmin [hidden]{display:none!important}
+.dmin.recing{gap:10px}
+.dmin .rcx{width:42px;height:42px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;flex:none}
+.dmin .rdot{width:10px;height:10px;border-radius:50%;background:#ef4444;animation:rdp 1s ease-in-out infinite;flex:none}
+@keyframes rdp{50%{opacity:.3}}
+.dmin .rt{font:700 15px/1 var(--f-n);flex:none}
+.dmin .rl{flex:1;font:600 13px/1.3 var(--f-b);color:var(--muted);min-width:0}
+.atray{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.atray button{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 13px/1.2 var(--f-b)}
+.atray span{width:60px;height:60px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:800 24px/1 var(--f-d)}
+.mmedia{align-self:flex-start;max-width:70%;border-radius:18px;overflow:hidden;position:relative;display:block;background:var(--surface)}
+.mmedia.me{align-self:flex-end}
+.mmedia img{display:block;width:100%;max-height:300px;object-fit:cover}
+.mmedia .ph{display:block;padding:40px 30px;color:var(--muted);font-size:13px}
+.mmedia.gif{max-width:56%}
+.gtag{position:absolute;left:8px;bottom:8px;background:rgba(11,16,38,.7);color:#fff;font:800 10px/1 var(--f-n);padding:4px 6px;border-radius:6px}
+.mloc{align-self:flex-start;width:232px;border-radius:18px;overflow:hidden;background:var(--surface);text-align:left;display:flex;flex-direction:column}
+.mloc.me{align-self:flex-end}
+.mloc .mm{display:block;width:232px;height:124px;background-repeat:no-repeat;background-size:256px 256px;background-color:#eef0f3;position:relative;filter:saturate(.7)}
+.mloc .mm .lpin{position:absolute;left:101px;top:24px}
+.mloc .ml{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.mloc .ml b{font:700 14px/1.3 var(--f-b)}.mloc .ml small{font-size:12px;color:var(--brand-ink);font-weight:600}
+.mloc.me .ml{background:var(--brand);color:#fff}.mloc.me .ml small{color:#e9ddff}
+.mvoice{align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:22px;background:var(--surface);max-width:78%}
+.mvoice.me{align-self:flex-end;background:var(--brand);color:#fff}
+.mvoice .vpb{width:36px;height:36px;border-radius:50%;background:var(--canvas);color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.mvoice.me .vpb{background:#fff}
+.mvoice .vw{display:flex;align-items:center;gap:2px;height:26px;width:110px}
+.mvoice .vw i{flex:1;background:currentColor;opacity:.45;border-radius:2px}
+.mvoice .vd{font:700 12px/1 var(--f-n);opacity:.8}
+.mvoice .vt{flex-basis:100%;font-size:12.5px;line-height:1.35;opacity:.85;padding-left:4px}
+.dmpost.actinv .th.ae{display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--info)}
+.gmc .mmedia,.gmc .mloc,.gmc .mvoice,.gmc .dmpost{align-self:flex-start;max-width:100%}
+/* off-campus banner */
+.afar{position:absolute;z-index:6;left:12px;right:12px;top:58px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 6px 20px rgba(11,16,38,.16);font:600 13px/1.35 var(--f-b)}
+.afar[hidden]{display:none}
+.afar span{flex:1}
+.afar button{flex:none;height:36px;padding:0 14px;border-radius:99px;background:var(--brand);color:#fff;font:700 13px/36px var(--f-b)}
+.aside{top:112px}
+.gi-note{margin:10px 20px 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+
+/* ================= v2.5 round 2 · docked 5-item tab bar ================= */
+:root{--tb:64px}
+.tabbar.dock{left:0;right:0;bottom:0;height:calc(64px + var(--sb));padding:0 4px var(--sb);border-radius:0;grid-template-columns:repeat(5,1fr);background:var(--canvas);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -1px 0 var(--divider);z-index:30}
+.tabbar.dock .tab{margin:0;border-radius:14px;min-height:56px;font-size:11px;gap:3px;color:var(--muted)}
+.tabbar.dock .tab.on{background:none;color:var(--brand);font-weight:800}
+.tabbar.dock .tab.on svg.i{stroke-width:2.3}
+.tabbar.dock .tab .dot{top:2px}
+.tabbar.dock .livedot:after{content:'';position:absolute;top:8px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px var(--canvas)}
+.tplus span{width:50px;height:40px;border-radius:14px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--lime);transition:transform 120ms}
+.tplus:active span{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--lime)}
+.tplus svg.i{width:24px;height:24px;stroke-width:2.6}
+.bell{position:relative}
+.bdot{position:absolute;top:-2px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:#d1242f;color:#fff;font:800 11px/18px var(--f-n);text-align:center;padding:0 5px;box-shadow:0 0 0 2px var(--canvas)}
+.chub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.chub button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:20px;background:var(--surface)}
+.chub .ci{width:48px;height:48px;border-radius:16px;background:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:26px}
+.chub b{font:800 17px/1.2 var(--f-d)}.chub small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+/* Bubble tab */
+.abv-sub{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.scr.abv .amapw{margin-bottom:calc(64px + var(--sb))}
+.scr.abv .aside{top:58px}
+.scr.abv .afar{top:58px;right:64px}
+.apeek{position:absolute;z-index:8;left:0;right:0;bottom:0;height:176px;background:var(--canvas);border-radius:24px 24px 0 0;box-shadow:0 -8px 28px rgba(11,16,38,.16);display:flex;flex-direction:column;transition:height 280ms cubic-bezier(.2,.8,.2,1)}
+.apeek.open{height:72%}
+.aph{flex:none;display:flex;flex-direction:column;align-items:stretch;padding:8px 18px 6px;width:100%;text-align:left;touch-action:none}
+.aph .grab{align-self:center;width:40px;height:5px;border-radius:3px;background:var(--border);margin-bottom:8px}
+.aph .pt{display:flex;flex-direction:column;gap:2px}
+.aph b{font:800 16px/1.3 var(--f-d)}.aph em{font-style:normal;color:#15803d}
+.aph small{font-size:12px;color:var(--muted)}
+.apl{flex:1;min-height:0;overflow:hidden;padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.apeek.open .apl{overflow-y:auto}
+@media (prefers-reduced-motion:reduce){.apeek{transition:none}}
+
+/* ================= v2.5 round 3 · floating pill tab bar ================= */
+:root{--tb:80px}
+.tabbar.pill{left:14px;right:14px;bottom:calc(10px + var(--sb));height:62px;padding:0 6px;border-radius:999px;grid-template-columns:repeat(5,1fr);
+ background:rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+ box-shadow:0 0 0 .5px rgba(11,16,38,.10),0 10px 30px rgba(11,16,38,.16);z-index:30}
+.tabbar.pill .tab{margin:0;min-height:50px;border-radius:999px;background:none;color:var(--ink);position:relative}
+.tabbar.pill .tab .tp{width:58px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background-color 200ms ease,transform 120ms}
+.tabbar.pill .tab svg.i{width:25px;height:25px;stroke-width:1.9}
+.tabbar.pill .tab.on .tp{background:rgba(11,16,38,.08)}
+.tabbar.pill .tab.on svg.i{stroke-width:2.5;color:var(--brand)}
+.tabbar.pill .tab:active .tp{transform:scale(.92)}
+.tabbar.pill .tab .dot{top:4px;left:calc(50% + 6px)}
+.tabbar.pill .livedot:after{content:'';position:absolute;top:9px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px #fff}
+.tabbar.pill .tplus span{width:54px;height:42px;border-radius:999px;box-shadow:none;background:var(--brand)}
+@media (prefers-reduced-transparency:reduce){.tabbar.pill{background:var(--canvas)}}
+/* Bubble: the map runs under the pill; the list floats above it */
+.scr.abv .amapw{margin-bottom:0}
+.apeek{left:8px;right:8px;bottom:calc(82px + var(--sb));height:172px;border-radius:24px;box-shadow:0 8px 30px rgba(11,16,38,.18)}
+.apeek.open{height:calc(100% - 96px - var(--sb))}
+.hcreate{height:40px;padding:0 14px;border-radius:999px;background:var(--brand);color:#fff;font:700 14px/40px var(--f-d);box-shadow:3px 3px 0 var(--lime);white-space:nowrap}
+.hcreate:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--lime)}
+.dend{margin-top:4px;padding-top:2px}
+.dsum.bad{background:#fff1f2;color:#9f1239}
+
+/* ================= v2.5 round 4 · glass pill bar + start/end picker ================= */
+.tabbar.pill{background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.32));
+ backdrop-filter:blur(26px) saturate(185%) brightness(1.04);-webkit-backdrop-filter:blur(26px) saturate(185%) brightness(1.04);
+ border:1px solid rgba(255,255,255,.65);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),0 0 0 .5px rgba(11,16,38,.10),0 12px 32px rgba(11,16,38,.20)}
+.tabbar.pill:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.55),transparent 60%)}
+.tabbar.pill .tab.on .tp{background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(255,255,255,.9),0 2px 10px rgba(11,16,38,.10)}
+.tabbar.pill .tab svg.i{filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+.tabbar.pill .tplus span{background:linear-gradient(180deg,#9a6bff 0%,#7c3aed 60%,#6d28d9 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(124,58,237,.35)}
+@media (prefers-reduced-transparency:reduce){.tabbar.pill{background:var(--canvas);backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* start / end */
+.dtbox{margin-top:12px;background:var(--canvas);border-radius:18px;padding:4px 12px}
+.dtdiv{height:1px;background:var(--divider)}
+.dtrow{display:flex;align-items:center;gap:8px;padding:10px 0}
+.dtrow .dl{width:34px;font:700 14px/1 var(--f-b);color:var(--ink2);flex:none}
+.dval,.tval{height:42px;border-radius:12px;background:var(--surface);font:600 14.5px/42px var(--f-b);padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dval{flex:1;min-width:0;text-align:left}
+.tval{flex:none;font:700 16px/42px var(--f-n);min-width:76px;text-align:center}
+.dval.on,.tval.on{background:var(--info);color:var(--brand-ink);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.tval.bad{color:#be123c;text-decoration:line-through}
+.cal{padding:4px 0 12px}
+.calh{display:flex;align-items:center;justify-content:space-between;padding:2px 0 6px}
+.calh b{font:700 15px/1 var(--f-d)}
+.calh .iconbtn{font-size:22px;background:var(--surface)}
+.calh .iconbtn:disabled{opacity:.3}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.calw span{font:700 11.5px/28px var(--f-b);color:var(--muted)}
+.calg .cd{height:42px;margin:1px;border-radius:12px;font:600 15px/42px var(--f-n)}
+.calg .cd.today{box-shadow:inset 0 0 0 1.5px var(--border)}
+.calg .cd.inr{background:var(--info)}
+.calg .cd.on{background:var(--brand);color:#fff;box-shadow:2px 2px 0 var(--lime)}
+.calg .cd:disabled{opacity:.25}
+.wheel{position:relative;display:flex;justify-content:center;align-items:center;gap:6px;height:200px;margin:2px 0 6px}
+.wcol{position:relative;height:200px;width:84px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:80px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);z-index:1;overscroll-behavior:contain}
+.wcol::-webkit-scrollbar{display:none}
+.wi{display:block;width:100%;height:40px;scroll-snap-align:center;font:600 20px/40px var(--f-n);color:var(--muted)}
+.wi.on{color:var(--ink);font-weight:800;font-size:24px}
+.wsep{font:800 24px/1 var(--f-n);z-index:1}
+.wband{position:absolute;left:50%;top:80px;width:200px;height:40px;transform:translateX(-50%);border-radius:12px;background:var(--surface);z-index:0}
+.wq{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding-bottom:10px}
+.wq .chip{min-height:34px}
+
 </style>
 </head>
 <body>
@@ -1508,7 +1674,7 @@ function bubbleHTML(){
 function thumbStyle(it){const s=srcOf(it);return it.kind==='voice'||it.kind==='text'?`background:${BG[it.bg||0].bg}`:`background-image:url('${s}')`}
 function renderNotif(){
  const list=[...S.notifs].sort((a,b)=>b.at-a.at);
- app.innerHTML=`<div class="scr"><div class="hdr"><div class="hdr-row"><div class="uni">แจ้งเตือน</div></div></div>
+ app.innerHTML=`<div class="scr"><div class="hdr"><div class="hdr-row"><button class="iconbtn" data-act="notifBack" aria-label="กลับ">${I('back')}</button><div class="uni">แจ้งเตือน</div></div></div>
  <div class="pg" style="padding-top:8px">${list.length?list.map(n=>{const p=n.pid&&postById(n.pid);const em=n.kind==='prompt'?PROMPT.e:n.kind==='place'?'📍':n.kind==='reply'?(n.alias||'💬'):n.kind==='same'?'🔥':n.kind==='reach'?'📣':'💬';
   return `<button class="nrow ${n.read?'':'unread'}" data-act="openNotif" data-arg="${n.id}"><span class="av" style="background:${n.color||'#e4d6ff'}">${em}</span><span class="t">${esc(n.text)}<span>${ago(n.at)}</span></span>${p?`<span class="th" style="${thumbStyle(p)}">${p.kind==='voice'?'🎙':''}</span>`:''}</button>`}).join('')
  :`<div class="empty" style="margin-top:20px">ยังไม่มีอะไรใหม่</div>`}</div>${tabbarHTML()}</div>`;
@@ -2783,7 +2949,7 @@ function openDM(by){
  const el=pushPage(`<div class="pvh"><button class="iconbtn" data-act="back" aria-label="กลับ">${I('back')}</button><button class="dmwho" data-act="profile" data-arg="${by}">${avHTML(a,'sm')}<b>${a.n}</b></button><span style="width:44px"></span></div>
   <div class="dmb">${dmBody(by)}</div><form class="dmin"><input placeholder="ส่งข้อความถึง ${a.n}…" autocomplete="off" enterkeyhint="send" aria-label="ข้อความ"><button class="send" aria-label="ส่ง">${I('send','sm')}</button></form>`,'dmp');
  el.dataset.dm=by; const b=$('.dmb',el); b.scrollTop=b.scrollHeight;
- $('.dmin',el).onsubmit=e=>{e.preventDefault();const i=$('input',el),v=i.value.trim();if(!v)return;i.value='';sendDM(by,{t:v})};
+ $('.dmin',el).onsubmit=e=>{e.preventDefault();const i=$('input',el),v=i.value.trim();if(!v)return;i.value='';sendDM(by,{t:v})};chatBar(el,{dm:by});
  if(S.tab==='chat')$$('.tabbar').forEach(x=>{const t2=document.createElement('div');t2.innerHTML=tabbarHTML();x.replaceWith(t2.firstElementChild)})}
 function paintDM(by){const el=PV.find(e=>e.dataset.dm===by);if(!el)return;const b=$('.dmb',el);b.innerHTML=dmBody(by);b.scrollTop=b.scrollHeight}
 const DMT={};
@@ -3030,7 +3196,7 @@ function openGC(id){const g=S.gc&&S.gc[id];if(!g)return;closeSheet(true);g.unrea
  const el=pushPage(`<div class="pvh">${gcHead(id)}</div>${g.kind==='act'?actStrip(g.act):''}
   <div class="dmb">${gcBody(id)}</div><form class="dmin"><input placeholder="ส่งข้อความในกลุ่ม…" autocomplete="off" enterkeyhint="send" aria-label="ข้อความ"><button class="send" aria-label="ส่ง">${I('send','sm')}</button></form>`,'dmp gcp');
  el.dataset.gc=id;const b=$('.dmb',el);b.scrollTop=b.scrollHeight;
- $('.dmin',el).onsubmit=e=>{e.preventDefault();const i=$('input',el),v=i.value.trim();if(!v)return;i.value='';sendGC(id,v)};
+ $('.dmin',el).onsubmit=e=>{e.preventDefault();const i=$('input',el),v=i.value.trim();if(!v)return;i.value='';sendGC(id,v)};chatBar(el,{gc:id});
  refreshTabbar()}
 function paintGC(id){const el=PV.find(e=>e.dataset.gc===id);if(!el)return;const g=S.gc[id];if(!g)return;
  $('.pvh',el).innerHTML=gcHead(id);const s=$('.gcstrip',el);if(s&&g.act){const d=document.createElement('div');d.innerHTML=actStrip(g.act);s.replaceWith(d.firstElementChild)}
@@ -3039,7 +3205,7 @@ function refreshTabbar(){$$('.tabbar').forEach(x=>{const t2=document.createEleme
  $$('.fab').forEach((f,i,all)=>{if(i<all.length-1)f.remove()})}
 function gcPush(id,m,{notify=true}={}){const g=S.gc[id];if(!g)return;g.msgs.push(Object.assign({at:Date.now()},m));
  const open=PV.some(e=>e.dataset.gc===id&&e.isConnected);
- if(!open&&m.by!=='me'&&!m.sys){g.unread=(g.unread||0)+1;if(notify&&!g.mute)toast(`💬 ${g.name} · ${userOf(m.by).n}: ${m.t}`,{label:'เปิด',fn:()=>openGC(id)})}
+ if(!open&&m.by!=='me'&&!m.sys){g.unread=(g.unread||0)+1;if(notify&&!g.mute)toast(`💬 ${g.name} · ${userOf(m.by).n}: ${mprev(m)}`,{label:'เปิด',fn:()=>openGC(id)})}
  save();paintGC(id);if(S.tab==='chat'&&!SV&&!PV.length)render(true);else refreshTabbar()}
 function sendGC(id,t){const g=S.gc[id];gcPush(id,{by:'me',t});log(g.kind==='act'?'activity_msg_sent':'group_msg_sent',{id,len:t.length,members:g.members.length});
  const others=g.members.filter(m=>m!=='me');if(!others.length)return;
@@ -3104,11 +3270,12 @@ function renderActMap(){
  app.innerHTML=`<div class="scr abv">${hdrHTML()}<div class="amapw"><div id="amap"></div>
   <div class="afilt">${ch('all','ทั้งหมด')}${ch('live','🟢 ตอนนี้')}${ch('today','วันนี้')}${ch('open','♾️ ไม่กำหนดเวลา')}</div>
   <div class="aside"><button class="iconbtn abtn" data-act="actLocate" aria-label="ตำแหน่งของฉัน">◎</button><button class="iconbtn abtn" data-act="actList" aria-label="ดูเป็นรายการ">${I('list')}</button></div>
+  <div class="afar" hidden><span>ห่างจุฬาฯ <b></b> · ยังไม่มีกิจกรรมแถวนี้</span><button data-act="actHome">กลับไปจุฬาฯ</button></div>
   <button class="acreate" data-act="actCreate">＋ สร้างกิจกรรม</button>
  </div>${tabbarHTML()}</div>`;
  const el=$('#amap');if(AMAP){try{AMAP.remove()}catch(e){}AMAP=null}
  AMAP=baseMap(el,{c:S.amC||[13.7375,100.5290],z:S.amZ||15.5});if(!AMAP)return;
- AMAP.on('moveend',()=>{const c=AMAP.getCenter();S.amC=[c.lat,c.lng];S.amZ=AMAP.getZoom()});
+ AMAP.on('moveend',()=>{const c=AMAP.getCenter();S.amC=[c.lat,c.lng];S.amZ=AMAP.getZoom();farCheck()});setTimeout(farCheck,80);
  if(MEPOS)L.marker([MEPOS.lat,MEPOS.lng],{icon:L.divIcon({className:'',html:'<div class="me-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(AMAP);
  const groups={};actsLive().forEach(a=>{(groups[actKey(a)]=groups[actKey(a)]||[]).push(a)});
  Object.entries(groups).forEach(([k,list])=>{list.sort(actSort);const top=list[0],mem=list.reduce((t,a)=>t+actMembers(a).length,0),live=list.some(a=>actStatus(a)==='live'),mine=list.some(joined);
@@ -3234,8 +3401,8 @@ function tabbarHTML(){
 function renderChat(){
  const rows=[...Object.entries(S.dm||{}).filter(([,t])=>t.msgs.length).map(([by,t])=>({k:'dm',id:by,at:lastAt(t),t})),
   ...Object.entries(S.gc||{}).filter(([,g])=>g.members.includes('me')).map(([id,g])=>({k:'gc',id,at:gLast(g),g}))].sort((x,y)=>y.at-x.at);
- const pv=m=>m.pid?(m.by==='me'?'คุณส่งโพสต์':'ส่งโพสต์ให้คุณ'):(m.by==='me'?'คุณ: ':'')+m.t;
- const gpv=m=>!m?'':m.sys?m.t:m.pid?'ส่งโพสต์':(m.by==='me'?'คุณ':userOf(m.by).n)+': '+m.t;
+ const pv=m=>m.pid?(m.by==='me'?'คุณส่งโพสต์':'ส่งโพสต์ให้คุณ'):(m.by==='me'?'คุณ: ':'')+mprev(m);
+ const gpv=m=>!m?'':m.sys?m.t:m.pid?'ส่งโพสต์':(m.by==='me'?'คุณ':userOf(m.by).n)+': '+mprev(m);
  app.innerHTML=`<div class="scr"><div class="hdr"><div class="hdr-row"><div class="uni">แชท</div><button class="iconbtn" data-act="newChat" aria-label="แชทใหม่">${I('plus')}</button></div></div>
  <div class="pg" style="padding-top:8px">${rows.length?rows.map(r=>{
   if(r.k==='dm'){const a=userAv(r.id),m=r.t.msgs[r.t.msgs.length-1];return `<button class="nrow ${r.t.unread?'unread':''}" data-act="dm" data-arg="${r.id}">${avHTML(a)}<span class="t"><b>${a.n}</b><i>${esc(pv(m))}</i><span>${ago(m.at)}</span></span>${r.t.unread?`<span class="udot">${r.t.unread}</span>`:''}</button>`}
@@ -3251,8 +3418,8 @@ function gcInfo(id){const g=S.gc[id];if(!g)return;const a=g.kind==='act'&&actByI
  const el=pushPage(`<div class="pvh"><button class="iconbtn" data-act="back" aria-label="กลับ">${I('back')}</button><b>${g.kind==='act'?'ข้อมูลกิจกรรม':'ข้อมูลกลุ่ม'}</b><span style="width:44px"></span></div>
   <div class="pvb"><div class="gi-top">${gavHTML(g,'xl')}<h1 class="h1">${esc(g.name)}</h1><span class="muted">${g.kind==='act'?'🫧 กิจกรรม · ':'👥 กลุ่ม · '}${nf(g.members.length)} คน · ไม่จำกัดจำนวน</span></div>
    ${a?`<div class="ag-rows" style="margin-top:6px"><div class="agr"><span class="gi">🕔</span><span class="t"><b>${esc(actTime(a))}</b></span></div><div class="agr"><span class="gi">📍</span><span class="t"><b>${esc(a.loc.n)}</b><small>${a.loc.exact?'พิกัด GPS จริง':'สถานที่'}</small></span><button class="gmb" data-act="gmaps" data-arg="${a.id}">Google Maps ↗</button></div></div>`:''}
-   <div class="gi-acts">${canEdit?`<button data-act="gcRename" data-arg="${id}"><span>✏️</span>เปลี่ยนชื่อ</button>`:''}<button data-act="gcAdd" data-arg="${id}"><span>➕</span>${g.kind==='act'?'ชวนเพื่อน':'เพิ่มคน'}</button><button data-act="gcMute" data-arg="${id}"><span>${g.mute?'🔔':'🔕'}</span>${g.mute?'เปิดแจ้งเตือน':'ปิดแจ้งเตือน'}</button></div>
-   <div class="sec">สมาชิก ${nf(g.members.length)} คน</div>
+   <div class="gi-acts">${canEdit?`<button data-act="gcRename" data-arg="${id}"><span>✏️</span>เปลี่ยนชื่อ</button>`:''}${g.kind==='act'?`<button data-act="actInvite" data-arg="${g.act}"><span>📨</span>ส่งคำชวน</button>`:`<button data-act="gcAdd" data-arg="${id}"><span>➕</span>เพิ่มคน</button>`}<button data-act="gcMute" data-arg="${id}"><span>${g.mute?'🔔':'🔕'}</span>${g.mute?'เปิดแจ้งเตือน':'ปิดแจ้งเตือน'}</button></div>
+   ${g.kind==='act'?'<p class="gi-note">🔒 ไม่มีใครเพิ่มคนเข้ากิจกรรมได้ ทุกคนต้องกดเข้าร่วมเอง กันสแปม · ส่งคำชวนให้เพื่อนได้</p>':''}<div class="sec">สมาชิก ${nf(g.members.length)} คน</div>
    <div class="pad">${ms.map(m=>{const u=userAv(m),uo=userOf(m);return `<div class="shrow"><button class="gmrow" data-act="profile" data-arg="${m}">${avHTML(u)}<span class="t"><b>${m==='me'?'คุณ':u.n}</b><small>${esc(uo.fac||'')} ${m===g.by?'· ผู้สร้าง':''}</small></span></button>${owner&&m!=='me'?`<button class="ul" data-act="gcKick" data-arg="${id}|${m}">ลบออก</button>`:''}</div>`}).join('')}</div>
    <div class="pad" style="margin-top:14px">${g.kind==='act'&&owner&&a&&!a.closed?`<button class="row" data-act="actClose" data-arg="${a.id}"><span class="t"><b>ปิดกิจกรรม</b><span>เอาออกจากแผนที่ แชทยังอ่านได้</span></span></button>`:''}
     <button class="row" data-act="gcLeave" data-arg="${id}"><span class="t"><b style="color:var(--danger)">ออกจาก${g.kind==='act'?'กิจกรรม':'กลุ่ม'}</b></span></button>
@@ -3349,6 +3516,336 @@ function openLoc(pid){const p=postById(pid),l=p&&locOf(p);if(!l)return;log('post
    ()=>{if(b)b.textContent='เปิดตำแหน่งไม่ได้ · ค้นหาหรือปักหมุดแทน';log('loc_gps_denied')})},
  lpUseGPS(){const g=LP.gps;lpSet({n:gpsName(g),lat:g.lat,lng:g.lng,exact:true,mode:'gps'})},
  lpNear(id){const p=place(id);lpSet(Object.assign(plLoc(p),{mode:'near'}))},
+});}
+
+
+/* ================= v2.5 round 2 (28 Nov): date/time picker, chat media, join-only activities ================= */
+
+/* ---------- thumb-friendly date + time: day pills, 30-min slots, duration chips, no keyboard ---------- */
+const DURS=[[60,'1 ชม.'],[90,'1.5 ชม.'],[120,'2 ชม.'],[180,'3 ชม.'],[240,'4 ชม.'],[360,'ครึ่งวัน']];
+const midnight=(off=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+off);return d.getTime()};
+const hm=min=>String(Math.floor(min/60)%24).padStart(2,'0')+':'+String(min%60).padStart(2,'0');
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+function dtDefaults(){const n=nowMin(),next=Math.ceil((n+30)/30)*30;if(next>23*60+30){CA.day=1;CA.st=18*60}else{CA.day=0;CA.st=Math.max(6*60,next)}CA.dur=CA.dur||120}
+function dtSpan(){const s=midnight(CA.day)+CA.st*60000;return{s,e:s+CA.dur*60000}}
+function dtHTML(){const n=nowMin(),wd=d=>d.toLocaleDateString('th-TH',{weekday:'short'}),mo=d=>d.toLocaleDateString('th-TH',{month:'short'});
+ const days=[...Array(14)].map((_,i)=>{const d=new Date(midnight(i));return `<button class="dday ${CA.day===i?'on':''}" data-act="dtDay" data-arg="${i}"><small>${i===0?'วันนี้':i===1?'พรุ่งนี้':wd(d)}</small><b>${d.getDate()}</b><span>${mo(d)}</span></button>`}).join('');
+ const slots=[];for(let m=6*60;m<=23*60+30;m+=30){const past=CA.day===0&&m+30<=n;slots.push(`<button class="dslot ${CA.st===m?'on':''}" data-act="dtSlot" data-arg="${m}" ${past?'disabled':''}>${hm(m)}</button>`)}
+ const sp=dtSpan(),over=new Date(sp.e).getDate()!==new Date(sp.s).getDate(),live=sp.s<=Date.now()&&Date.now()<sp.e;
+ const q=(k,l)=>`<button class="chip" data-act="dtQuick" data-arg="${k}">${l}</button>`;
+ return `<div class="dq">${q('now','⚡ ตอนนี้เลย')}${q('eve','🌇 เย็นนี้ 17:00')}${q('night','🌙 คืนนี้ 19:00')}${q('tmr','☀️ พรุ่งนี้ 10:00')}</div>
+  <div class="dtl">วัน</div><div class="drow" id="drow">${days}</div>
+  <div class="dtl">เริ่มกี่โมง</div><div class="drow" id="srow">${slots.join('')}</div>
+  <div class="dtl">นานเท่าไหร่</div><div class="ddur">${DURS.map(([m,l])=>`<button class="pick ${CA.dur===m?'on':''}" data-act="dtDur" data-arg="${m}">${l}</button>`).join('')}</div>
+  <div class="dsum">${live?'🟢 ':'🕔 '}<b>${dayLbl(sp.s)} ${fmtT(sp.s)} – ${fmtT(sp.e)}</b>${over?' (ข้ามวัน)':''}${live?' · เริ่มทันที':''}</div>`}
+function paintDT(center){const box=$('#dtp');if(!box)return;const keep=[...$$('.drow',box)].map(r=>r.scrollLeft);box.innerHTML=dtHTML();
+ $$('.drow',box).forEach((r,i)=>{const on=$('.on',r);if(center&&on)r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.clientWidth/2;else r.scrollLeft=keep[i]||0})}
+function caSheet(){const l=CA.loc;if(CA.timed&&CA.st==null)dtDefaults();
+ sheet(`<h2 class="h1">🫧 สร้างกิจกรรม</h2><p class="sub">ชวนนิสิตจุฬาฯ มาเจอกันจริงๆ · ขึ้นบนแผนที่บับเบิล ใครก็กดเข้าร่วมแล้วคุยในแชทกลุ่มได้</p>
+  <div class="lbl2" style="margin-top:4px">ไอคอน</div><div class="emrow">${AEMO.map(e=>`<button class="${CA.e===e?'on':''}" data-act="caEmo" data-arg="${e}">${e}</button>`).join('')}</div>
+  <div class="lbl2">ชื่อกิจกรรม</div><input class="input" id="caN" maxlength="60" placeholder="เช่น หาเพื่อนเตะบอลเย็นนี้" value="${esc(CA.name)}">
+  <div class="lbl2">สถานที่</div><button class="row locrow" data-act="caLoc"><span class="gi">📍</span><span class="t"><b>${l?esc(l.n):'เลือกสถานที่'}</b><span>${l?(l.exact?'พิกัด GPS จริง · เปิดใน Google Maps ได้':'สถานที่จากรายการ · เปิดใน Google Maps ได้'):'ค้นหาที่ไหนก็ได้ ใช้ตำแหน่งปัจจุบัน หรือปักหมุด'}</span></span>${I('chev','sm')}</button>
+  <button class="row" data-act="caTimed"><span class="t"><b>กำหนดวันและเวลา</b><span>${CA.timed?'กิจกรรมหายจากแผนที่เมื่อจบเวลา':'ไม่บังคับ · ถ้าไม่ใส่ กิจกรรมจะเปิดไว้จนกว่าคุณจะปิด'}</span></span><span class="tg ${CA.timed?'on':''}"></span></button>
+  ${CA.timed?'<div class="dtp" id="dtp"></div>':''}
+  <button class="btn primary block" style="margin-top:18px" data-act="caCreate">สร้างและเปิดแชทกลุ่ม</button>`);
+ const n=$('#caN');n.oninput=()=>{CA.name=n.value};if(CA.timed)requestAnimationFrame(()=>paintDT(true))}
+function caCreate(){const name=(CA.name||'').trim();if(!name){toast('ตั้งชื่อกิจกรรมก่อน');$('#caN')&&$('#caN').focus();return}
+ if(!CA.loc){toast('เลือกสถานที่ก่อน · คนจะได้รู้ว่าไปเจอกันที่ไหน');return}
+ let time=null;if(CA.timed){time=dtSpan();if(time.e<=Date.now()){toast('เวลานี้ผ่านไปแล้ว ลองเลือกใหม่');return}}
+ const id=uid('a'),gc=uid('ga'),n=Date.now();
+ S.acts.push({id,e:CA.e,name,loc:CA.loc,time,by:'me',at:n,gc});
+ S.gc[gc]={kind:'act',act:id,name,e:CA.e,members:['me'],by:'me',at:n,unread:0,msgs:[{sys:1,t:'คุณสร้างกิจกรรมนี้ · ขึ้นบนแผนที่บับเบิลแล้ว ใครก็กดเข้าร่วมเองได้',at:n}]};
+ save();log('activity_created',{timed:!!time,dur:time?CA.dur:null,day:time?CA.day:null,exact:!!CA.loc.exact,loc_mode:CA.loc.mode,emoji:CA.e});CA=null;closeSheet(true);
+ openGC(gc);toast('สร้างแล้ว 🫧 รอคนเข้าร่วมสักครู่');
+ const pool=['v40','v41','v42','v43'];[[6000,0,'สวัสดีค้าบ ขอเข้าร่วมด้วยคน 🙋'],[15000,1,'ไปด้วยๆ ใกล้ถึงแล้ว'],[26000,2,'']].forEach(([ms,i,t])=>setTimeout(()=>{const g=S.gc[gc];if(!g)return;const by=pool[i];
+  if(!g.members.includes(by))g.members.push(by);gcPush(gc,{sys:1,t:`${userOf(by).n} เข้าร่วมกิจกรรม`},{notify:false});if(t)setTimeout(()=>gcPush(gc,{by,t}),900);else toast(`🫧 ${userOf(by).n} เข้าร่วม “${name}”`)},ms))}
+
+/* ---------- chat media: photo, GIF, location, voice (DM, groups and activity chats) ---------- */
+const mprev=m=>!m?'':m.ik?'📷 รูปภาพ':m.gif?'GIF':m.loc?'📍 '+m.loc.n:m.voice?'🎙 ข้อความเสียง':m.act?'🫧 ชวนเข้ากิจกรรม':m.pid?'ส่งโพสต์':(m.t||'');
+function miniMap(l){const z=16,n=2**z,fx=(l.lng+180)/360*n,la=l.lat*Math.PI/180,fy=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
+ const x0=Math.floor(fx-.5),y0=Math.floor(fy-.5),px=(fx-x0)*256,py=(fy-y0)*256,W=232,Hh=124;
+ const t=(dx,dy)=>`url('https://tile.openstreetmap.org/${z}/${x0+dx}/${y0+dy}.png')`;
+ const ox=W/2-px,oy=Hh/2-py,pos=(dx,dy)=>`${ox+dx*256}px ${oy+dy*256}px`;
+ return `<span class="mm" style="background-image:${t(0,0)},${t(1,0)},${t(0,1)},${t(1,1)};background-position:${pos(0,0)},${pos(1,0)},${pos(0,1)},${pos(1,1)}"><span class="lpin ${l.exact?'ex':''}"><i></i></span></span>`}
+const vbars=k=>{let h=hash(k);return [...Array(22)].map(()=>{h=(h*1103515245+12345)>>>0;return `<i style="height:${30+h%70}%"></i>`}).join('')};
+function msgHTML(m){const me=m.by==='me',c=me?'me':'';
+ if(m.pid){const p=postById(m.pid);if(!p)return '';const a=userAv(p.by),cap=(p.stickers||[]).filter(x=>x.t==='text').map(x=>x.s).join(' · ')||p.text||(p.voice&&p.voice.text)||'';
+  return `<button class="dmpost ${c}" data-act="openPost" data-arg="${p.id}"><span class="th" style="${thumbStyle(p)}">${p.kind==='voice'?'🎙':''}</span><span><b>${a.n}</b><em>${esc(cap||'โพสต์')}</em><small>🔥 ${nf(p.ate)} · แตะเพื่อดูโพสต์</small></span></button>`}
+ if(m.act){const a=actById(m.act);if(!a)return `<div class="msg ${c}">🫧 กิจกรรมนี้จบแล้ว</div>`;
+  return `<button class="dmpost actinv ${c}" data-act="openAct" data-arg="${a.id}"><span class="th ae">${a.e}</span><span><b>ชวนเข้ากิจกรรม</b><em>${esc(a.name)}</em><small>${esc(actTimeShort(a))} · 📍 ${esc(a.loc.n)} · แตะเพื่อดูและเข้าร่วม</small></span></button>`}
+ if(m.ik){const src=MEM[m.ik]||'';return `<button class="mmedia ${c}" data-act="chatImg" data-arg="${m.ik}">${src?`<img src="${src}" alt="รูปภาพ">`:'<span class="ph">กำลังโหลดรูป…</span>'}</button>`}
+ if(m.gif)return `<div class="mmedia gif ${c}"><img src="${m.gif}" alt="GIF"><span class="gtag">GIF</span></div>`;
+ if(m.loc)return `<button class="mloc ${c}" data-act="chatLoc" data-arg="${m.loc.lat},${m.loc.lng}|${m.loc.exact?1:0}">${miniMap(m.loc)}<span class="ml"><b>${m.loc.exact?'📍':'🏢'} ${esc(m.loc.n)}</b><small>${m.loc.exact?'พิกัด GPS จริง':'สถานที่'} · เปิดใน Google Maps ↗</small></span></button>`;
+ if(m.voice)return `<div class="mvoice ${c}"><button class="vpb" data-act="chatVoice" data-arg="${m.voice.key}" aria-label="เล่นเสียง">${I('play','sm')}</button><span class="vw">${vbars(m.voice.key)}</span><span class="vd">${mmss(m.voice.dur||1)}</span>${m.voice.text?`<span class="vt">${esc(m.voice.text)}</span>`:''}</div>`;
+ return `<div class="msg ${c} ${m.typing?'typing':''}">${esc(m.t)}</div>`}
+function gmsgHTML(m,prev){if(m.sys)return `<div class="gsys">${esc(m.t)}</div>`;
+ if(m.by==='me')return msgHTML(m);
+ const first=!prev||prev.by!==m.by||prev.sys,a=userAv(m.by);
+ return `<div class="gm ${first?'first':''}"><button class="gav2" data-act="profile" data-arg="${m.by}" aria-label="${a.n}">${first?avHTML(a,'sm'):''}</button><div class="gmc">${first?`<b class="gn">${a.n}</b>`:''}${msgHTML(m)}</div></div>`}
+function sendGC(id,m){if(typeof m==='string')m={t:m};const g=S.gc[id];gcPush(id,Object.assign({by:'me'},m));
+ log(g.kind==='act'?'activity_msg_sent':'group_msg_sent',{id,type:msgType(m),members:g.members.length});
+ const others=g.members.filter(x=>x!=='me');if(!others.length)return;
+ const who=others[(g.msgs.length*7+hash(id))%others.length],pool=m.loc?['เห็นแล้ว กำลังไป 🏃','ใกล้แล้ว 5 นาที']:g.kind==='act'?ACT_REPLIES:GROUP_REPLIES;
+ const T=GCT[id]=GCT[id]||{};clearTimeout(T.tm);T.tm=setTimeout(()=>{T.typing=who;paintGC(id);setTimeout(()=>{T.typing=null;gcPush(id,{by:who,t:pool[(g.msgs.length+hash(who))%pool.length]})},1500)},1200)}
+const msgType=m=>m.ik?'photo':m.gif?'gif':m.loc?(m.loc.exact?'location_gps':'location_place'):m.voice?'voice':m.act?'activity_invite':m.pid?'post':'text';
+let CHT=null;
+function chatSend(tg,m){if(tg.dm){sendDM(tg.dm,m);if(!m.t)log('dm_media_sent',{type:msgType(m)})}else sendGC(tg.gc,m)}
+function chatBar(el,tg){const f=$('.dmin',el);if(!f||f.dataset.v2)return;f.dataset.v2=1;const ph=$('input',f).placeholder;
+ f.innerHTML=`<button type="button" class="cplus" aria-label="แนบรูป GIF ตำแหน่ง">${I('plus','sm')}</button><input placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="send" aria-label="ข้อความ"><button type="button" class="cmic" aria-label="อัดข้อความเสียง">${I('mic','sm')}</button><button class="send" aria-label="ส่ง" hidden>${I('send','sm')}</button>`;
+ const i=$('input',f),mic=$('.cmic',f),snd=$('.send',f);
+ const sync=()=>{const has=!!i.value.trim();mic.hidden=has;snd.hidden=!has};i.oninput=sync;
+ f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return;i.value='';sync();chatSend(tg,{t:v})};
+ $('.cplus',f).onclick=()=>{CHT=tg;attachSheet()};
+ mic.onclick=()=>recVoice(f,tg)}
+function attachSheet(){sheet(`<h2 class="h1">ส่งอะไรดี</h2><div class="atray">
+  <button data-act="chatPhoto"><span style="background:#e0f2fe">🖼️</span>รูปภาพ</button>
+  <button data-act="chatGifs"><span style="background:#fce7f3">GIF</span>GIF</button>
+  <button data-act="chatLocPick"><span style="background:#dcfce7">📍</span>ตำแหน่ง</button>
+  <button data-act="chatCam"><span style="background:#fef3c7">📷</span>ถ่ายรูป</button></div>
+  <p class="cap" style="margin-top:12px">ข้อความเสียง: แตะไมค์ข้างช่องพิมพ์</p>`)}
+async function recVoice(f,tg){const old=f.innerHTML;let t0=Date.now(),tick=0,done=false;
+ try{await Rec.start()}catch(e){toast('ต้องอนุญาตไมโครโฟนก่อน');return}
+ f.classList.add('recing');f.innerHTML=`<button type="button" class="rcx" aria-label="ยกเลิก">${I('x','sm')}</button><span class="rdot"></span><span class="rt">0:00</span><span class="rl">กำลังอัด… แตะส่งเมื่อพูดจบ</span><button type="button" class="send" aria-label="ส่งเสียง">${I('send','sm')}</button>`;
+ tick=setInterval(()=>{const s=(Date.now()-t0)/1000;const r=$('.rt',f);if(r)r.textContent=mmss(s);if(s>=60)fin(true)},250);
+ const restore=()=>{clearInterval(tick);f.classList.remove('recing');f.innerHTML=old;delete f.dataset.v2;chatBar(f.closest('.pv'),tg)};
+ const fin=async send=>{if(done)return;done=true;if(!send){Rec.cancel();restore();return}
+  const r=await Rec.stop();restore();if(!r||r.dur<.6){toast('สั้นไป ลองพูดใหม่');return}
+  const key=uid('cv'),url=await blobToData(r.blob);MEM[key]=url;idb.put(key,url);chatSend(tg,{voice:{key,dur:r.dur,text:r.text||''}})};
+ $('.rcx',f).onclick=()=>fin(false);$('.send',f).onclick=()=>fin(true)}
+function enhanceChats(){PV.forEach(el=>{if(el.dataset.dm)chatBar(el,{dm:el.dataset.dm});else if(el.dataset.gc)chatBar(el,{gc:el.dataset.gc})})}
+/* chat media lives in IndexedDB; load what saved messages point to */
+(async()=>{const ks=[];Object.values(S.dm||{}).forEach(t=>t.msgs.forEach(m=>{m.ik&&ks.push(m.ik);m.voice&&ks.push(m.voice.key)}));Object.values(S.gc||{}).forEach(g=>g.msgs.forEach(m=>{m.ik&&ks.push(m.ik);m.voice&&ks.push(m.voice.key)}));
+ await Promise.all(ks.map(async k=>{if(!MEM[k])MEM[k]=await idb.get(k)}));PV.forEach(el=>{if(el.dataset.gc)paintGC(el.dataset.gc);else if(el.dataset.dm)paintDM(el.dataset.dm)})})();
+
+/* ---------- map: off-campus banner ---------- */
+function farCheck(){const b=$('.afar');if(!b||!AMAP)return;const c=AMAP.getCenter(),p={lat:c.lat,lng:c.lng},d=hav(p,{lat:CU[0],lng:CU[1]});
+ const near=actsLive().some(a=>hav(a.loc,p)<2500);b.hidden=d<2500||near;const x=$('b',b);if(x)x.textContent=distLbl(d)}
+
+{Object.assign(A,{
+ dtDay(i){CA.day=+i;if(CA.day===0&&CA.st+30<=nowMin())dtDefaults();paintDT(false)},
+ dtSlot(m){CA.st=+m;paintDT(false)},
+ dtDur(m){CA.dur=+m;paintDT(false)},
+ dtQuick(k){const n=nowMin();if(k==='now'){CA.day=0;CA.st=Math.floor(n/30)*30}else if(k==='eve'){CA.day=n<17*60?0:1;CA.st=17*60}else if(k==='night'){CA.day=n<19*60?0:1;CA.st=19*60}else{CA.day=1;CA.st=10*60}
+  log('activity_time_quick',{k});paintDT(true)},
+ caTimed(){CA.timed=!CA.timed;if(CA.timed&&CA.st==null)dtDefaults();caSheet()},
+ chatPhoto(){const tg=CHT;closeSheet(true);const f=$('#filein');f.value='';f.removeAttribute('capture');f.onchange=()=>{const file=f.files[0];if(!file)return;const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,1080/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+   const key=uid('ci'),url=c.toDataURL('image/jpeg',.8);MEM[key]=url;idb.put(key,url);chatSend(tg,{ik:key})};img.src=URL.createObjectURL(file)};f.click()},
+ chatCam(){const f=$('#filein');f.setAttribute('capture','environment');A.chatPhoto();setTimeout(()=>f.removeAttribute('capture'),1500)},
+ chatGifs(){sheet(`<h2 class="h1">ส่ง GIF</h2><div class="grid g">${GIFS.map(x=>`<button style="background-image:url('../img/gif/${x[0]}.gif')" data-act="chatGif" data-arg="../img/gif/${x[0]}.gif" aria-label="GIF ${esc(x[1])}"></button>`).join('')}</div>`)},
+ chatGif(src){const tg=CHT;closeSheet(true);chatSend(tg,{gif:src})},
+ chatLocPick(){const tg=CHT;locPicker({title:'ส่งตำแหน่ง',where:'chat',done:l=>{closeSheet(true);chatSend(tg,{loc:l})},cancel:()=>closeSheet()})},
+ chatLoc(arg){const [ll]=arg.split('|'),[lat,lng]=ll.split(',').map(Number);log('gmaps_opened',{from:'chat'});window.open(gmURL({lat,lng}),'_blank','noopener')},
+ chatImg(k){const src=MEM[k];if(!src)return;pushPage(`<div class="pvh"><button class="iconbtn" data-act="back" aria-label="กลับ">${I('back')}</button><b>รูปภาพ</b><span style="width:44px"></span></div><div class="lbc" style="display:flex;align-items:center;justify-content:center;flex:1"><img src="${src}" alt="รูปภาพ" style="max-width:100%;max-height:100%;border-radius:12px"></div>`,'lbx')},
+ chatVoice(k,el){const src=MEM[k];if(!src){toast('ไฟล์เสียงหายไปแล้ว');return}
+  if(window._cva&&!window._cva.paused){const same=window._cva._k===k;window._cva.pause();$$('.mvoice .vpb').forEach(b=>b.innerHTML=I('play','sm'));if(same)return}
+  const a=new Audio(src);a._k=k;a.playbackRate=S.rate||1;window._cva=a;el.innerHTML=I('pause','sm');a.onended=()=>{el.innerHTML=I('play','sm')};a.play().catch(()=>toast('เล่นเสียงไม่ได้'));log('chat_voice_play')},
+ /* activities: nobody adds people; you invite, they join themselves */
+ actInvite(aid){const a=actById(aid);if(!a)return;const g=S.gc[a.gc];
+  pickPeople({title:'📨 ส่งคำชวน',sub:'เพื่อนจะได้การ์ดกิจกรรมในแชทส่วนตัว แล้วกดเข้าร่วมเอง · ไม่มีใครถูกเพิ่มเข้ากลุ่มโดยไม่ตั้งใจ',cta:'ส่งคำชวน',exclude:g.members,next:sel=>{
+   if(!sel.size)return false;sel.forEach(by=>sendDM(by,{act:aid}));log('activity_invite_sent',{id:aid,n:sel.size});toast(`ส่งคำชวนให้ ${sel.size} คนแล้ว · รอเพื่อนกดเข้าร่วมเอง`)}})},
+ gcAdd(id){const g=S.gc[id];if(g.kind==='act')return A.actInvite(g.act);
+  pickPeople({title:'เพิ่มคนเข้ากลุ่ม',sub:'ไม่จำกัดจำนวน · คนที่ถูกเพิ่มออกจากกลุ่มเองได้ทุกเมื่อ',cta:'เพิ่ม',exclude:g.members,next:sel=>{
+   if(!sel.size)return false;sel.forEach(b=>g.members.push(b));gcPush(id,{sys:1,t:`คุณเพิ่ม ${[...sel].map(b=>userOf(b).n).join(', ')}`},{notify:false});
+   log('group_member_added',{id,n:sel.size,members:g.members.length});setTimeout(()=>gcInfo(id),50)}})},
+ actMore(id){sheet(`<h2 class="h1">กิจกรรมนี้</h2><button class="row" data-act="actInvite" data-arg="${id}"><span class="t"><b>📨 ส่งคำชวนเพื่อน</b><span>เพื่อนได้การ์ดในแชท แล้วกดเข้าร่วมเอง</span></span></button><button class="row" data-act="report" data-arg=""><span class="t"><b style="color:var(--danger)">รายงานกิจกรรม</b><span>ไม่ปลอดภัย หลอกลวง หรือไม่เหมาะสม · ทีมงานตรวจภายใน 24 ชม.</span></span></button>`)},
+ actHome(){if(AMAP)AMAP.setView([13.7375,100.5290],15.5)},
+ actLocate(){getPos(p=>{log('activity_map_located',{far:hav(p,{lat:CU[0],lng:CU[1]})>2500});if(AMAP){AMAP.setView([p.lat,p.lng],15.5);renderActMap()}},()=>toast('เปิดตำแหน่งไม่ได้ · ดูแผนที่จุฬาฯ แทน'))},
+});}
+
+
+/* ================= v2.5 round 2 · navigation: Bubble is its own tab =================
+   หน้าแรก · บับเบิล · ＋ · แชท · ฉัน (docked). The bell moves to the header.
+   ＋ on Bubble creates an activity; anywhere else it asks: post or activity. */
+ICON.bub='<circle cx="9.5" cy="9.5" r="6.5"/><circle cx="17.5" cy="17" r="3.8"/><path d="M7 7.5a3 3 0 0 1 2.5-1.3"/>';
+S.view='uni';if(S.tab==='home'&&S.lastView==='bubble')S.tab='bubble';
+const bellBtn=()=>{const u=S.notifs.filter(n=>!n.read).length;return `<button class="iconbtn bell" data-act="tab" data-arg="notif" aria-label="แจ้งเตือน${u?' '+u+' รายการใหม่':''}">${I('bell')}${u?`<span class="bdot">${u}</span>`:''}</button>`};
+function render(keep){stopActive();const pv=[...PV];
+ if(AMAP&&S.tab!=='bubble'){try{AMAP.remove()}catch(e){}AMAP=null}
+ if(S.tab==='home')renderHome(keep);else if(S.tab==='bubble')renderActMap();else if(S.tab==='notif')renderNotif();else if(S.tab==='chat')renderChat();else if(S.sub==='settings')renderSettings();else renderMe();
+ pv.forEach(e=>{e.classList.add('still');app.appendChild(e)})}
+function hdrHTML(){
+ return `<div class="hdr"><div class="hdr-row"><div class="uni">จุฬาฯ ${VERIFIED}</div><div style="display:flex;gap:8px">${bellBtn()}<button class="iconbtn pqh" data-act="promptHub" aria-label="คำถามวันนี้">${PROMPT.e}${iAnswered()?'':'<span class="pdot"></span>'}</button></div></div>
+  <div class="feedtabs"><span class="feedtab on" style="pointer-events:none">ฟีดมหาลัย</span><div class="seg"><button class="${S.sort==='hot'?'on':''}" data-act="sort" data-arg="hot">มาแรง</button><button class="${S.sort==='new'?'on':''}" data-act="sort" data-arg="new">ล่าสุด</button></div></div></div>`}
+function renderHome(keep){
+ const prevTop=keep&&$('#feed')?$('#feed').scrollTop:0;
+ if(LAYOUT==='feed'){renderFeedB(prevTop);return}
+ const list=feedList();
+ app.innerHTML=`<div class="scr imm story ${list[0]&&list[0].kind==='voice'?'lit':''}"><div id="feed">${withPQ(list.map(slideHTML))}</div>
+  <div class="chrome">${hdrHTML()}</div>
+  ${tabbarHTML()}</div>`;
+ const f=$('#feed'); f.scrollTop=prevTop; bindFeed(f); bindPQ(f);
+}
+function tabbarHTML(){
+ const dm=Object.values(S.dm||{}).reduce((a,t)=>a+(t.unread||0),0)+Object.values(S.gc||{}).filter(g=>g.members.includes('me')).reduce((a,g)=>a+(g.unread||0),0);
+ const live=actsLive().filter(a=>actStatus(a)==='live').length;
+ const t=(k,ic,l,dot,cls='')=>`<button class="tab ${cls} ${S.tab===k?'on':''}" data-act="tab" data-arg="${k}" aria-label="${l}">${I(ic)}${l}${dot?`<span class="dot">${dot}</span>`:''}</button>`;
+ return `<nav class="tabbar dock">${t('home','home','หน้าแรก')}${t('bubble','bub','บับเบิล',0,live?'livedot':'')}<button class="tab tplus" data-act="createHub" aria-label="${S.tab==='bubble'?'สร้างกิจกรรม':'สร้างโพสต์หรือกิจกรรม'}"><span>${I('plus')}</span></button>${t('chat','send','แชท',dm)}${t('me','user','ฉัน')}</nav>`}
+
+/* the Bubble tab: map + pull-up list of activities */
+function peekHTML(){const list=actsLive().sort(actSort),live=list.filter(a=>actStatus(a)==='live').length;
+ return `<div class="apeek ${S.peekOpen?'open':''}" id="apeek"><button class="aph" data-act="peekToggle" aria-expanded="${!!S.peekOpen}"><span class="grab"></span><span class="pt"><b>${list.length} กิจกรรม${live?` · <em>🟢 ${live} กำลังเกิดขึ้น</em>`:''}</b><small>${S.peekOpen?'แตะเพื่อกลับไปดูแผนที่':'ปัดขึ้นเพื่อดูทั้งหมด'}</small></span></button>
+  <div class="apl">${list.map(actCard).join('')||'<p class="cap" style="padding:8px 4px">ยังไม่มีกิจกรรมในตัวกรองนี้ · แตะ “＋ กิจกรรม” ด้านบนเพื่อสร้าง</p>'}</div></div>`}
+function bindPeek(){const p=$('#apeek'),h=p&&$('.aph',p);if(!h)return;let y0=null;
+ h.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+ h.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(Math.abs(dy)>28){e.preventDefault();setPeek(dy<0)}})}
+function setPeek(open){S.peekOpen=open;const p=$('#apeek');if(!p)return;p.classList.toggle('open',open);$('.aph',p).setAttribute('aria-expanded',open);const sm=$('.aph small',p);if(sm)sm.textContent=open?'แตะเพื่อกลับไปดูแผนที่':'ปัดขึ้นเพื่อดูทั้งหมด';log('activity_sheet',{open})}
+function renderActMap(){
+ const f=S.af||'all',ch=(k,l)=>`<button class="chip ${f===k?'on':''}" data-act="actFilter" data-arg="${k}">${l}</button>`;
+ app.innerHTML=`<div class="scr abv"><div class="hdr"><div class="hdr-row"><div class="uni">บับเบิล</div><div style="display:flex;gap:8px;align-items:center"><button class="hcreate" data-act="actCreate">＋ กิจกรรม</button>${bellBtn()}</div></div><p class="abv-sub">กิจกรรมที่นิสิตจุฬาฯ ชวนกันไปเจอจริงๆ</p></div>
+  <div class="amapw"><div id="amap"></div>
+  <div class="afilt">${ch('all','ทั้งหมด')}${ch('live','🟢 ตอนนี้')}${ch('today','วันนี้')}${ch('open','♾️ ไม่กำหนดเวลา')}</div>
+  <div class="aside"><button class="iconbtn abtn" data-act="actLocate" aria-label="ตำแหน่งของฉัน">◎</button></div>
+  <div class="afar" hidden><span>ห่างจุฬาฯ <b></b> · ยังไม่มีกิจกรรมแถวนี้</span><button data-act="actHome">กลับไปจุฬาฯ</button></div>
+  ${peekHTML()}</div>${tabbarHTML()}</div>`;
+ bindPeek();
+ const el=$('#amap');if(AMAP){try{AMAP.remove()}catch(e){}AMAP=null}
+ AMAP=baseMap(el,{c:S.amC||[13.7375,100.5290],z:S.amZ||15.5});if(!AMAP)return;
+ AMAP.on('moveend',()=>{const c=AMAP.getCenter();S.amC=[c.lat,c.lng];S.amZ=AMAP.getZoom();farCheck()});setTimeout(farCheck,80);
+ AMAP.on('click',()=>{if(S.peekOpen)setPeek(false)});
+ if(MEPOS)L.marker([MEPOS.lat,MEPOS.lng],{icon:L.divIcon({className:'',html:'<div class="me-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(AMAP);
+ const groups={};actsLive().forEach(a=>{(groups[actKey(a)]=groups[actKey(a)]||[]).push(a)});
+ Object.entries(groups).forEach(([k,list])=>{list.sort(actSort);const top=list[0],mem=list.reduce((t,a)=>t+actMembers(a).length,0),live=list.some(a=>actStatus(a)==='live'),mine=list.some(joined);
+  const sz=Math.round(40+Math.min(22,Math.sqrt(mem)*2.8));
+  const icon=L.divIcon({className:'',html:`<div class="abub ${live?'live':''} ${mine?'mine':''}" style="--s:${sz}px"><span class="c"><span class="e">${top.e}</span>${list.length>1?`<span class="n">${list.length}</span>`:''}</span><b>${esc(top.loc.n)}</b></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
+  L.marker([top.loc.lat,top.loc.lng],{icon,riseOnHover:true,keyboard:true,title:top.loc.n}).addTo(AMAP).on('click',()=>actPlaceSheet(k))});
+ setTimeout(()=>AMAP&&AMAP.invalidateSize(),60);
+ if(!S.amSeen){S.amSeen=1;save();setTimeout(()=>toast('🫧 บับเบิลคือกิจกรรมที่นิสิตสร้าง แตะเพื่อดูและเข้าร่วม'),500)}
+ log('activity_map_opened',{filter:f,bubbles:Object.keys(groups).length})}
+
+{Object.assign(A,{
+ tab(t){closePages();if(t==='notif'){S.prevTab=S.tab!=='notif'?S.tab:S.prevTab}S.tab=t;S.sub=null;save();render()},
+ notifBack(){A.tab(S.prevTab||'home')},
+ createHub(){if(S.tab==='bubble'){log('create_hub',{from:'bubble',pick:'activity'});actCreate();return}
+  log('create_hub',{from:S.tab});
+  sheet(`<h2 class="h1">สร้างอะไรดี</h2><div class="chub"><button data-act="hubPost"><span class="ci">📸</span><b>โพสต์</b><small>รูปหรือเสียง นิสิตจุฬาฯ ทั้งมหาลัยเห็น</small></button><button data-act="hubAct"><span class="ci">🫧</span><b>กิจกรรม</b><small>ชวนคนมาเจอกันจริงๆ ขึ้นบนแผนที่บับเบิล</small></button></div>`)},
+ hubPost(){closeSheet(true);log('create_hub_pick',{pick:'post'});A.compose()},
+ hubAct(){closeSheet(true);log('create_hub_pick',{pick:'activity'});actCreate()},
+ peekToggle(){setPeek(!S.peekOpen)},
+ actFilter(k){S.af=k;save();renderActMap()},
+ actsNear(pid){const l=locOf(postById(pid));closeSheet(true);if(SV){const e=SV.el;stopActive();SV=null;e.remove()}closePages();S.tab='bubble';S.amC=[l.lat,l.lng];S.amZ=17;save();render()},
+});}
+
+
+/* ================= v2.5 round 3 (28 Nov): multi-day activities, pill tab bar, ＋ is for posts ================= */
+
+/* ---------- time: longer periods and a custom end ---------- */
+const multiDay=(s,e)=>new Date(s).toDateString()!==new Date(e).toDateString()&&e-s>=12*H1;
+const sod=t=>new Date(t).setHours(0,0,0,0),spanDays=(s,e)=>e-s>=DAY?Math.ceil((e-s)/DAY-1e-9):Math.round((sod(e)-sod(s))/DAY)+1;
+function actTime(a){if(!a.time)return 'ไม่กำหนดเวลา · เข้าร่วมได้ตลอด';const st=actStatus(a),{s,e}=a.time,lv=st==='live'?'🟢 กำลังเกิดขึ้น · ':'';
+ if(multiDay(s,e))return `${lv}${dayLbl(s)} ${fmtT(s)} – ${dayLbl(e)} ${fmtT(e)} (${spanDays(s,e)} วัน)`;
+ return `${lv}${dayLbl(s)} ${fmtT(s)}–${fmtT(e)}`}
+function actTimeShort(a){const st=actStatus(a);if(!a.time)return '♾️ ไม่กำหนดเวลา';const {s,e}=a.time,md=multiDay(s,e);
+ if(st==='live')return '🟢 ตอนนี้ – '+(md?dayLbl(e)+' ':'')+fmtT(e);if(st==='ended')return 'จบแล้ว';return '🕔 '+dayLbl(s)+' '+fmtT(s)+(md?` · ${spanDays(s,e)} วัน`:'')}
+function dtSpan(){const s=midnight(CA.day)+CA.st*60000;
+ if(CA.endMode==='custom')return{s,e:midnight(CA.eday)+CA.et*60000};return{s,e:s+CA.dur*60000}}
+function dtHTML(){const n=nowMin(),wd=d=>d.toLocaleDateString('th-TH',{weekday:'short'}),mo=d=>d.toLocaleDateString('th-TH',{month:'short'});
+ const dayPill=(i,on,act)=>{const d=new Date(midnight(i));return `<button class="dday ${on?'on':''}" data-act="${act}" data-arg="${i}"><small>${i===0?'วันนี้':i===1?'พรุ่งนี้':wd(d)}</small><b>${d.getDate()}</b><span>${mo(d)}</span></button>`};
+ const days=[...Array(30)].map((_,i)=>dayPill(i,CA.day===i,'dtDay')).join('');
+ const slots=[];for(let m=6*60;m<=23*60+30;m+=30){const past=CA.day===0&&m+30<=n;slots.push(`<button class="dslot ${CA.st===m?'on':''}" data-act="dtSlot" data-arg="${m}" ${past?'disabled':''}>${hm(m)}</button>`)}
+ const custom=CA.endMode==='custom',sp=dtSpan(),bad=sp.e<=sp.s,live=!bad&&sp.s<=Date.now()&&Date.now()<sp.e,md=multiDay(sp.s,sp.e);
+ const q=(k,l)=>`<button class="chip" data-act="dtQuick" data-arg="${k}">${l}</button>`;
+ const dur=(m,l)=>`<button class="pick ${!custom&&CA.dur===m?'on':''}" data-act="dtDur" data-arg="${m}">${l}</button>`;
+ let endUI='';
+ if(custom){const eDays=[...Array(31)].map((_,k)=>CA.day+k).map(i=>dayPill(i,CA.eday===i,'dtEDay')).join('');
+  const eSlots=[];for(let m=0;m<=23*60+30;m+=30){const before=CA.eday===CA.day&&m<=CA.st;eSlots.push(`<button class="dslot ${CA.et===m?'on':''}" data-act="dtESlot" data-arg="${m}" ${before?'disabled':''}>${hm(m)}</button>`)}
+  endUI=`<div class="dend"><div class="dtl">จบวันไหน</div><div class="drow" id="erow">${eDays}</div><div class="dtl">จบกี่โมง</div><div class="drow" id="esrow">${eSlots.join('')}</div></div>`}
+ return `<div class="dq">${q('now','⚡ ตอนนี้เลย')}${q('eve','🌇 เย็นนี้ 17:00')}${q('night','🌙 คืนนี้ 19:00')}${q('tmr','☀️ พรุ่งนี้ 10:00')}${q('wknd','🏕️ เสาร์–อาทิตย์นี้')}</div>
+  <div class="dtl">เริ่มวันไหน</div><div class="drow" id="drow">${days}</div>
+  <div class="dtl">เริ่มกี่โมง</div><div class="drow" id="srow">${slots.join('')}</div>
+  <div class="dtl">นานเท่าไหร่</div>
+  <div class="ddur">${dur(60,'1 ชม.')}${dur(120,'2 ชม.')}${dur(180,'3 ชม.')}${dur(360,'ครึ่งวัน')}</div>
+  <div class="ddur" style="margin-top:6px">${dur(1440,'1 วัน')}${dur(2880,'2 วัน')}${dur(4320,'3 วัน')}${dur(10080,'1 สัปดาห์')}<button class="pick ${custom?'on':''}" data-act="dtCustom">📅 เลือกวันจบเอง</button></div>
+  ${endUI}
+  <div class="dsum ${bad?'bad':''}">${bad?'⚠️ เวลาจบต้องอยู่หลังเวลาเริ่ม':`${live?'🟢 ':'🕔 '}<b>${dayLbl(sp.s)} ${fmtT(sp.s)} – ${md?dayLbl(sp.e)+' ':''}${fmtT(sp.e)}</b>${md?` · ${spanDays(sp.s,sp.e)} วัน`:(new Date(sp.e).getDate()!==new Date(sp.s).getDate()?' (ข้ามวัน)':'')}${live?' · เริ่มทันที':''}`}</div>`}
+
+/* ---------- floating pill tab bar (icon-only, like Instagram / Threads); ＋ always makes a post ---------- */
+function tabbarHTML(){
+ const dm=Object.values(S.dm||{}).reduce((a,t)=>a+(t.unread||0),0)+Object.values(S.gc||{}).filter(g=>g.members.includes('me')).reduce((a,g)=>a+(g.unread||0),0);
+ const live=actsLive().filter(a=>actStatus(a)==='live').length;
+ const t=(k,ic,l,dot,cls='')=>`<button class="tab ${cls} ${S.tab===k?'on':''}" data-act="tab" data-arg="${k}" aria-label="${l}${dot?' · '+dot+' ใหม่':''}" ${S.tab===k?'aria-current="page"':''}><span class="tp">${I(ic)}</span>${dot?`<span class="dot">${dot}</span>`:''}</button>`;
+ return `<nav class="tabbar pill" aria-label="เมนูหลัก">${t('home','home','หน้าแรก')}${t('bubble','bub','บับเบิล',0,live?'livedot':'')}<button class="tab tplus" data-act="compose" aria-label="สร้างโพสต์"><span>${I('plus')}</span></button>${t('chat','send','แชท',dm)}${t('me','user','ฉัน')}</nav>`}
+
+{Object.assign(A,{
+ dtDur(m){CA.endMode='dur';CA.dur=+m;log('activity_duration',{min:+m});paintDT(false)},
+ dtCustom(){CA.endMode='custom';const e=CA.st+CA.dur;CA.eday=CA.day+Math.floor(e/1440);CA.et=Math.min(23*60+30,Math.round((e%1440)/30)*30);if(CA.eday===CA.day&&CA.et<=CA.st){CA.eday=CA.day+1}log('activity_duration',{custom:true});paintDT(false);
+  requestAnimationFrame(()=>{const r=$('#erow'),on=r&&$('.on',r);if(on)r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.clientWidth/2;const s=$('#esrow'),o2=s&&$('.on',s);if(o2)s.scrollLeft=o2.offsetLeft-s.clientWidth/2+o2.clientWidth/2})},
+ dtEDay(i){CA.eday=+i;if(CA.eday===CA.day&&CA.et<=CA.st)CA.et=Math.min(23*60+30,CA.st+60);paintDT(false)},
+ dtESlot(m){CA.et=+m;paintDT(false)},
+ dtDay(i){const shift=+i-CA.day;CA.day=+i;if(CA.day===0&&CA.st+30<=nowMin())dtDefaults();if(CA.endMode==='custom')CA.eday=Math.max(CA.day,CA.eday+shift);paintDT(false)},
+ dtQuick(k){const n=nowMin();CA.endMode='dur';
+  if(k==='now'){CA.day=0;CA.st=Math.floor(n/30)*30}else if(k==='eve'){CA.day=n<17*60?0:1;CA.st=17*60}else if(k==='night'){CA.day=n<19*60?0:1;CA.st=19*60}else if(k==='tmr'){CA.day=1;CA.st=10*60}
+  else if(k==='wknd'){const wd=new Date().getDay();const toSat=(6-wd+7)%7;CA.day=wd===0?0:toSat;CA.st=10*60;CA.endMode='custom';CA.eday=wd===0?0:toSat+1;CA.et=18*60;if(CA.day===0&&CA.st+30<=n){CA.st=Math.floor(n/30)*30;if(CA.eday===0&&CA.et<=CA.st)CA.eday=1}}
+  log('activity_time_quick',{k});paintDT(true)},
+ caCreate(){if(CA&&CA.timed){const sp=dtSpan();if(sp.e<=sp.s){toast('เวลาจบต้องอยู่หลังเวลาเริ่ม');return}}caCreate()},
+});}
+
+
+/* ================= v2.5 round 4 (28 Nov): free start/end date + time, glass tab bar, no prompt button ================= */
+
+/* header: the daily question now lives only in the feed */
+function hdrHTML(){
+ return `<div class="hdr"><div class="hdr-row"><div class="uni">จุฬาฯ ${VERIFIED}</div><div style="display:flex;gap:8px">${bellBtn()}</div></div>
+  <div class="feedtabs"><span class="feedtab on" style="pointer-events:none">ฟีดมหาลัย</span><div class="seg"><button class="${S.sort==='hot'?'on':''}" data-act="sort" data-arg="hot">มาแรง</button><button class="${S.sort==='new'?'on':''}" data-act="sort" data-arg="new">ล่าสุด</button></div></div></div>`}
+
+/* ---------- start + end, each with a calendar and a time wheel (like iOS / Google Calendar) ----------
+   CA.ts / CA.te are timestamps. Moving the start keeps the length; the end can be any later moment. */
+const STEP=5, ROWH=40;
+const sod2=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const tod=t=>t-sod2(t);
+function dtDefaults(){if(typeof CA.ts==='number')return;const n=Date.now(),s=Math.ceil((n+30*60000)/18e5)*18e5;CA.ts=s;CA.te=s+2*H1;CA.open=null;CA.cal=null}
+function dtSpan(){return{s:CA.ts,e:CA.te}}
+function dLong(t){const d=new Date(t),l=dayLbl(t);return l==='วันนี้'||l==='พรุ่งนี้'?`${l} ${d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})}`:d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:new Date().getFullYear()===d.getFullYear()?undefined:'numeric'})}
+function lenLbl(ms){const m=Math.round(ms/60000);if(m<60)return m+' นาที';const h=m/60;if(h<24)return (Math.round(h*10)/10)+' ชม.';const d=Math.floor(h/24),rh=Math.round(h-d*24);return d+' วัน'+(rh?` ${rh} ชม.`:'')}
+function dsumHTML(){const s=CA.ts,e=CA.te,bad=e<=s,live=!bad&&s<=Date.now()&&Date.now()<e,past=!bad&&e<=Date.now();
+ if(bad)return `<div class="dsum bad">⚠️ เวลาจบต้องอยู่หลังเวลาเริ่ม</div>`;
+ if(past)return `<div class="dsum bad">⚠️ ช่วงเวลานี้ผ่านไปแล้ว</div>`;
+ return `<div class="dsum">${live?'🟢 เริ่มทันที · ':'⏱ '}ยาว <b>${lenLbl(e-s)}</b>${e-s<DAY&&new Date(s).getDate()!==new Date(e).getDate()?' · ข้ามวัน':''}</div>`}
+function calHTML(which){const sel=which==='s'?CA.ts:CA.te,min=which==='s'?sod2(Date.now()):sod2(CA.ts);
+ const base=new Date(CA.cal||sel);base.setDate(1);base.setHours(0,0,0,0);const y=base.getFullYear(),mo=base.getMonth();
+ const first=base.getDay(),days=new Date(y,mo+1,0).getDate(),today=sod2(Date.now()),limit=sod2(Date.now()+180*DAY);
+ const prevOk=new Date(y,mo,0).getTime()>=min,nextOk=new Date(y,mo+1,1).getTime()<=limit;
+ let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+ for(let d=1;d<=days;d++){const t=new Date(y,mo,d).getTime(),dis=t<min||t>limit,on=t===sod2(sel),inr=which==='e'&&t>sod2(CA.ts)&&t<sod2(CA.te);
+  cells+=`<button class="cd ${on?'on':''} ${t===today?'today':''} ${inr?'inr':''}" data-act="dtDate" data-arg="${which}|${t}" ${dis?'disabled':''} aria-label="${new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'long'})}">${d}</button>`}
+ return `<div class="cal"><div class="calh"><button class="iconbtn" data-act="dtMonth" data-arg="-1" ${prevOk?'':'disabled'} aria-label="เดือนก่อน">‹</button><b>${base.toLocaleDateString('th-TH',{month:'long',year:'numeric'})}</b><button class="iconbtn" data-act="dtMonth" data-arg="1" ${nextOk?'':'disabled'} aria-label="เดือนถัดไป">›</button></div>
+  <div class="calw">${['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<span>${x}</span>`).join('')}</div><div class="calg">${cells}</div></div>`}
+function wheelHTML(which){const t=which==='s'?CA.ts:CA.te,d=new Date(t);
+ const col=(k,n,step,val)=>`<div class="wcol" data-w="${k}">${[...Array(n)].map((_,i)=>`<button class="wi ${i*step===val?'on':''}" data-act="dtWheel" data-arg="${which}|${k}|${i*step}">${String(i*step).padStart(2,'0')}</button>`).join('')}</div>`;
+ return `<div class="wheel" data-which="${which}">${col('h',24,1,d.getHours())}<span class="wsep">:</span>${col('m',60/STEP,STEP,Math.floor(d.getMinutes()/STEP)*STEP)}<span class="wband"></span></div>
+  <div class="wq">${which==='e'?[[30,'+30 นาที'],[60,'+1 ชม.'],[120,'+2 ชม.'],[180,'+3 ชม.']].map(([m,l])=>`<button class="chip" data-act="dtPlus" data-arg="${m}">${l}</button>`).join(''):''}</div>`}
+function dtRow(which){const t=which==='s'?CA.ts:CA.te,o=CA.open||'',bad=which==='e'&&CA.te<=CA.ts;
+ return `<div class="dtrow ${o[0]===which?'open':''}"><span class="dl">${which==='s'?'เริ่ม':'จบ'}</span>
+  <button class="dval ${o===which+'d'?'on':''}" data-act="dtOpen" data-arg="${which}d">${dLong(t)}</button>
+  <button class="tval ${o===which+'t'?'on':''} ${bad?'bad':''}" data-act="dtOpen" data-arg="${which}t">${fmtT(t)}</button></div>
+  ${o===which+'d'?calHTML(which):o===which+'t'?wheelHTML(which):''}`}
+function dtHTML(){const q=(k,l)=>`<button class="chip" data-act="dtQuick" data-arg="${k}">${l}</button>`;
+ return `<div class="dq">${q('now','⚡ ตอนนี้เลย')}${q('eve','🌇 เย็นนี้')}${q('tmr','☀️ พรุ่งนี้')}${q('wknd','🏕️ เสาร์–อาทิตย์นี้')}</div>
+  <div class="dtbox">${dtRow('s')}<div class="dtdiv"></div>${dtRow('e')}</div>${dsumHTML()}`}
+function paintDT(){const box=$('#dtp');if(!box)return;box.innerHTML=dtHTML();
+ $$('.wheel',box).forEach(w=>{const which=w.dataset.which;$$('.wcol',w).forEach(c=>{const on=$('.wi.on',c);if(on)c.scrollTop=on.offsetTop-c.clientHeight/2+ROWH/2;
+  let tm=0;c.onscroll=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!CA||!c.isConnected)return;const i=Math.round(c.scrollTop/ROWH),it=$$('.wi',c)[i];if(!it)return;const v=+it.dataset.arg.split('|')[2];
+   if(!it.classList.contains('on')){$$('.wi',c).forEach(x=>x.classList.toggle('on',x===it));dtSetTime(which,c.dataset.w,v,false)}},110)}})})}
+function dtRefresh(){const box=$('#dtp');if(!box)return;
+ ['s','e'].forEach(w=>{const row=$$('.dtrow',box)[w==='s'?0:1];if(!row)return;const t=w==='s'?CA.ts:CA.te;$('.dval',row).textContent=dLong(t);const tv=$('.tval',row);tv.textContent=fmtT(t);tv.classList.toggle('bad',w==='e'&&CA.te<=CA.ts)});
+ const s=$('.dsum',box);if(s){const d=document.createElement('div');d.innerHTML=dsumHTML();s.replaceWith(d.firstElementChild)}}
+function setStart(t){const len=CA.te-CA.ts;CA.ts=t;CA.te=t+Math.max(len,15*60000)}
+function dtSetTime(which,k,v,repaint=true){const t=which==='s'?CA.ts:CA.te,d=new Date(t);if(k==='h')d.setHours(v);else d.setMinutes(v);
+ if(which==='s')setStart(d.getTime());else CA.te=d.getTime();if(repaint)paintDT();else dtRefresh()}
+
+{Object.assign(A,{
+ dtOpen(k){CA.open=CA.open===k?null:k;CA.cal=null;log('activity_time_field',{k});paintDT()},
+ dtMonth(dl){const b=new Date(CA.cal||(CA.open[0]==='s'?CA.ts:CA.te));b.setDate(1);b.setMonth(b.getMonth()+ +dl);CA.cal=b.getTime();paintDT()},
+ dtDate(arg){const [w,t]=arg.split('|'),day=+t;if(w==='s')setStart(day+tod(CA.ts));else CA.te=day+tod(CA.te);CA.open=w+'t';CA.cal=null;paintDT()},
+ dtWheel(arg){const [w,k,v]=arg.split('|');dtSetTime(w,k,+v)},
+ dtPlus(m){CA.te=CA.ts+ +m*60000;paintDT()},
+ dtQuick(k){const n=Date.now(),at=(off,h,m=0)=>{const d=new Date(sod2(n)+off*DAY);d.setHours(h,m,0,0);return d.getTime()};
+  if(k==='now'){CA.ts=Math.floor(n/(STEP*60000))*STEP*60000;CA.te=CA.ts+2*H1}
+  else if(k==='eve'){const off=new Date().getHours()<17?0:1;CA.ts=at(off,17);CA.te=at(off,20)}
+  else if(k==='tmr'){CA.ts=at(1,10);CA.te=at(1,12)}
+  else if(k==='wknd'){const wd=new Date().getDay(),toSat=wd===0?-1:6-wd;CA.ts=Math.max(at(toSat,10),Math.floor(n/18e5)*18e5);CA.te=at(toSat+1,18)}
+  CA.open=null;log('activity_time_quick',{k});paintDT()},
+ caCreate(){if(CA&&CA.timed){if(CA.te<=CA.ts){toast('เวลาจบต้องอยู่หลังเวลาเริ่ม');return}if(CA.te<=Date.now()){toast('ช่วงเวลานี้ผ่านไปแล้ว');return}}caCreate()},
 });}
 
 
