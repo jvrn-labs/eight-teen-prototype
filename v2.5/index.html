@@ -1360,8 +1360,9 @@ button.popt:active{transform:scale(.97)}
 .tpost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px 26px;text-align:center}
 .tpost.line{box-shadow:inset 0 0 0 1px var(--border)}
 .tpost p{margin:0;white-space:pre-wrap;word-break:break-word;font:800 22px/1.4 var(--f-d)}
-.tpost p.xl{font-size:34px;line-height:1.3}.tpost p.l{font-size:27px}.tpost p.m{font-size:21px}.tpost p.s{font:600 17px/1.55 var(--f-b);text-align:left}
-.pd-media .tpost{position:relative;min-height:320px;border-radius:20px}
+.tpost p.xl{font-size:34px;line-height:1.3}.tpost p.l{font-size:27px}.tpost p.m{font-size:21px}.tpost p.s{font:600 17px/1.55 var(--f-b);text-align:left}.tpost p.xs{font:500 15px/1.55 var(--f-b);text-align:left}
+.tpost{overflow:hidden}.tpost:has(+ .pvoice){padding-bottom:110px}
+.pd-media .tpost{position:absolute;inset:0}
 .tstage textarea.bgon{color:var(--tfg,#fff);background:var(--tbg)!important;font:800 26px/1.4 var(--f-d);text-align:center;padding-top:60px}
 .tstage textarea.bgon::placeholder{color:currentColor;opacity:.6}
 .tdots .dots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
@@ -1683,7 +1684,7 @@ function pvoiceHTML(it){const v=it.voice,f=fx(v.filter);
 function frameHTML(it,o={}){
  const src=srcOf(it); let m='';
  if(it.kind==='photo') m=`<img class="blur" src="${src}" alt=""><img class="ph" src="${src}" alt="" style="${pfx(it.pf).css?'filter:'+pfx(it.pf).css:''}">${frameDeco(it)}${it.voice?pvoiceHTML(it):''}`;
- else if(it.kind==='text'&&it.tb!=null){m=tpostHTML(it)}else if(it.kind==='text'){const b=BG[it.bg??1];m=`<div class="vbg" style="background:${b.bg}"><span class="deco" style="background:${b.d}"></span><span class="deco2" style="background:${b.d2}"></span></div><div class="tcard"><p>${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`;}
+ else if(it.kind==='text'){m=tpostHTML(it)}else if(it.kind==='text'){const b=BG[it.bg??1];m=`<div class="vbg" style="background:${b.bg}"><span class="deco" style="background:${b.d}"></span><span class="deco2" style="background:${b.d2}"></span></div><div class="tcard"><p>${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`;}
  else if(it.kind==='gif') m=`<img class="blur" src="${src}" alt=""><img class="gf" src="${src}" alt="GIF"><span class="gifb">GIF</span>`;
  else if(it.kind==='voice'){const f=fx(it.filter), b=BG[it.bg||0];
   m=`<div class="vbg" style="background:${b.bg}"><span class="deco" style="background:${b.d}"></span><span class="deco2" style="background:${b.d2}"></span></div>
@@ -2988,7 +2989,7 @@ function renderPostDetail(){
  el.innerHTML=`<div class="pvh"><button class="iconbtn" data-act="closeStack" aria-label="กลับ">${I('back')}</button><b>โพสต์</b><button class="iconbtn sm0" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div>
  <div class="pd-body">
   <div class="pd-auth"><button class="sauth" data-act="profile" data-arg="${p.by}" style="display:flex;border-radius:50%" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div class="t"><button class="sname" data-act="profile" data-arg="${p.by}">${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</button><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div></div>
-  ${p.kind==='text'&&p.tb==null?`<div class="fbt" style="margin:0 16px">${esc(p.text)}</div>`:`<div class="pd-media" ${p.kind==='photo'?`data-act="viewPostImg" data-arg="${p.id}" aria-label="ดูรูปเต็ม"`:''}>${frameHTML(p)}</div>${p.kind==='photo'&&p.text?`<p class="pd-cap">${esc(p.text)}</p>`:''}`}
+  ${`<div class="pd-media" ${p.kind==='photo'?`data-act="viewPostImg" data-arg="${p.id}" aria-label="ดูรูปเต็ม"`:''}>${frameHTML(p)}</div>${p.kind==='photo'&&p.text?`<p class="pd-cap">${esc(p.text)}</p>`:''}`}
   <div class="pd-acts">${ateBtn(p)}<button class="rb" data-act="pdComments" aria-label="คอมเมนต์"><span class="o">${I('bubble')}</span>${n}</button>${shareBtn(p)}</div>
   ${chips?`<div class="pd-chips">${chips}</div>`:''}
   <div class="pd-ch" id="pdc"><h2 class="h2">คอมเมนต์ ${n}</h2>${n>1?`<div class="seg"><button class="${SV.lsort==='old'?'on':''}" data-act="cmtSort" data-arg="old">ตามเวลา</button><button class="${SV.lsort==='top'?'on':''}" data-act="cmtSort" data-arg="top">เด่น</button></div>`:''}</div>
@@ -4013,8 +4014,8 @@ const TBGS=[
  {bg:'linear-gradient(135deg,#f97316,#e11d48)',fg:'#fff'},{bg:'linear-gradient(135deg,#14b8a6,#65a30d)',fg:'#fff'},{bg:'#0b1026',fg:'#c6f43b'},
  {bg:'#c6f43b',fg:'#0b1026'},{bg:'linear-gradient(160deg,#fde68a,#fca5a5)',fg:'#0b1026'},{bg:'linear-gradient(160deg,#e4d6ff,#c9f2ea)',fg:'#0b1026'},{bg:'#ffffff',fg:'#0b1026',line:1}];
 const tbOf=it=>it.tb!=null?TBGS[it.tb]:null;
-const tsize=n=>n<=40?'xl':n<=90?'l':n<=180?'m':'s';
-function tpostHTML(it){const t=TBGS[it.tb]||TBGS[0];return `<div class="tpost ${t.line?'line':''}" style="background:${t.bg};color:${t.fg}"><p class="${tsize((it.text||'').length)}">${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`}
+const tsize=n=>n<=40?'xl':n<=90?'l':n<=180?'m':n<=380?'s':'xs';
+function tpostHTML(it){const t=TBGS[it.tb??9]||TBGS[9];return `<div class="tpost ${t.line?'line':''}" style="background:${t.bg};color:${t.fg}"><p class="${tsize((it.text||'').length)}">${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`}
 
 /* ---------- 6 · full-size image viewer (posts, comments, chat) ---------- */
 function openViewer(src,o={}){if(!src)return;log('image_viewer_opened',{from:o.from||''});
@@ -4129,7 +4130,7 @@ function toEdit(media){const v=C&&C.uni&&C.media&&C.media.voice;C.media=media;if
  uniPost(){const t=$('#utx');if(t)C.txt=t.value;if(!uniOK())return;const x=(C.txt||'').trim(),m=C.media,v=m&&m.voice;
   if(m&&m.kind==='photo'){m.text=x;C.tb=null}
   else if(v&&!x){C.media={kind:'voice',blob:v.blob,dur:v.dur,text:v.text||'',src:v.src};C.filter=v.filter||C.filter;C.tb=null}
-  else{C.media={kind:'text',text:x,voice:v||null};C.tb=C.tbg!=null&&x.length<=180?C.tbg:null;C.bg=null}
+  else{C.media={kind:'text',text:x,voice:v||null};C.tb=C.tbg!=null&&x.length<=180?C.tbg:9;C.bg=null}
   if(C.media.kind!=='photo')C.stickers=C.stickers.filter(s=>s.t==='prompt');
   log('composer_post',{kind:C.media.kind,voice:!!v,bg:C.tb,loc:!!C.loc,len:x.length,draft:!!C.fromDraft});
   S.uniTip=1;S.draft=null;save();guardPost()},
