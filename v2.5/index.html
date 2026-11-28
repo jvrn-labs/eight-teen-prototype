@@ -2422,14 +2422,16 @@ async function sendReply(){
 
 const AVS=['../img/av/blossom.jpg','../img/av/cat.jpg','../img/av/dog.jpg','../img/av/tea.jpg','../img/av/sky.jpg','../img/av/sneakers.jpg'];
 let PF=null;
-function profSheet(after){PF={name:S.me.prof.name||'',img:S.me.prof.img||null,av:S.me.prof.av||null,after};AVP.tab=null;paintProf(false)}
+function profSheet(after){PF={name:S.me.prof.name||'',img:S.me.prof.img||null,av:S.me.prof.av||null,sid:!!S.showId,after};AVP.tab=null;paintProf(false)}
 function paintProf(inplace){
  const up=PF.img&&PF.img.startsWith('data:'), ini=esc([...(PF.name.trim()||'?')][0]);
- const html=`<h2 class="h1">ชื่อและรูปของคุณ</h2><p class="sub">ขึ้นในทุกโพสต์ คอมเมนต์ และแชทของคุณ · ชื่ออะไรก็ได้ที่คุณเลือก</p>
+ const html=`<h2 class="h1">แก้โปรไฟล์</h2><p class="sub">ขึ้นในทุกโพสต์ คอมเมนต์ และแชทของคุณ · ชื่ออะไรก็ได้ที่คุณเลือก</p>
   <div class="lbl2" style="margin-top:0">ชื่อที่คนอื่นเห็น</div><input class="input" id="pfName" maxlength="20" placeholder="เช่น มิ้นท์ หรือ ปั้น วิศวะ" value="${esc(PF.name)}">
   <div class="lbl2">รูปโปรไฟล์</div>${avPicker('pf')}
-  <button class="btn primary block" data-act="pfSave">บันทึก</button>`;
+  <button class="row" id="pfSid" type="button" style="margin-top:6px"><span class="t"><b>แสดงคณะและชั้นปีในโพสต์</b><span>${PF.sid?`ขึ้นว่า “${meLabel()}” ในโพสต์`:'ปิดอยู่ · โพสต์ขึ้นแค่ “นิสิตจุฬาฯ”'}</span></span><span class="tg ${PF.sid?'on':''}"></span></button>
+  <button class="btn primary block" style="margin-top:14px" data-act="pfSave">บันทึก</button>`;
  const sh=inplace&&$('.sheetw .sheet'); if(sh)sh.innerHTML='<div class="grab"></div>'+html; else sheet(html);
+ const sd=$('#pfSid');if(sd)sd.onclick=()=>{PF.sid=!PF.sid;$('.tg',sd).classList.toggle('on',PF.sid);$('.t span',sd).textContent=PF.sid?`ขึ้นว่า “${meLabel()}” ในโพสต์`:'ปิดอยู่ · โพสต์ขึ้นแค่ “นิสิตจุฬาฯ”'};
  const i=$('#pfName'); i.oninput=()=>{PF.name=i.value;PF.name=i.value;avRefresh()};
 }
 
@@ -2976,7 +2978,7 @@ function renderMe(){
  <div class="me-band" style="padding-top:var(--st)"><span class="c1"></span><span class="c2"></span><span class="c3"></span><button class="iconbtn gear" data-act="openSettings" aria-label="ตั้งค่า">${I('gear')}</button></div>
  <div class="me-av">${avHTML(a,'big')}</div>
  <div class="pad" style="margin-top:12px"><h1 class="h1">${a.n}</h1><div class="muted" style="font-size:13.5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap">${S.me.fac?meLabel()+' · ':''}นิสิตจุฬาฯ ${VERIFIED}</div></div>
- <div class="me-acts"><button class="btn soft" data-act="editProf">แก้ชื่อและรูป</button><button class="btn soft" data-act="shareProf" data-arg="me">แชร์โปรไฟล์</button></div>
+ <div class="me-acts"><button class="btn soft" data-act="editProf">แก้โปรไฟล์</button><button class="btn soft" data-act="shareProf" data-arg="me">แชร์โปรไฟล์</button></div>
  <div class="stats"><div><b>${mine.length}</b><span>โพสต์</span></div><div><b>${nf(ateGot)}</b><span>ATE ที่ได้</span></div><div><b>${myReplies}</b><span>คอมเมนต์</span></div></div>
  <p class="pf-note">${I('lock','xs')} คนอื่นเห็นหน้านี้เมื่อแตะชื่อคุณ · สถิติ ATE แยกคณะ/ปี เห็นแค่คุณ</p>
  <div class="sec">โพสต์ของฉัน</div>
@@ -3039,14 +3041,13 @@ async function shareOut(pid,to){const p=postById(pid),url=location.origin+locati
 function postSheet(inplace){
  const pl=C.place&&place(C.place), v=C.media.voice||(C.media.kind==='voice'?C.media:null), a=userAv('me');
  const html=`<h2 class="h1">พร้อมโพสต์</h2><p class="sub">ไปถึงนิสิตจุฬาฯ ทั้งมหาลัย · ไม่ต้องมีผู้ติดตาม · คนนอกจุฬาฯ มองไม่เห็น</p>
-  <div class="pswho">${avHTML(a)}<div><b>${a.n}</b><span>${C.showId?esc(meLabel()):'นิสิตจุฬาฯ'}${C.loc?` · 📍 ${esc(C.loc.n)}`:''}</span></div><button class="ul" data-act="editProfPost">แก้ชื่อ/รูป</button></div>
-  <div style="height:4px"></div>
+  <div class="pswho">${avHTML(a)}<div><b>${a.n}</b><span>${C.showId?esc(meLabel()):'นิสิตจุฬาฯ'}${C.loc?` · 📍 ${esc(C.loc.n)}`:''}</span></div></div>
+  <p class="cap" style="margin:8px 0 2px">เปลี่ยนชื่อ รูป หรือการแสดงคณะ/ปี ได้ที่หน้าโปรไฟล์</p>
   <button class="row" data-act="placeSheetPS"><span class="t"><b>📍 ตำแหน่ง</b><span>${C.loc?esc(C.loc.n)+(C.loc.exact?' · พิกัด GPS จริง':''):'ไม่ใส่ (ไม่บังคับ) · คนดูเปิดใน Google Maps ได้'}</span></span>${I('chev','sm')}</button>
-  <button class="row" id="sid"><span class="t"><b>แสดงคณะและชั้นปี</b><span>${C.showId?`ขึ้นว่า “${meLabel()}”`:'ปิดอยู่ · ขึ้นแค่ “นิสิตจุฬาฯ”'}</span></span><span class="tg ${C.showId?'on':''}"></span></button>
   ${v?`<div class="row"><span class="t"><b>คำบรรยายอัตโนมัติ</b><span>${v.text?'พร้อมแล้ว':esc(v.noSR?noSR:'ไม่ได้ยินคำพูด')}</span></span></div>`:''}
   <button class="btn primary block" style="margin-top:14px" data-act="doPost">โพสต์เลย</button>`;
  const sh=inplace&&$('.sheetw .sheet'); if(sh)sh.innerHTML='<div class="grab"></div>'+html; else sheet(html);
- $('#sid').onclick=()=>{C.showId=!C.showId;postSheet(true)}}
+ C.showId=!!S.showId}
 
 /* ---------- actions ---------- */
 {const _tab=A.tab,_more=A.more;
@@ -3511,7 +3512,7 @@ function openLoc(pid){const p=postById(pid),l=p&&locOf(p);if(!l)return;log('post
  avEmo(i){const t=avTarget();t.img=null;t.av={t:'emo',i:+i};avDone('character')},
  avClr(){avTarget().img=null;avDone('removed_photo')},
  avUp(){const f=$('#filein');f.value='';f.onchange=()=>{const file=f.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=256;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);URL.revokeObjectURL(img.src);avTarget().img=c.toDataURL('image/jpeg',.85);avDone('photo')};img.src=URL.createObjectURL(file)};f.click()},
- pfSave(){const n=($('#pfName').value||'').trim();if(!n){toast('ใส่ชื่อก่อน');return}S.me.prof={name:n,img:PF.img,av:PF.av||null};save();log('profile_set',{photo:!!PF.img,av:PF.img?'photo':(PF.av&&PF.av.t)||'initials'});const after=PF.after;PF=null;closeSheet(true);if(after)after();else render(true);toast('บันทึกแล้ว')},
+ pfSave(){const n=($('#pfName').value||'').trim();if(!n){toast('ใส่ชื่อก่อน');return}S.me.prof={name:n,img:PF.img,av:PF.av||null};if(S.showId!==!!PF.sid)log('show_faculty_changed',{on:!!PF.sid});S.showId=!!PF.sid;save();log('profile_set',{photo:!!PF.img,av:PF.img?'photo':(PF.av&&PF.av.t)||'initials'});const after=PF.after;PF=null;closeSheet(true);if(after)after();else render(true);toast('บันทึกแล้ว')},
  /* chat */
  openGC(id){openGC(id)},
  gcInfo(id){gcInfo(id)},
