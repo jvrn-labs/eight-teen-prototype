@@ -1720,7 +1720,7 @@ function storyChips(p){const pl=p.place&&place(p.place);
 function slideHTML(p){
  const al=aliasMap(p), a=idOf(p,al), n=p.replies.length, u=unseenOf(p).length;
  const avs=[...new Map(p.replies.map(r=>[r.by,r])).values()].slice(0,3).map(r=>avHTML(idOf(r,al),'sm')).join('');
- return `<section class="slide ${p.kind==='voice'?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
+ return `<section class="slide ${isLight(p)?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
   <div class="stop">${avHTML(a)}<div><b>${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นักศึกษาจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div><button class="sico" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div></div>
   <div class="sbar">${storyChips(p)}<div class="sact">
    <button class="sreply" data-act="openStack" data-arg="${p.id}">${n?`<span class="avs">${avs}</span>${n} คอมเมนต์${u?` <span class="newb">ใหม่ ${u}</span>`:''}`:`${I('mic','sm')} คอมเมนต์คนแรกเลย…`}</button>
@@ -1730,7 +1730,7 @@ function slideHTML(p){
 function slideHTML_v23(p){
  const al=aliasMap(p), n=p.replies.length;
  const avs=[...new Map(p.replies.map(r=>[r.by,r])).values()].slice(0,3).map(r=>avHTML(idOf(r,al),'sm')).join('');
- return `<section class="slide ${p.kind==='voice'?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
+ return `<section class="slide ${isLight(p)?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
   <div class="rail">${sameBtn(p)}
    <button class="rb ${p.ated?'on':''}" data-act="ate" data-arg="${p.id}"><span class="o">${I(p.ated?'flameF':'flame')}</span>${nf(p.ate)}</button>
    <button class="rb" data-act="openStack" data-arg="${p.id}"><span class="o">${I('bubble')}</span>${n}</button>
@@ -2939,7 +2939,7 @@ function storyChips(p){const c=ateStatChip(p)+reachChip(p)+bubbleChip(p)+(p.prom
 function slideHTML(p){
  const a=userAv(p.by), n=p.replies.length, u=unseenOf(p).length;
  const avs=[...new Set(p.replies.map(r=>r.by))].slice(0,3).map(b=>avHTML(userAv(b),'sm')).join('');
- return `<section class="slide ${p.kind==='voice'?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
+ return `<section class="slide ${isLight(p)?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
   <div class="stop"><button class="sauth" data-act="profile" data-arg="${p.by}" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div><button class="sname" data-act="profile" data-arg="${p.by}">${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</button><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div><button class="sico" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div></div>
   <div class="sbar">${storyChips(p)}<div class="sact">
    <button class="sreply" data-act="openStack" data-arg="${p.id}">${n?`<span class="avs">${avs}</span>${n} คอมเมนต์${u?` <span class="newb">ใหม่ ${u}</span>`:''}`:`${I('mic','sm')} คอมเมนต์คนแรกเลย…`}</button>
@@ -4136,6 +4136,46 @@ function toEdit(media){const v=C&&C.uni&&C.media&&C.media.voice;C.media=media;if
 });}
 {const _ge=A.guardEdit;Object.assign(A,{guardEdit(){if(C&&C.uni&&C.uniSnap){closeSheet();C.media=C.uniSnap.media;C.stickers=C.uniSnap.stickers;C.uniSnap=null;renderUni();return}_ge()}});
  const _up=A.uniPost;A.uniPost=function(){if(C)C.uniSnap={media:C.media,stickers:[...C.stickers]};_up()}}
+
+
+/* ================= v2.5 round 7 (29 Nov): sample posts made with the new composer =================
+   Every type the composer can make shows up: text on a background, long plain text, text + voice,
+   photo + caption, edited photo (filter/frame/stickers), photo + voice, voice only, location (place or GPS),
+   daily-question answers. Post ids stay the same so comments, nested replies and ATE stats still attach. */
+function seed25(ps){const now=Date.now(),byId=id=>ps.find(p=>p.id===id);
+ const cap=(id,text,extra={})=>{const p=byId(id);if(!p)return;p.text=text;p.stickers=(p.stickers||[]).filter(s=>s.t!=='text');Object.assign(p,extra)};
+ const toText=(id,text,tb,extra={})=>{const p=byId(id);if(!p)return;Object.assign(p,{kind:'text',src:null,key:null,dur:null,filter:null,bg:null,text,tb,stickers:(p.stickers||[]).filter(s=>s.t==='prompt')},extra)};
+ const R=r=>Object.assign({id:uid('r'),stickers:[],ate:0,ated:false},r,{at:now-(r.ago||0)*60000});
+ const mk=o=>Object.assign({kind:'text',stickers:[],place:null,loc:null,showId:null,prompt:false,ate:0,ated:false,as:null,voice:null,bg:null,same:0,samed:false,sf:{},sy:{}},o,{at:now-(o.ago||0)*60000,replies:(o.replies||[]).map(R)});
+ /* text on a background (the Facebook-style posts) */
+ toText('c1','โรงอาหารขึ้นราคาอีกแล้ว ข้าวไข่เจียว 45 บาท 😭',3);
+ toText('c3','สไลด์ 80 หน้าใน 1 คาบ ใครตามทันบอกที 😵‍💫',0);
+ toText('n1','ถามจริง ถอนรายวิชาหลังกำหนด ต้องไปยื่นที่ไหน 🥲 ถามเพื่อนแล้วไม่มีใครรู้',8);
+ /* text + voice: typed hook, the story told in a voice clip */
+ const p2=byId('p2');if(p2){const v={src:p2.src,dur:p2.dur,text:p2.text,filter:p2.filter};toText('p2','หอในชั้น 4 ตีสามเมื่อคืน มีใครได้ยินเหมือนกันบ้าง 😨 อัดเสียงเล่าไว้ให้ฟัง',5,{voice:v})}
+ /* photo + caption typed in the composer */
+ cap('p1','ร้านใหม่หลังสามย่าน ATE มาก 🔥 ข้าวมันไก่ 50 บาท ไก่นุ่ม น้ำจิ้มเด็ด');
+ cap('c2','แอร์ห้องเรียนชั้น 4 พังมา 3 อาทิตย์ เรียนแบบซาวน่า 🥵');
+ cap('c4','รอรถป๊อป 25 นาที มาถึงก็เต็ม 🚌');
+ cap('p3','สอบเสร็จแล้ววว 🎉 คืนนี้ไปไหนกันดี');
+ cap('p5','ศาลาตอนกลางคืนสวยไม่ไหว ✨');
+ cap('p6','พี่ยามสายแดนซ์ 🕺 ใครมีคลิปส่งมาที');
+ cap('p9','ชั้น 3 ที่นั่งว่างเพียบตอนนี้ ⚡ ปลั๊กครบทุกโต๊ะ',{place:null,loc:{n:'ใกล้หอสมุดกลาง (GPS)',lat:13.73852,lng:100.53231,exact:true,mode:'gps'}});
+ cap('p10','เที่ยงนี้กินไรดี 🍜 สามย่านคนเยอะมาก');
+ cap('p11','ซ้อมรับน้องเสร็จแล้ว เหนื่อยแต่สนุก 🥁');
+ /* new text posts */
+ const add=[
+  mk({id:'t1',by:'u41',text:'ใครเรียน Stat ตอนเก้าโมงบ้าง อาจารย์ปล่อยเลทเกือบทุกคาบ วิ่งไปเรียนวิชาต่อไม่ทันเลย 🥲',tb:1,ago:6,ate:980,replies:[{by:'u42',kind:'gif',src:'../img/gif/confused.gif',ago:5,ate:12},{by:'u43',kind:'text',text:'เซคเราก็เป็น ต้องวิ่งไปตึกมหาจักรีทุกคาบ',ago:4,ate:21}]}),
+  mk({id:'t2',by:'u44',text:'ร้านข้าวมันไก่หน้าคณะวิทย์ คิวยาวไปถึงประตูแล้ว 😩 อัดเสียงคนในคิวมาให้ฟัง',tb:7,voice:{src:'audio/r4.m4a',dur:3.9,text:'ร้านนี้คิวยาวมากตอนเที่ยง ไปบ่ายดีกว่า',filter:'mask'},ago:12,ate:640,replies:[{by:'u45',kind:'gif',src:'../img/gif/hungry.gif',ago:10,ate:9}]}),
+  mk({id:'t3',by:'u46',text:'หอสมุดกลางแอร์เย็นมาก ใครอยู่ชั้น 2 มีเสื้อกันหนาวให้ยืมไหม 🥶',tb:6,place:'lib',ago:2,ate:210}),
+  mk({id:'t4',by:'u47',as:{n:'ใบเตย',img:'../img/av/petals.jpg'},showId:'วิทยาศาสตร์ · ปี 1',text:'มีใครมีชีทสรุป Calculus 1 บ้างไหมคะ ขอแลกกับขนมได้ 🍪 สอบมิดเทอมวันจันทร์แล้ว',tb:2,ago:11,ate:96,replies:[{by:'u48',kind:'gif',src:'../img/gif/thanks.gif',ago:9,ate:3}]}),
+  mk({id:'t5',by:'u49',showId:'นิเทศฯ · ปี 3',text:'รีวิววิชาเลือกเสรี ดนตรีวิจักษ์ 🎻\nงานน้อย ได้ฟังดนตรีสดเกือบทุกคาบ อาจารย์ใจดีมาก\nสอบปลายภาคเป็นเขียนความรู้สึกหลังฟังเพลง ไม่ต้องท่องอะไรเลย\nใครหาตัวช่วยเกรดเทอมหน้า แนะนำตัวนี้ ✨',tb:9,ago:48,ate:1310,replies:[{by:'u50',kind:'text',text:'ลงทะเบียนแย่งกันโหดมากนะ ต้องกดตอนเปิดวินาทีแรก',ago:40,ate:88}]}),
+ ];
+ return [...add,...ps]}
+/* light backgrounds need dark text on the post chrome */
+[6,7,8,9].forEach(i=>{if(TBGS[i])TBGS[i].light=1});
+const isLight=p=>p.kind==='voice'||(p.kind==='text'&&(p.tb==null||!!(TBGS[p.tb]||{}).light));
+if(!S.seed25){const mine=S.posts.filter(p=>p.by==='me');S.posts=[...mine,...seed25(seedSame(seedLayout(seed())))];UMAP=null;seedText();seedNested();S.seed25=1;save()}
 
 
 /* ============ boot ============ */
