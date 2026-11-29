@@ -283,6 +283,7 @@ svg.i.sm{width:18px;height:18px} svg.i.xs{width:15px;height:15px} svg.i.lg{width
 .sec{margin:26px 20px 10px;font:700 17px/1 var(--f-d)}
 .mine{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 20px}
 .mine button{aspect-ratio:3/4;border-radius:14px;background-size:cover;background-position:center;position:relative;overflow:hidden;text-align:left;padding:8px;font:600 12px/1.35 var(--f-d);display:flex;align-items:flex-start}
+.mine button .tt,.grid button .tt{display:-webkit-box;-webkit-line-clamp:5;line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:break-word;font:700 12px/1.4 var(--f-d)}
 .mine button .n{position:absolute;left:6px;bottom:6px;font:700 11px/1 var(--f-n);display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.94);color:var(--ink);padding:4px 7px;border-radius:99px}
 .empty{margin:0 20px;padding:26px 18px;border-radius:22px;background:var(--surface);text-align:center;color:var(--ink2);display:flex;flex-direction:column;gap:12px;align-items:center}
 .card2{margin:0 20px;background:var(--surface);border-radius:20px;padding:2px 16px}
@@ -1363,6 +1364,15 @@ button.popt:active{transform:scale(.97)}
 .tpost p.xl{font-size:34px;line-height:1.3}.tpost p.l{font-size:27px}.tpost p.m{font-size:21px}.tpost p.s{font:600 17px/1.55 var(--f-b);text-align:left}.tpost p.xs{font:500 15px/1.55 var(--f-b);text-align:left}
 .tpost{overflow:hidden}.tpost:has(+ .pvoice){padding-bottom:110px}
 .pd-media .tpost{position:absolute;inset:0}
+/* long text: keep clear of the author row; if it still doesn't fit, fade + อ่านต่อ (opens full text) */
+.tpost:has(p.s),.tpost:has(p.xs){padding-top:78px}.tpost p.s,.tpost p.xs{width:100%}
+.tpost .tmore{display:none}
+.tpost.long{align-items:flex-start}
+.tpost.long p{max-height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 96px),transparent calc(100% - 24px));mask-image:linear-gradient(#000 calc(100% - 96px),transparent calc(100% - 24px))}
+.tpost.long .tmore{display:block;position:absolute;left:26px;bottom:22px;font:800 15px/1 var(--f-d);padding:12px 16px 12px 0;text-decoration:underline;text-underline-offset:3px}
+.tpost.long:has(+ .pvoice) .tmore{bottom:118px}
+.rdm p{margin:6px 0 8px;white-space:pre-wrap;word-break:break-word;font:500 16px/1.65 var(--f-b);color:var(--ink)}
+.rdm .who{display:flex;gap:10px;align-items:center;margin:4px 0 10px;font:700 15px/1.2 var(--f-d)}
 .tstage textarea.bgon{color:var(--tfg,#fff);background:var(--tbg)!important;font:800 26px/1.4 var(--f-d);text-align:center;padding-top:60px}
 .tstage textarea.bgon::placeholder{color:currentColor;opacity:.6}
 .tdots .dots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
@@ -1779,7 +1789,8 @@ function bubbleHTML(){
  </div>
  <p class="pad cap" style="margin-top:10px">โพสต์ที่ติดสถานที่จะขึ้นที่นี่ 72 ชม. ไม่มีการแชร์ตำแหน่งของคุณ</p>`;
 }
-function thumbStyle(it){const s=srcOf(it);if(it.kind==='text'&&it.tb!=null)return `background:${TBGS[it.tb].bg}`;return it.kind==='voice'||it.kind==='text'?`background:${BG[it.bg||0].bg}`:`background-image:url('${s}')`}
+function thumbText(p){if(p.kind!=='text')return '';const t=tbOf(p)||TBGS[9];return `<span class="tt" style="color:${t.fg}">${esc((p.text||'').slice(0,160))}</span>`}
+function thumbStyle(it){const s=srcOf(it);if(it.kind==='text'&&it.tb!=null)return `background:${TBGS[it.tb].bg}${TBGS[it.tb].line?';box-shadow:inset 0 0 0 1px var(--border)':''}`;return it.kind==='voice'||it.kind==='text'?`background:${BG[it.bg||0].bg}`:`background-image:url('${s}')`}
 function renderNotif(){
  const list=[...S.notifs].sort((a,b)=>b.at-a.at);
  app.innerHTML=`<div class="scr"><div class="hdr"><div class="hdr-row"><button class="iconbtn" data-act="notifBack" aria-label="กลับ">${I('back')}</button><div class="uni">แจ้งเตือน</div></div></div>
@@ -1798,7 +1809,7 @@ function renderMe(){
  <div class="pad" style="margin-top:14px"><div class="note">${I('mask','sm')}<div><b>ไม่มีหน้าโปรไฟล์สาธารณะ</b><br>โพสต์ไม่ระบุตัวตนขึ้นเป็นชื่อเล่นสุ่ม โยงกันไม่ได้ · โพสต์ที่เลือก “ใช้ชื่อฉัน” เพื่อนจะเห็นชื่อและรูปของคุณ<br><button class="ul" data-act="editProf">${mp?'แก้ชื่อและรูป':'ตั้งชื่อและรูป'}</button></div></div></div>
  <div class="stats"><div><b>${mine.length}</b><span>โพสต์</span></div><div><b>${myReplies}</b><span>คอมเมนต์</span></div><div><b>${nf(ateGot)}</b><span>ATE ที่ได้</span></div></div>
  <div class="sec">โพสต์ของฉัน</div>
- ${mine.length?`<div class="mine">${mine.map(p=>`<button style="${thumbStyle(p)}" data-act="openMine" data-arg="${p.id}">${p.kind==='voice'?`<span>🎙 ${esc((p.text||'คลิปเสียง').slice(0,40))}</span>`:''}<span class="n">${I('bubble','xs')} ${p.replies.length} · 🔥 ${nf(p.ate)} · 🙋 ${nf(p.same||0)}</span></button>`).join('')}</div>`
+ ${mine.length?`<div class="mine">${mine.map(p=>`<button style="${thumbStyle(p)}" data-act="openMine" data-arg="${p.id}">${p.kind==='voice'?`<span>🎙 ${esc((p.text||'คลิปเสียง').slice(0,40))}</span>`:thumbText(p)}<span class="n">${I('bubble','xs')} ${p.replies.length} · 🔥 ${nf(p.ate)} · 🙋 ${nf(p.same||0)}</span></button>`).join('')}</div>`
  :`<div class="empty"><div class="tile" style="width:76px;height:76px;font-size:34px;border-radius:24px;box-shadow:6px 6px 0 var(--lime)">🎙</div><b class="h2" style="color:var(--ink)">ยังไม่มีโพสต์</b>ลองตอบคำถามวันนี้ดูไหม ไม่มีใครรู้ว่าเป็นคุณ<button class="btn primary sm" data-act="openPromptCompose">${PROMPT.e} ตอบคำถามวันนี้</button></div>`}
  <p class="cap" style="text-align:center;margin-top:18px">EIGHT TEEN v2.5 · ฟีดเต็มจอ · ทั้งจุฬาฯ ได้ยิน · ต้นแบบสำหรับทดสอบ · 27 พ.ย. 2026</p></div>${tabbarHTML()}</div>`;
 }
@@ -3011,7 +3022,7 @@ function cView(rid){const p=SV&&postById(SV.pid),r=p&&p.replies.find(x=>x.id===r
  const fr=$('.fr',el);if(r.voice)activate(fr,{loop:true})}
 
 /* ---------- profiles ---------- */
-function tileHTML(p){return `<button style="${thumbStyle(p)}" data-act="openPost" data-arg="${p.id}">${p.kind==='voice'?`<span>🎙 ${esc((p.text||'คลิปเสียง').slice(0,40))}</span>`:''}<span class="n">🔥 ${nf(p.ate)} · ${I('bubble','xs')} ${p.replies.length}</span></button>`}
+function tileHTML(p){return `<button style="${thumbStyle(p)}" data-act="openPost" data-arg="${p.id}">${p.kind==='voice'?`<span>🎙 ${esc((p.text||'คลิปเสียง').slice(0,40))}</span>`:thumbText(p)}<span class="n">🔥 ${nf(p.ate)} · ${I('bubble','xs')} ${p.replies.length}</span></button>`}
 function openProfile(by){
  if(by==='me'){closePages();if(SV){const e=SV.el;SV=null;e.remove()}S.tab='me';S.sub=null;save();render();return}
  const u=userOf(by),a=userAv(by),posts=S.posts.filter(p=>p.by===by).sort((x,y)=>y.at-x.at);
@@ -4015,7 +4026,7 @@ const TBGS=[
  {bg:'#c6f43b',fg:'#0b1026'},{bg:'linear-gradient(160deg,#fde68a,#fca5a5)',fg:'#0b1026'},{bg:'linear-gradient(160deg,#e4d6ff,#c9f2ea)',fg:'#0b1026'},{bg:'#ffffff',fg:'#0b1026',line:1}];
 const tbOf=it=>it.tb!=null?TBGS[it.tb]:null;
 const tsize=n=>n<=40?'xl':n<=90?'l':n<=180?'m':n<=380?'s':'xs';
-function tpostHTML(it){const t=TBGS[it.tb??9]||TBGS[9];return `<div class="tpost ${t.line?'line':''}" style="background:${t.bg};color:${t.fg}"><p class="${tsize((it.text||'').length)}">${esc(it.text)}</p></div>${it.voice?pvoiceHTML(it):''}`}
+function tpostHTML(it){const t=TBGS[it.tb??9]||TBGS[9];return `<div class="tpost ${t.line?'line':''}" style="background:${t.bg};color:${t.fg}"><p class="${tsize((it.text||'').length)}">${esc(it.text)}</p><button class="tmore" data-act="readMore" data-arg="${it.id}" style="color:${t.fg}">อ่านต่อ</button></div>${it.voice?pvoiceHTML(it):''}`}
 
 /* ---------- 6 · full-size image viewer (posts, comments, chat) ---------- */
 function openViewer(src,o={}){if(!src)return;log('image_viewer_opened',{from:o.from||''});
@@ -4111,7 +4122,7 @@ function toEdit(media){const v=C&&C.uni&&C.media&&C.media.voice;C.media=media;if
  uniCam(){C.txt=($('#utx')||{}).value??C.txt;C.mode='photo';C.step='capture';renderComposer()},
  uniGallery(){C.txt=($('#utx')||{}).value??C.txt;A.gallery()},
  uniVoice(){C.txt=($('#utx')||{}).value??C.txt;if(!C.media)C.media={kind:'text'};log('composer_attach',{type:'voice'});pvRecord()},
- uniPalette(){if(hasPhoto())return;C.palette=!C.palette;if(C.palette&&C.tbg==null&&bgAllowed())C.tbg=1;C.focus=true;renderUni()},
+ uniPalette(){if(hasPhoto())return;if(C.palette||C.tbg!=null){C.palette=false;C.tbg=null}else{C.palette=true;if(bgAllowed())C.tbg=1}C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
  uniTbg(k){C.tbg=k===''?null:+k;C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
  uniLoc(){C.txt=($('#utx')||{}).value??C.txt;locPicker({init:C.loc||null,title:'ติดตำแหน่งให้โพสต์',where:'post',allowNone:true,done:l=>{C.loc=l;closeSheet(true);renderUni()},cancel:()=>closeSheet(),none:()=>{C.loc=null;closeSheet(true);renderUni()}})},
  uniEdit(){C.step='edit';renderComposer()},
@@ -4178,6 +4189,12 @@ function seed25(ps){const now=Date.now(),byId=id=>ps.find(p=>p.id===id);
 const isLight=p=>p.kind==='voice'||(p.kind==='text'&&(p.tb==null||!!(TBGS[p.tb]||{}).light));
 if(!S.seed25){const mine=S.posts.filter(p=>p.by==='me');S.posts=[...mine,...seed25(seedSame(seedLayout(seed())))];UMAP=null;seedText();seedNested();S.seed25=1;save()}
 
+
+/* long text posts: mark .tpost.long when the text overflows its card */
+function fitTposts(){$$('.tpost').forEach(t=>{const p=t.querySelector('p');if(!p||!t.clientHeight)return;const cs=getComputedStyle(t),room=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);t.classList.toggle('long',p.scrollHeight>room+2)})}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitTposts()})}).observe(app,{childList:true,subtree:true});addEventListener('resize',fitTposts)}
+Object.assign(A,{readMore(id){let it=postById(id);if(!it)S.posts.some(p=>(it=p.replies.find(r=>r.id===id)));if(!it)return;const a=userAv(it.by);log('text_read_more',{pid:id,len:(it.text||'').length});
+ sheet(`<div class="rdm"><div class="who">${avHTML(a)}<span>${a.n}</span></div><p>${esc(it.text)}</p></div>`)}});
 
 /* ============ boot ============ */
 (async()=>{
