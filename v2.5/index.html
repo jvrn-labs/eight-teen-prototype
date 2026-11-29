@@ -939,6 +939,7 @@ button.popt:active{transform:scale(.97)}
 .msg{max-width:78%;padding:9px 13px;border-radius:20px;font:500 15px/1.45 var(--f-b);background:var(--surface);align-self:flex-start;word-break:break-word}
 .msg.me{align-self:flex-end;background:var(--brand);color:#fff}
 .msg.typing{color:var(--muted);font-style:italic}
+.edtx{min-height:120px;resize:none;font:500 16px/1.5 var(--f-b);padding:12px 14px}
 .dmtime{align-self:center;font:600 11.5px/1 var(--f-n);color:var(--muted);margin:8px 0 2px}
 .dmpost{display:flex;gap:10px;align-items:center;max-width:78%;padding:8px;border-radius:18px;border:1px solid var(--border);background:var(--canvas);text-align:left;align-self:flex-start}
 .dmpost.me{align-self:flex-end}
@@ -1468,7 +1469,18 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>n>=10000?(n/1000).toFixed(0)+'K':n>=1000?(n/1000).toFixed(1).replace('.0','')+'K':String(n);
 const uid=p=>p+Math.random().toString(36).slice(2,9);
-const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'เมื่อกี้':m<60?m+' นาที':m<1440?Math.floor(m/60)+' ชม.':Math.floor(m/1440)+' วัน'};
+/* relative time like IG/X/FB: now · 5 นาที · 3 ชม. · เมื่อวาน · 4 วัน · then a date (year only if not this year) */
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const dayDiff=t=>Math.round((dayStart(Date.now())-dayStart(t))/864e5);
+const thDate=t=>{const d=new Date(t);return d.toLocaleDateString('th-TH',d.getFullYear()===new Date().getFullYear()?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'2-digit'})};
+const hhmm=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const ago=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return 'เมื่อกี้';if(m<60)return m+' นาที';if(m<1440&&dayDiff(t)===0)return Math.floor(m/60)+' ชม.';
+ const dd=Math.max(1,dayDiff(t));if(m<1440)return Math.floor(m/60)+' ชม.';return dd===1?'เมื่อวาน':dd<7?dd+' วัน':thDate(t)};
+const fullStamp=t=>{const d=new Date(t);return d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})+' เวลา '+hhmm(t)+' น.'};
+/* chat dividers like Messenger/IG/LINE: 14:30 · เมื่อวาน 14:30 · ศ. 14:30 · 27 พ.ย. 14:30 */
+const chatStamp=t=>{const dd=dayDiff(t);return dd<=0?'วันนี้ '+hhmm(t):dd===1?'เมื่อวาน '+hhmm(t):dd<7?new Date(t).toLocaleDateString('th-TH',{weekday:'short'})+' '+hhmm(t):thDate(t)+' '+hhmm(t)};
+const needStamp=(m,prev)=>!prev||!prev.at||!m.at||m.at-prev.at>=60*60000||dayStart(m.at)!==dayStart(prev.at);
+const pAgo=p=>`<time title="${fullStamp(p.at)}">${ago(p["at"])}</time>${p.edited?' · แก้ไขแล้ว':''}`;
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const app=$('#app');
@@ -1565,6 +1577,14 @@ const maskNames=(text,hits)=>hits.reduce((x,h)=>x.split(h).join(h.startsWith('@'
 const meLabel=()=>S.me&&S.me.fac&&S.me.year?`${S.me.fac} · ${S.me.year}`:'นักศึกษาจุฬาฯ';
 const FACS=['วิศวฯ','อักษรฯ','วิทยาศาสตร์','บัญชีฯ','นิติฯ','รัฐศาสตร์','เศรษฐศาสตร์','นิเทศฯ','ครุฯ','สถาปัตย์ฯ','แพทย์ฯ','ทันตะฯ','เภสัชฯ','สัตวแพทย์ฯ','จิตวิทยา','ศิลปกรรมฯ','สหเวชฯ','พยาบาลฯ','วิทยาศาสตร์การกีฬา','หลักสูตรอินเตอร์'];
 const YEARS=['ปี 1','ปี 2','ปี 3','ปี 4','ปี 5+','ป.โท / เอก'];
+/* Chula's academic year starts in August. We keep the intake year (รุ่น, พ.ศ.) and derive ปี N from it,
+   so "ปี 2" becomes "ปี 3" by itself next August. Intake is pre-filled from the student ID in the email
+   (6730012321@… → รุ่น 67 = 2567); the student can still correct it (repeat a year, transfer, etc.). */
+const acadYearBE=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+543-(d.getMonth()<7?1:0)};
+const intakeFromEmail=e=>{const m=/^(\d{2})\d{8}@student\.chula\.ac\.th$/.exec(e||'');return m?2500+(+m[1]):null};
+const yearFromIntake=en=>{const n=acadYearBE()-en+1;return n<1?YEARS[0]:n>=5?YEARS[4]:YEARS[n-1]};
+const intakeFromYear=y=>{const i=YEARS.indexOf(y);return i<0||i>4?null:acadYearBE()-i};
+function rollYear(){if(!S.me||!S.me.intake)return;const y=yearFromIntake(S.me.intake);if(S.me.year!==y){const from=S.me.year;S.me.year=y;save();if(from&&S.onb)log('year_rolled_over',{from,to:y,intake:S.me.intake})}}
 
 function seed_v24(){
  const now=Date.now();
@@ -1732,7 +1752,7 @@ function feedList(){
 }
 function whoHTML(p,al){
  const a=idOf(p,al); const pl=p.place&&place(p.place);
- return `<div class="who">${avHTML(a)}<div><b>${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นักศึกษาจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div></div>
+ return `<div class="who">${avHTML(a)}<div><b>${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นักศึกษาจุฬาฯ')} · ${pAgo(p)} · ${seenBtn(p,'short')}</span></div></div>
  ${pl||p.prompt||p.same||underGuar(p)?`<div style="display:flex;gap:6px;flex-wrap:wrap">${reachChip(p)}${sameChip(p)}${pl?`<button class="chip" data-act="openPlace" data-arg="${pl.id}">${I('pin','xs')} ${esc(pl.n)}</button>`:''}${p.prompt?`<button class="chip brand" data-act="openPrompt">${PROMPT.e} คำถามวันนี้</button>`:''}</div>`:''}`;
 }
 function storyChips(p){const pl=p.place&&place(p.place);
@@ -1743,7 +1763,7 @@ function slideHTML(p){
  const al=aliasMap(p), a=idOf(p,al), n=p.replies.length, u=unseenOf(p).length;
  const avs=[...new Map(p.replies.map(r=>[r.by,r])).values()].slice(0,3).map(r=>avHTML(idOf(r,al),'sm')).join('');
  return `<section class="slide ${isLight(p)?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
-  <div class="stop">${avHTML(a)}<div><b>${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นักศึกษาจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div><button class="sico" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div></div>
+  <div class="stop">${avHTML(a)}<div><b>${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นักศึกษาจุฬาฯ')} · ${pAgo(p)} · ${seenBtn(p,'short')}</span></div><button class="sico" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div></div>
   <div class="sbar">${storyChips(p)}<div class="sact">
    <button class="sreply" data-act="openStack" data-arg="${p.id}">${n?`<span class="avs">${avs}</span>${n} คอมเมนต์${u?` <span class="newb">ใหม่ ${u}</span>`:''}`:`${I('mic','sm')} คอมเมนต์คนแรกเลย…`}</button>
    ${sameBtn(p)}<button class="rb ${p.ated?'on':''}" data-act="ate" data-arg="${p.id}" aria-label="ATE"><span class="o">${I(p.ated?'flameF':'flame')}</span>${nf(p.ate)}</button>
@@ -1825,7 +1845,9 @@ function renderMe(){
  <p class="cap" style="text-align:center;margin-top:18px">EIGHT TEEN v2.5 · ฟีดเต็มจอ · ทั้งจุฬาฯ ได้ยิน · ต้นแบบสำหรับทดสอบ · 27 พ.ย. 2026</p></div>${tabbarHTML()}</div>`;
 }
 const facPicker=()=>`<div class="lbl2" style="margin-top:6px">คณะ</div><div class="chips">${FACS.map(f=>`<button class="pick ${S.me.fac===f?'on':''}" data-act="pickFac" data-arg="${f}">${f}</button>`).join('')}</div>
- <div class="lbl2">ชั้นปี</div><div class="chips">${YEARS.map(y=>`<button class="pick ${S.me.year===y?'on':''}" data-act="pickYear" data-arg="${y}">${y}</button>`).join('')}</div>`;
+ <div class="lbl2">ชั้นปี</div><div class="chips">${YEARS.map(y=>`<button class="pick ${S.me.year===y?'on':''}" data-act="pickYear" data-arg="${y}">${y}</button>`).join('')}</div>
+ <p class="cap yrcap" style="margin-top:8px">${yrCap()}</p>`;
+const yrCap=()=>S.me.intake?`รุ่น ${String(S.me.intake).slice(2)} (เข้าปี ${S.me.intake})${S.me.intakeAuto?' · รู้จากรหัสนิสิตในอีเมล':''} · ขึ้นชั้นปีให้อัตโนมัติทุกเปิดเทอมเดือน ส.ค.`:S.me.year==='ป.โท / เอก'?'ป.โท / เอก ไม่นับชั้นปี':'เลือกชั้นปี แล้วแอปจะขึ้นปีให้อัตโนมัติทุกเปิดเทอม';
 const RULES=[['mask','ชื่ออะไรก็ได้ แต่ไม่ใช่ล่องหน','ตั้งชื่อเองได้ แต่ทุกบัญชีผูกกับอีเมลจุฬาฯ ทีมงานเปิดเผยได้เฉพาะเมื่อมีคำสั่งตามกฎหมาย'],['cam','บ่นเรื่องได้ ไม่บ่นคน','บ่นคลาส อาหาร หรือบริการได้เต็มที่ แต่ห้ามระบุชื่อคน หรือโพสต์หน้าและเสียงของคนอื่นโดยเขาไม่ยินยอม'],['shield','ไม่หลอก ไม่สแปม','โพสต์หลอกลวงหรือสแปมถูกแบนถาวร']];
 const rulesHTML=()=>`<div class="box2">${RULES.map(r=>`<div class="rule"><span class="ic">${I(r[0],'sm')}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`;
 function renderSettings(){
@@ -2100,7 +2122,7 @@ function cardHTML(p){
  const top=[...p.replies].sort((x,y)=>y.ate-x.ate)[0], ta=top&&idOf(top,al);
  const peek=top?`<button class="fbpeek" data-act="openStack" data-arg="${p.id}">${avHTML(ta,'sm')}<span><b>${ta.n}</b> ${top.kind==='voice'?'🎙 '+esc(top.text||'เสียง'):top.kind==='gif'?'ตอบด้วย GIF':top.kind==='photo'?'📷 รูป':esc(top.text||'')}</span>${n>1?`<em>+${n-1}</em>`:''}</button>`:'';
  return `<article class="fbc" data-pid="${p.id}">
-  <div class="fbh">${avHTML(a)}<div class="who2"><b>${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นักศึกษาจุฬาฯ')} · ${ago(p.at)}${pl?' · 📍 '+esc(pl.n):''}</span></div><button class="iconbtn sm0" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div>
+  <div class="fbh">${avHTML(a)}<div class="who2"><b>${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นักศึกษาจุฬาฯ')} · ${pAgo(p)}${pl?' · 📍 '+esc(pl.n):''}</span></div><button class="iconbtn sm0" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div>
   ${p.prompt?`<button class="chip brand fbq" data-act="openPrompt">${PROMPT.e} ${esc(PROMPT.q)}</button>`:''}
   ${body}
   <div class="fbstats">${reachChip(p)}${p.ate?`<span>🔥 ${nf(p.ate)}</span>`:''}${sameChip(p)}${n?`<button class="fbn" data-act="openStack" data-arg="${p.id}">${n} คอมเมนต์</button>`:''}${seenBtn(p,'long')}</div>
@@ -2543,15 +2565,15 @@ function ritHTML(){
    <div class="poll">${PROMPT.poll.map(o=>`<button class="popt" data-act="ritVote" data-arg="${o[0]}"><span class="pe">${o[1]}</span><span>${esc(o[2])}</span></button>`).join('')}</div>
    <div class="proof"><span class="avs">${avs}</span>ตอบแล้ว ${promptCount()} คน${S.me.fac?` · ${esc(S.me.fac)} ${12+hash(S.me.fac)%30} คน`:''}</div>
   </div></div>
-  <div class="rit-foot"><button class="btn soft block" data-act="ritGo" data-arg="how">ตอบด้วยเสียง หรือรูปแทน</button><button class="lnk" data-act="ritPeek">ดูคำตอบคนอื่นก่อน</button></div>`;
+  <div class="rit-foot"><button class="btn soft block" data-act="ritCompose">ตอบด้วยข้อความ รูป หรือเสียง</button><button class="lnk" data-act="ritPeek">ดูคำตอบคนอื่นก่อน</button></div>`;
  }
  if(st==='voted'){const tot=PROMPT.poll.reduce((a,o)=>a+o[3],0)+1;
   return `${ritTop()}<div class="rit-body"><div class="center">
    <div class="kick">คำถามวันนี้ · ${thaiDate()}</div><h1 class="q sm">${esc(PROMPT.q)}</h1>
    <div class="poll res">${PROMPT.poll.map(o=>{const n=o[3]+(S.vote===o[0]?1:0),pc=Math.round(n/tot*100);return `<div class="popt ${S.vote===o[0]?'mine':''}" style="--s:${(pc/100).toFixed(3)}"><i class="bar"></i><span class="pe">${o[1]}</span><span>${esc(o[2])}${S.vote===o[0]?' <em>· คุณ</em>':''}</span><span class="pc">${pc}%</span></div>`}).join('')}</div>
-   <p class="sub">นับคุณแล้ว · ไม่มีใครรู้ว่าใครเลือกอะไร<br>อยากเล่าเพิ่มไหม? พูดหรือถ่ายรูปตอบก็ได้</p>
+   <p class="sub">นับคุณแล้ว · ไม่มีใครรู้ว่าใครเลือกอะไร<br>อยากเล่าเพิ่มไหม? พิมพ์ ถ่ายรูป หรืออัดเสียงตอบก็ได้</p>
   </div></div>
-  <div class="rit-foot"><button class="btn primary block" data-act="ritGo" data-arg="how">เพิ่มคำตอบด้วยเสียงหรือรูป</button><button class="lnk" data-act="ritPeek">ดูคำตอบคนอื่น</button></div>`}
+  <div class="rit-foot"><button class="btn primary block" data-act="ritCompose">เล่าเพิ่ม: พิมพ์ ถ่ายรูป หรืออัดเสียง</button><button class="lnk" data-act="ritPeek">ดูคำตอบคนอื่น</button></div>`}
  if(st==='gif') return `${ritTop('how')}<div class="rit-body">
    <div class="kick" style="margin-top:18px">ขั้นที่ 2 จาก 2</div>
    <h1 class="q sm">เลือก GIF ที่ตอบแทนคุณ</h1>
@@ -2749,7 +2771,7 @@ const A={
  closeSettings(){S.sub=null;save();render()},
  editFac(){sheet(`<h2 class="h1">คณะและชั้นปี</h2><p class="sub">ซ่อนไว้เป็นค่าเริ่มต้น โชว์เฉพาะโพสต์ที่คุณเลือก</p>${facPicker()}<div style="height:16px"></div><button class="btn primary block" data-act="closeSheet">เสร็จ</button>`)},
  pickFac(f){S.me.fac=f;save();if($('.ob'))return ob();$$('[data-act=pickFac]').forEach(b=>b.classList.toggle('on',b.dataset.arg===f));const r=$('#facRow');if(r)r.textContent=meLabel()},
- pickYear(y){S.me.year=y;save();if($('.ob'))return ob();$$('[data-act=pickYear]').forEach(b=>b.classList.toggle('on',b.dataset.arg===y));const r=$('#facRow');if(r)r.textContent=meLabel()},
+ pickYear(y){S.me.year=y;S.me.intake=intakeFromYear(y);S.me.intakeAuto=false;save();{const c=$('.yrcap');if(c)c.textContent=yrCap()}if($('.ob'))return ob();$$('[data-act=pickYear]').forEach(b=>b.classList.toggle('on',b.dataset.arg===y));const r=$('#facRow');if(r)r.textContent=meLabel()},
  showRules(){sheet(`<h2 class="h1">กติกาชุมชน</h2><p class="sub">ใช้กับทุกโพสต์และคอมเมนต์</p>${rulesHTML()}`)},
  privacy(){sheet(`<h2 class="h1">ความเป็นส่วนตัว</h2><p class="sub">สิ่งที่เราเก็บ และใครเห็นอะไร</p><div class="note" style="flex-direction:column;gap:6px"><div><b>คนอื่นเห็น</b> ชื่อและรูปที่คุณตั้งเอง โพสต์ในหน้าโปรไฟล์ และ “นิสิตจุฬาฯ” (คณะและชั้นปีบนโปรไฟล์ และในโพสต์ที่คุณเลือกโชว์)</div><div><b>คนอื่นไม่เห็น</b> อีเมล วันเกิด แชทของคุณ และสถิติ ATE ของโพสต์คุณ</div><div><b>ทีมงาน</b> เปิดดูตัวตนได้เฉพาะเมื่อมีคำสั่งตามกฎหมาย</div><div><b>เสียง</b> เก็บแค่คลิปที่ผ่านฟิลเตอร์แล้ว ไม่เก็บเสียงจริง</div></div>`)},
  replayOb(){S.onb=false;S.sub=null;S.ob={step:'welcome',slide:0,terms:false};save();render();ob(true)},
@@ -2766,7 +2788,7 @@ const A={
  obEmail(){const e=($('#obEmail').value||'').trim().toLowerCase(),r=classifyEmail(e);
   if(r.k==='invalid'){toast('ใส่อีเมลให้ถูกต้อง');return}
   closeSheet();log('ob_signin',{result:r.k,provider:S.ob.prov});
-  if(r.k==='ok'){S.me.email=e;A.obGo('dob')}else if(r.k==='waitlist'){S.ob.wl={email:e,name:r.name,n:r.n};A.obGo('waitlist')}else{S.ob.err=r.k;A.obGo('ssoerr')}},
+  if(r.k==='ok'){S.me.email=e;const en=intakeFromEmail(e);if(en){S.me.intake=en;S.me.intakeAuto=true;S.me.year=yearFromIntake(en)}A.obGo('dob')}else if(r.k==='waitlist'){S.ob.wl={email:e,name:r.name,n:r.n};A.obGo('waitlist')}else{S.ob.err=r.k;A.obGo('ssoerr')}},
  obShare(){try{navigator.clipboard.writeText(location.href)}catch(e){}toast('คัดลอกลิงก์ชวนเพื่อนแล้ว')},
  obFx(id){S.filter=id;save();$$('.ob .fxrow').forEach(r=>r.classList.toggle('on',r.dataset.arg===id));const w=$('.ob .obwarn');if(w)w.hidden=id!=='orig'},
  obPreview(id){A.obFx(id);previewFx(id)},
@@ -2806,6 +2828,7 @@ const A={
  ritClose(){closeRitual()},
  ritPeek(){const el=R&&R.el;try{Rec.cancel()}catch(e){}stopActive();R=null;animOut(el);A.openPrompt()},
  ritHow(id){R.how=id;$$('.ropt',R.el).forEach(b=>b.classList.toggle('on',b.dataset.arg===id))},
+ ritCompose(){log('ritual_compose',{voted:!!S.vote});A.ritSwitch('text')},
  ritHowNext(){log('ritual_how',{how:R.how});if(R.how==='voice')ritGo('talk');else if(R.how==='gif')ritGo('gif');else A.ritSwitch(R.how)},
  ritSwitch(mode){const el=R.el;try{Rec.cancel()}catch(e){}stopActive();R=null;animOut(el);openComposer({mode,prompt:true,fromRit:true})},
  ritFx(id){R.filter=id;stopActive();ritFx();const y=R.el.querySelector('.rit-body').scrollTop;R.still=true;renderRit();R.el.querySelector('.rit-body').scrollTop=y},
@@ -2963,7 +2986,7 @@ function slideHTML(p){
  const a=userAv(p.by), n=p.replies.length, u=unseenOf(p).length;
  const avs=[...new Set(p.replies.map(r=>r.by))].slice(0,3).map(b=>avHTML(userAv(b),'sm')).join('');
  return `<section class="slide ${isLight(p)?'lt':''}" data-pid="${p.id}"><div class="card">${frameHTML(p)}${p.kind==='photo'&&p.text?`<div class="pcap">${esc(p.text)}</div>`:''}
-  <div class="stop"><button class="sauth" data-act="profile" data-arg="${p.by}" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div><button class="sname" data-act="profile" data-arg="${p.by}">${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</button><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div><button class="sico" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div></div>
+  <div class="stop"><button class="sauth" data-act="profile" data-arg="${p.by}" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div><button class="sname" data-act="profile" data-arg="${p.by}">${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</button><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${pAgo(p)} · ${seenBtn(p,'short')}</span></div><button class="sico" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div></div>
   <div class="sbar">${storyChips(p)}<div class="sact">
    <button class="sreply" data-act="openStack" data-arg="${p.id}">${n?`<span class="avs">${avs}</span>${n} คอมเมนต์${u?` <span class="newb">ใหม่ ${u}</span>`:''}`:`${I('mic','sm')} คอมเมนต์คนแรกเลย…`}</button>
    ${ateBtn(p)}${shareBtn(p)}
@@ -2980,7 +3003,7 @@ function cardHTML(p){
  const peek=top?`<button class="fbpeek" data-act="openStack" data-arg="${p.id}">${avHTML(ta,'sm')}<span><b>${ta.n}</b> ${top.kind==='voice'?'🎙 '+esc(top.text||'เสียง'):top.kind==='gif'?'ตอบด้วย GIF':top.kind==='photo'?'📷 รูป':esc(top.text||'')}</span>${n>1?`<em>+${n-1}</em>`:''}</button>`:'';
  const chips=ateStatChip(p)+bubbleChip(p);
  return `<article class="fbc" data-pid="${p.id}">
-  <div class="fbh"><button data-act="profile" data-arg="${p.by}" style="display:flex;border-radius:50%" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div class="who2"><b><button data-act="profile" data-arg="${p.by}" style="font:inherit;color:inherit">${a.n}</button>${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${ago(p.at)}</span></div><button class="iconbtn sm0" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div>
+  <div class="fbh"><button data-act="profile" data-arg="${p.by}" style="display:flex;border-radius:50%" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div class="who2"><b><button data-act="profile" data-arg="${p.by}" style="font:inherit;color:inherit">${a.n}</button>${p.by==='me'?'<span class="badge">คุณ</span>':''}</b><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${pAgo(p)}</span></div><button class="iconbtn sm0" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div>
   ${p.prompt?`<button class="chip brand fbq" data-act="openPrompt">${PROMPT.e} ${esc(PROMPT.q)}</button>`:''}
   ${body}
   ${chips?`<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0">${chips}</div>`:''}
@@ -3010,7 +3033,7 @@ function renderPostDetail(){
  const f=fx(S.filter),chips=ateStatChip(p)+reachChip(p)+bubbleChip(p)+(p.prompt?`<button class="chip brand" data-act="openPrompt">${PROMPT.e} คำถามวันนี้</button>`:'');
  el.innerHTML=`<div class="pvh"><button class="iconbtn" data-act="closeStack" aria-label="กลับ">${I('back')}</button><b>โพสต์</b><button class="iconbtn sm0" data-act="more" data-arg="${p.id}" aria-label="เพิ่มเติม">${I('more')}</button></div>
  <div class="pd-body">
-  <div class="pd-auth"><button class="sauth" data-act="profile" data-arg="${p.by}" style="display:flex;border-radius:50%" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div class="t"><button class="sname" data-act="profile" data-arg="${p.by}">${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</button><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${ago(p.at)} · ${seenBtn(p,'short')}</span></div></div>
+  <div class="pd-auth"><button class="sauth" data-act="profile" data-arg="${p.by}" style="display:flex;border-radius:50%" aria-label="โปรไฟล์ ${a.n}">${avHTML(a)}</button><div class="t"><button class="sname" data-act="profile" data-arg="${p.by}">${a.n}${p.by==='me'?'<span class="badge">คุณ</span>':''}</button><span>${esc(p.showId||'นิสิตจุฬาฯ')} · ${pAgo(p)} · ${seenBtn(p,'short')}</span></div></div>
   ${`<div class="pd-media" ${p.kind==='photo'?`data-act="viewPostImg" data-arg="${p.id}" aria-label="ดูรูปเต็ม"`:''}>${frameHTML(p)}</div>${p.kind==='photo'&&p.text?`<p class="pd-cap">${esc(p.text)}</p>`:''}`}
   <div class="pd-acts">${ateBtn(p)}<button class="rb" data-act="pdComments" aria-label="คอมเมนต์"><span class="o">${I('bubble')}</span>${n}</button>${shareBtn(p)}</div>
   ${chips?`<div class="pd-chips">${chips}</div>`:''}
@@ -3143,8 +3166,24 @@ Object.assign(A,{
  more(pid){const p=postById(pid);if(!p)return _more(pid);
   sheet(`<h2 class="h1">โพสต์นี้</h2><button class="row" data-act="share" data-arg="${pid}"><span class="t"><b>แชร์</b><span>ส่งให้คนในแอป หรือแชร์ไปแอปอื่น</span></span></button>
    ${p.by==='me'?`<button class="row" data-act="ateStats" data-arg="${pid}"><span class="t"><b>📊 สถิติ ATE</b><span>ATE มาจากคณะและชั้นปีไหน · เห็นแค่คุณ</span></span></button>`:`<button class="row" data-act="profile" data-arg="${p.by}"><span class="t"><b>ดูโปรไฟล์ ${userAv(p.by).n}</b></span></button>`}
-   <button class="row" data-act="hide" data-arg="${pid}"><span class="t"><b>ไม่อยากเห็นโพสต์นี้</b><span>ซ่อนจากฟีดของคุณเท่านั้น</span></span></button>
-   ${p.by==='me'?'':`<button class="row" data-act="report" data-arg="${pid}"><span class="t"><b style="color:var(--danger)">รายงาน</b><span>ทีมงานตรวจภายใน 24 ชม.</span></span></button>`}`)},
+   ${p.by==='me'?`<button class="row" data-act="editPost" data-arg="${pid}"><span class="t"><b>แก้ไข${p.kind==='text'?'ข้อความ':'คำบรรยาย'}</b><span>${p.kind==='text'?'โพสต์จะขึ้นว่า “แก้ไขแล้ว”':'รูปและเสียงแก้ไม่ได้ · แก้ได้เฉพาะข้อความ'}</span></span></button>
+   <button class="row" data-act="deletePost" data-arg="${pid}"><span class="t"><b style="color:var(--danger)">ลบโพสต์</b><span>ลบออกจากฟีดและโปรไฟล์ของคุณ</span></span></button>`
+   :`<button class="row" data-act="hide" data-arg="${pid}"><span class="t"><b>ไม่อยากเห็นโพสต์นี้</b><span>ซ่อนจากฟีดของคุณเท่านั้น</span></span></button>
+   <button class="row" data-act="report" data-arg="${pid}"><span class="t"><b style="color:var(--danger)">รายงาน</b><span>ทีมงานตรวจภายใน 24 ชม.</span></span></button>`}`)},
+ editPost(pid){const p=postById(pid);if(!p||p.by!=='me')return;const txt=p.kind==='text'?p.text:(p.text||'');
+  sheet(`<h2 class="h1">แก้ไข${p.kind==='text'?'ข้อความ':'คำบรรยาย'}</h2><p class="sub">${p.kind==='text'?'':'รูปและเสียงเปลี่ยนไม่ได้ ถ้าอยากเปลี่ยนให้ลบแล้วโพสต์ใหม่ · '}คนอื่นจะเห็นว่า “แก้ไขแล้ว”</p>
+   <textarea class="input edtx" id="edtx" maxlength="600" rows="5" placeholder="${p.kind==='text'?'ข้อความโพสต์':'เขียนคำบรรยาย…'}">${esc(txt)}</textarea>
+   <div style="height:12px"></div><button class="btn primary block" id="edsave" data-act="savePost" data-arg="${pid}">บันทึก</button><button class="lnk gskip" data-act="closeSheet">ยกเลิก</button>`);
+  const t=$('#edtx'),b=$('#edsave'),sync=()=>{const v=t.value.trim();b.disabled=(p.kind==='text'&&!v)||v===(txt||'').trim();t.style.height='auto';t.style.height=Math.min(320,Math.max(120,t.scrollHeight+2))+'px'};
+  t.oninput=sync;sync();setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},80)},
+ savePost(pid){const p=postById(pid),t=$('#edtx');if(!p||!t)return;const v=t.value.trim();if(p.kind==='text'&&!v)return;
+  p.text=v;if(p.kind==='text'&&v.length>180)p.tb=null;p.edited=Date.now();save();closeSheet(true);log('post_edited',{pid,kind:p.kind,len:v.length});
+  if(SV)renderStack();else render(true);toast('แก้ไขโพสต์แล้ว')},
+ deletePost(pid){const p=postById(pid);if(!p)return;const n=(p.replies||[]).length;
+  sheet(`<h2 class="h1">ลบโพสต์นี้?</h2><p class="sub">ลบแล้วกู้คืนไม่ได้${n||p.ate?` · ${[n?n+' คอมเมนต์':'',p.ate?'🔥 '+nf(p.ate)+' ATE':''].filter(Boolean).join(' และ ')} จะหายไปด้วย`:''}</p>
+   <button class="btn block" style="background:var(--danger);color:#fff" data-act="confirmDelete" data-arg="${pid}">ลบโพสต์</button><button class="lnk gskip" data-act="closeSheet">ยกเลิก</button>`)},
+ confirmDelete(pid){const i=S.posts.findIndex(p=>p.id===pid);if(i<0)return;S.posts.splice(i,1);save();closeSheet(true);log('post_deleted',{pid});
+  if(SV)closeStack();else render(true);toast('ลบโพสต์แล้ว')},
  ateStats(pid){closeSheet(true);openAteSheet(pid)},
  sameSheet(pid){openAteSheet(pid)},
  cPlay(id,el){const box=el.closest('.cvoice'),a=$('audio',box);if(!a)return;const playing=!a.paused;stopActive();
@@ -3995,10 +4034,10 @@ function quoteHTML(m){if(!m.re)return '';const who=m.re.by==='me'?'คุณ':us
  return `<button class="mquote ${m.by==='me'?'me':''}" data-act="jumpMsg" data-arg="${m.re.id}"><b>↩ ${esc(who)}</b><span>${esc(m.re.prev||'')}</span></button>`}
 function wrapMsg(m,html){if(m.sys||m.typing)return html;return `<div class="mw ${m.by==='me'?'me':''}" data-mid="${m.id}">${quoteHTML(m)}${html}</div>`}
 function dmBody(by){const t=S.dm[by]||{msgs:[]},a=userAv(by);ensureIds(t.msgs);
- return (t.msgs.length?`<div class="dmtime">${ago(t.msgs[0].at)}</div>`:`<div class="dm-empty">${avHTML(a)}<b>${a.n}</b><span>เริ่มแชทกับ ${a.n}<br>ข้อความเห็นกันแค่สองคน</span></div>`)
-  +t.msgs.map(m=>wrapMsg(m,msgHTML(m))).join('')+(DMT[by]&&DMT[by].typing?`<div class="msg typing">กำลังพิมพ์…</div>`:'')}
+ return (t.msgs.length?'':`<div class="dm-empty">${avHTML(a)}<b>${a.n}</b><span>เริ่มแชทกับ ${a.n}<br>ข้อความเห็นกันแค่สองคน</span></div>`)
+  +t.msgs.map((m,i)=>(needStamp(m,t.msgs[i-1])?`<div class="dmtime">${chatStamp(m.at)}</div>`:'')+wrapMsg(m,msgHTML(m))).join('')+(DMT[by]&&DMT[by].typing?`<div class="msg typing">กำลังพิมพ์…</div>`:'')}
 function gcBody(id){const g=S.gc[id];const ms=g.msgs;const T=GCT[id];ensureIds(ms);
- return `<div class="dmtime">${ago(ms.length?ms[0].at:g.at)}</div>`+ms.map((m,i)=>wrapMsg(m,gmsgHTML(m,ms[i-1]))).join('')
+ return (ms.length?'':`<div class="dmtime">${chatStamp(g.at)}</div>`)+ms.map((m,i)=>(needStamp(m,ms[i-1])?`<div class="dmtime">${chatStamp(m.at||g.at)}</div>`:'')+wrapMsg(m,gmsgHTML(m,needStamp(m,ms[i-1])?null:ms[i-1]))).join('')
   +(T&&T.typing?`<div class="gm first"><span class="gav2">${avHTML(userAv(T.typing),'sm')}</span><div class="gmc"><b class="gn">${userAv(T.typing).n}</b><div class="msg typing">กำลังพิมพ์…</div></div></div>`:'')}
 function rplStrip(el,tg){const f=$('.dmin',el);if(!f)return;let s=$('.rplbar',el);const r=RPL[ckey(tg)];
  if(!r){s&&s.remove();return}
@@ -4226,6 +4265,11 @@ function fitTposts(){fitClamp();$$('.tpost').forEach(t=>{const p=t.querySelector
 Object.assign(A,{readMore(id){let it=postById(id);if(!it)S.posts.some(p=>(it=p.replies.find(r=>r.id===id)));if(!it)return;const a=userAv(it.by);log('text_read_more',{pid:id,len:(it.text||'').length});
  sheet(`<div class="rdm"><div class="who">${avHTML(a)}<span>${a.n}</span></div><p>${esc(it.text)}</p></div>`)}});
 
+rollYear();
+/* seed: age a few older posts (and their comments) so hours / เมื่อวาน / days / dates show up */
+if(!S.seedAges&&S.posts.length>8){const old=S.posts.filter(p=>p.by!=='me').sort((x,y)=>x.at-y.at).slice(0,5),H=36e5,ages=[40*24*H,9*24*H,4*24*H,2*24*H,26*H];
+ const shift=(r,d)=>{r.at-=d;(r.replies||[]).forEach(c=>shift(c,d))};
+ old.forEach((p,i)=>{const delta=ages[i]-(Date.now()-p.at);if(delta>0)shift(p,delta)});S.seedAges=1;save()}
 /* ============ boot ============ */
 (async()=>{
  const keys=[];S.posts.forEach(p=>{p.key&&keys.push(p.key);p.voice&&p.voice.key&&keys.push(p.voice.key);p.replies.forEach(r=>{r.key&&keys.push(r.key);r.voice&&r.voice.key&&keys.push(r.voice.key)})});
