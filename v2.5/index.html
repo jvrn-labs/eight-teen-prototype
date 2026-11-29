@@ -283,6 +283,7 @@ svg.i.sm{width:18px;height:18px} svg.i.xs{width:15px;height:15px} svg.i.lg{width
 .sec{margin:26px 20px 10px;font:700 17px/1 var(--f-d)}
 .mine{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 20px}
 .mine button{aspect-ratio:3/4;border-radius:14px;background-size:cover;background-position:center;position:relative;overflow:hidden;text-align:left;padding:8px;font:600 12px/1.35 var(--f-d);display:flex;align-items:flex-start}
+.mine button:has(.tt){align-items:center;justify-content:center;text-align:center;padding:10px 10px 34px}
 .mine button .tt,.grid button .tt{display:-webkit-box;-webkit-line-clamp:5;line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:break-word;font:700 12px/1.4 var(--f-d)}
 .mine button .n{position:absolute;left:6px;bottom:6px;font:700 11px/1 var(--f-n);display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.94);color:var(--ink);padding:4px 7px;border-radius:99px}
 .empty{margin:0 20px;padding:26px 18px;border-radius:22px;background:var(--surface);text-align:center;color:var(--ink2);display:flex;flex-direction:column;gap:12px;align-items:center}
@@ -1364,6 +1365,16 @@ button.popt:active{transform:scale(.97)}
 .tpost p.xl{font-size:34px;line-height:1.3}.tpost p.l{font-size:27px}.tpost p.m{font-size:21px}.tpost p.s{font:600 17px/1.55 var(--f-b);text-align:left}.tpost p.xs{font:500 15px/1.55 var(--f-b);text-align:left}
 .tpost{overflow:hidden}.tpost:has(+ .pvoice){padding-bottom:110px}
 .pd-media .tpost{position:absolute;inset:0}
+/* long comments / chat messages: clamp + inline "see more" (FB/IG/WhatsApp pattern, expands in place) */
+.ctxt.clamp{display:-webkit-box;-webkit-line-clamp:5;line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ctxt+.more{display:inline-block;margin:2px 0 0;padding:4px 10px 4px 0;font:700 14px/1.3 var(--f-d);color:var(--muted)}
+.msg .clt{display:block;white-space:pre-wrap}
+.msg.clamp .clt{display:-webkit-box;-webkit-line-clamp:9;line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.msg .more{display:none}
+.msg.clamp .more{display:block;margin-top:4px;padding:2px 0;font:800 14px/1.3 var(--f-d);color:inherit;text-decoration:underline;text-underline-offset:3px}
+.dmin textarea{flex:1;min-width:0;height:46px;max-height:140px;border-radius:23px;border:1.5px solid var(--border);padding:11px 16px;font:500 16px/1.4 var(--f-b);background:var(--canvas);color:var(--ink);outline:0;resize:none;overflow-y:auto}
+.dmin textarea:focus{border-color:var(--brand)}
+.dmin:has(textarea){align-items:flex-end}
 /* long text: keep clear of the author row; if it still doesn't fit, fade + อ่านต่อ (opens full text) */
 .tpost:has(p.s),.tpost:has(p.xs){padding-top:78px}.tpost p.s,.tpost p.xs{width:100%}
 .tpost .tmore{display:none}
@@ -3710,10 +3721,11 @@ function sendGC(id,m){if(typeof m==='string')m={t:m};const g=S.gc[id];gcPush(id,
 const msgType=m=>m.ik?'photo':m.gif?'gif':m.loc?(m.loc.exact?'location_gps':'location_place'):m.voice?'voice':m.act?'activity_invite':m.pid?'post':'text';
 let CHT=null;
 function chatSend(tg,m){if(tg.dm){sendDM(tg.dm,m);if(!m.t)log('dm_media_sent',{type:msgType(m)})}else sendGC(tg.gc,m)}
-function chatBar(el,tg){const f=$('.dmin',el);if(!f||f.dataset.v2)return;f.dataset.v2=1;const ph=$('input',f).placeholder;
- f.innerHTML=`<button type="button" class="cplus" aria-label="แนบรูป GIF ตำแหน่ง">${I('plus','sm')}</button><input placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="send" aria-label="ข้อความ"><button type="button" class="cmic" aria-label="อัดข้อความเสียง">${I('mic','sm')}</button><button class="send" aria-label="ส่ง" hidden>${I('send','sm')}</button>`;
- const i=$('input',f),mic=$('.cmic',f),snd=$('.send',f);
- const sync=()=>{const has=!!i.value.trim();mic.hidden=has;snd.hidden=!has};i.oninput=sync;
+function chatBar(el,tg){const f=$('.dmin',el);if(!f||f.dataset.v2)return;f.dataset.v2=1;const ph=$('input,textarea',f).placeholder;
+ f.innerHTML=`<button type="button" class="cplus" aria-label="แนบรูป GIF ตำแหน่ง">${I('plus','sm')}</button><textarea rows="1" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="enter" aria-label="ข้อความ"></textarea><button type="button" class="cmic" aria-label="อัดข้อความเสียง">${I('mic','sm')}</button><button class="send" aria-label="ส่ง" hidden>${I('send','sm')}</button>`;
+ const i=$('textarea',f),mic=$('.cmic',f),snd=$('.send',f),coarse=matchMedia('(pointer:coarse)').matches;
+ const sync=()=>{const has=!!i.value.trim();mic.hidden=has;snd.hidden=!has;i.style.height='auto';i.style.height=Math.min(140,Math.max(46,i.scrollHeight+3))+'px'};i.oninput=sync;
+ i.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!coarse){e.preventDefault();f.requestSubmit()}};
  f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return;i.value='';sync();chatSend(tg,{t:v})};
  $('.cplus',f).onclick=()=>{CHT=tg;attachSheet()};
  mic.onclick=()=>recVoice(f,tg)}
@@ -3993,7 +4005,7 @@ function rplStrip(el,tg){const f=$('.dmin',el);if(!f)return;let s=$('.rplbar',el
  const who=r.by==='me'?'ตัวเอง':userOf(r.by).n;const h=`<span class="ri">↩</span><span class="rt"><b>ตอบกลับ ${esc(who)}</b><small>${esc(mprev(r))}</small></span><button type="button" class="rx" aria-label="ยกเลิกการตอบกลับ">${I('x','sm')}</button>`;
  if(!s){s=document.createElement('div');s.className='rplbar';f.before(s)}s.innerHTML=h;$('.rx',s).onclick=()=>{delete RPL[ckey(tg)];rplStrip(el,tg)}}
 function startReply(el,tg,mid){const m=chatMsgs(tg).find(x=>x.id===mid);if(!m||m.sys)return;RPL[ckey(tg)]=m;rplStrip(el,tg);
- const i=$('.dmin input',el);i&&i.focus();if(navigator.vibrate)navigator.vibrate(12);log('chat_reply_started',{where:tg.dm?'dm':'group'})}
+ const i=$('.dmin textarea,.dmin input',el);i&&i.focus();if(navigator.vibrate)navigator.vibrate(12);log('chat_reply_started',{where:tg.dm?'dm':'group'})}
 function bindReplies(el,tg){const b=$('.dmb',el);if(!b||b.dataset.rb)return;b.dataset.rb=1;let s=null;
  b.addEventListener('pointerdown',e=>{const w=e.target.closest('[data-mid]');if(!w)return;s={w,x:e.clientX,y:e.clientY,t:setTimeout(()=>{if(s){startReply(el,tg,s.w.dataset.mid);s.w.classList.add('hold');setTimeout(()=>w.classList.remove('hold'),300);s=null}},480)}});
  b.addEventListener('pointermove',e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){clearTimeout(s.t);s.w.style.transform='';s=null;return}
@@ -4190,8 +4202,26 @@ const isLight=p=>p.kind==='voice'||(p.kind==='text'&&(p.tb==null||!!(TBGS[p.tb]|
 if(!S.seed25){const mine=S.posts.filter(p=>p.by==='me');S.posts=[...mine,...seed25(seedSame(seedLayout(seed())))];UMAP=null;seedText();seedNested();S.seed25=1;save()}
 
 
+if(!S.seedLongP&&S.posts.length){const base=S.posts.find(p=>p.id==='t5')||S.posts.find(p=>p.kind==='text');
+ if(base){const L=JSON.parse(JSON.stringify(base));Object.assign(L,{id:'t6',by:'u46',tb:null,as:undefined,showId:'บัญชี · ปี 2',place:undefined,voice:undefined,ate:2140,at:Date.now()-26*60e3,
+  text:'สรุปทุกอย่างที่อยากให้รู้ก่อนลงทะเบียนเรียนเทอมหน้า 📚 (ยาวหน่อยนะ)\n\n1) วิชาเลือกเสรียอดฮิตเต็มภายในไม่กี่นาที ให้เตรียมรหัสวิชาสำรองไว้อย่างน้อย 3 ตัว\n2) ห้ามลงวิชาที่สอบชนกัน ระบบจะไม่เตือน ต้องเช็กตารางสอบเอง\n3) ถ้าลงไม่ทัน ยังมีช่วงเพิ่ม-ถอน อย่าเพิ่งตกใจ\n4) วิชา GenEd บางตัวเรียนออนไลน์ได้ เหมาะกับคนที่ตารางแน่น\n5) อ่าน syllabus ก่อนทุกครั้ง บางวิชางานกลุ่มเยอะมาก\n6) ถามรุ่นพี่ในคณะเรื่องอาจารย์ ช่วยได้เยอะจริง ๆ\n\nใครมีทริคเพิ่มเติม คอมเมนต์ไว้ได้เลย จะได้ช่วยกัน 🙏',
+  replies:[{id:'r6a',by:'u42',kind:'text',stickers:[],ate:64,ated:false,at:Date.now()-20*60e3,replies:[],text:'เพิ่มอีกข้อนะ ก่อนวันลงทะเบียนให้ล็อกอินเข้าระบบไว้ก่อนสักห้านาที เพราะพอถึงเวลาเปิดจริงคนเข้าพร้อมกันเยอะมาก เว็บจะช้าและบางทีเด้งออก เราเคยโดนมาแล้วตอนปีหนึ่ง กว่าจะเข้าได้วิชาที่อยากเรียนก็เต็มหมด สุดท้ายต้องไปลงวิชาที่ไม่ได้อยากเรียนเลย ทั้งเทอมเลยเหนื่อยมาก อีกเรื่องคือให้จดรหัสวิชาใส่โน้ตในมือถือไว้ จะได้ก๊อปวางได้เร็ว ไม่ต้องมานั่งค้นตอนนั้น'},
+   {id:'r6b',by:'u45',kind:'text',stickers:[],ate:12,ated:false,at:Date.now()-14*60e3,replies:[],text:'ขอบคุณมากครับ มีประโยชน์สุด ๆ 🙏'}]});
+  S.posts.splice(Math.min(2,S.posts.length),0,L)}S.seedLongP=1;save()}
+if(!S.seedLongC){const gid=Object.keys(S.gc||{}).find(k=>(S.gc[k].msgs||[]).some(m=>!m.sys&&m.by!=='me'));
+ if(gid){const g=S.gc[gid],m0=g.msgs.find(m=>!m.sys&&m.by!=='me');g.msgs.splice(g.msgs.indexOf(m0)+1,0,{id:uid('m'),by:m0.by,at:m0.at+60e3,t:'เล่าให้ฟังก่อนนะว่าจะเจอกันยังไง 😆 ตอนนี้เรากำลังเดินออกจากตึกเรียน น่าจะถึงจุดนัดประมาณสิบห้านาที ใครถึงก่อนให้ยืนรอตรงม้านั่งใต้ต้นไม้ใหญ่ข้างศาลา จะได้หากันง่าย ถ้าฝนตกให้ย้ายไปหลบที่ใต้ตึกฝั่งตรงข้ามแทน ใครไม่เคยมาแถวนี้ให้กดดูตำแหน่งในแชทได้เลย เดี๋ยวเราส่งรูปจุดนัดให้อีกที อีกเรื่องคือใครมีของต้องเอามาแชร์กัน ให้บอกในกลุ่มก่อน จะได้ไม่ซื้อซ้ำ ส่วนค่าใช้จ่ายเดี๋ยวค่อยหารกันตอนจบ ไม่ต้องรีบโอนนะ ขอบคุณทุกคนที่มาร่วมกิจกรรมนะ ตื่นเต้นมาก 🙌'});S.seedLongC=1;save()}}
 /* long text posts: mark .tpost.long when the text overflows its card */
-function fitTposts(){$$('.tpost').forEach(t=>{const p=t.querySelector('p');if(!p||!t.clientHeight)return;const cs=getComputedStyle(t),room=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);t.classList.toggle('long',p.scrollHeight>room+2)})}
+const EXPD=new Set();
+function fitClamp(){
+ $$('.ctxt:not([data-cl])').forEach(p=>{p.dataset.cl=1;if(EXPD.has(p.textContent))return;p.classList.add('clamp');
+  if(p.scrollHeight>p.clientHeight+2){if(!(p.nextElementSibling&&p.nextElementSibling.classList.contains('more')))p.insertAdjacentHTML('afterend','<button class="more" data-act="expandText">ดูเพิ่มเติม</button>')}else p.classList.remove('clamp')});
+ $$('.msg:not([data-cl]):not(.typing)').forEach(m=>{m.dataset.cl=1;if(m.children.length||(m.textContent||'').length<220||EXPD.has(m.textContent))return;
+  const k=m.textContent;m.innerHTML=`<span class="clt">${m.innerHTML}</span><button class="more" data-act="expandText">อ่านต่อ</button>`;m.dataset.k=k;m.classList.add('clamp');
+  const c=$('.clt',m);if(c.scrollHeight<=c.clientHeight+2)m.classList.remove('clamp')})}
+Object.assign(A,{expandText(_,b){const btn=b||(event&&event.target.closest('.more'));if(!btn)return;const m=btn.closest('.msg');
+ if(m){EXPD.add(m.dataset.k||'');m.classList.remove('clamp');btn.remove()}else{const p=btn.previousElementSibling;if(p){EXPD.add(p.textContent);p.classList.remove('clamp')}btn.remove()}
+ log('text_expanded',{where:m?'chat':'comment'})}});
+function fitTposts(){fitClamp();$$('.tpost').forEach(t=>{const p=t.querySelector('p');if(!p||!t.clientHeight)return;const cs=getComputedStyle(t),room=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);t.classList.toggle('long',p.scrollHeight>room+2)})}
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitTposts()})}).observe(app,{childList:true,subtree:true});addEventListener('resize',fitTposts)}
 Object.assign(A,{readMore(id){let it=postById(id);if(!it)S.posts.some(p=>(it=p.replies.find(r=>r.id===id)));if(!it)return;const a=userAv(it.by);log('text_read_more',{pid:id,len:(it.text||'').length});
  sheet(`<div class="rdm"><div class="who">${avHTML(a)}<span>${a.n}</span></div><p>${esc(it.text)}</p></div>`)}});
