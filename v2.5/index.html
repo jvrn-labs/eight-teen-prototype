@@ -327,6 +327,18 @@ svg.i.sm{width:18px;height:18px} svg.i.xs{width:15px;height:15px} svg.i.lg{width
 .rule .ic{width:38px;height:38px;border-radius:12px;background:var(--canvas);display:flex;align-items:center;justify-content:center;flex:none;color:var(--brand)}
 .rule b{display:block;font:700 15.5px/1.35 var(--f-d)}.rule span{font-size:13.5px;color:var(--ink2);line-height:1.5}
 .box2{background:var(--surface);border-radius:20px}
+.wl-tile svg{width:72px;height:72px;stroke-width:2.6;color:#fff}
+.wl .wl-tile{animation:wlIn 420ms var(--ease-out) both}
+@keyframes wlIn{from{opacity:0;transform:scale(.92) rotate(-6deg)}to{opacity:1;transform:none}}
+.wl-card{padding:4px 16px;margin-top:18px}
+.wl-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.wl-row+.wl-row{border-top:1px solid var(--divider)}
+.wl-ic{width:36px;height:36px;border-radius:50%;background:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.wl-row .t{display:flex;flex-direction:column;min-width:0;flex:1}
+.wl-row .t b{font:600 15px/1.35 var(--f-b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wl-row .t span{font:400 12px/1.4 var(--f-b);color:var(--muted)}
+.wl-ok{color:#14805a;display:flex}
+@media (prefers-reduced-motion:reduce){.wl .wl-tile{animation:none}}
 .ck{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--border);border-radius:16px;padding:13px 14px;margin-top:12px;font-size:14px;line-height:1.5}
 .ck.on{border-color:var(--brand);background:var(--info)}
 .ck .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--border);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;margin-top:1px}
@@ -2711,10 +2723,10 @@ function obHTML(){
   <div class="tips"><div><span style="color:#14805a">${I('check')}</span><span>ใช้อีเมลที่จุฬาฯ ออกให้</span></div><div><span style="color:var(--danger)">${I('x')}</span><span>Gmail หรือ Outlook ส่วนตัวใช้สมัครไม่ได้</span></div><div><span style="color:var(--warn)">${I('clock')}</span><span>มหาลัยอื่นยังไม่เปิด เราลงชื่อรอให้อัตโนมัติ</span></div></div>
   <div class="fine">${I('lock')}<span>อีเมลใช้ยืนยันว่าเป็นนิสิตเท่านั้น ไม่มีใครเห็น และไม่ผูกกับโพสต์ที่คนอื่นเห็น เราไม่เห็นรหัสผ่านของคุณ</span></div></div>`}
  if(st==='waitlist'){const w=o.wl,name=w.name||'มหาลัยของคุณ';
-  return `${obTop('waitlist')}<div class="ob-body"><h1 class="h1">ยังไม่เปิดที่${esc(name)}<br>แต่ใกล้แล้ว</h1><p class="lead">ตอนนี้ EIGHT TEEN เปิดที่จุฬาฯ ที่แรก เราลงชื่อรอให้แล้ว และจะส่งอีเมลไปบอกทันทีที่เปิด</p>
-  <div class="box2" style="padding:16px 18px"><div style="display:flex;align-items:baseline;gap:8px"><b style="font:800 28px/1 var(--f-n)">${w.n} / 500</b><span class="cap">คนลงชื่อรอแล้ว</span></div><div class="prog"><i style="width:${Math.min(100,w.n/5)}%"></i></div><div class="cap">ยิ่งเพื่อนลงชื่อเยอะ ยิ่งเปิดเร็วขึ้น</div></div>
-  <div class="banner ok" style="margin-top:14px">${I('check')}<div><b>คุณอยู่ในรายชื่อรอแล้ว</b>จะแจ้งที่ ${esc(w.email)} ครั้งเดียวตอนเปิด</div></div></div>
-  ${foot(`<button class="btn primary block" data-act="obShare">ชวนเพื่อนมาลงชื่อ</button><button class="lnk" data-act="obGo" data-arg="sso">ใช้บัญชีอื่น</button>`)}`}
+  return `${obTop('waitlist')}<div class="ob-body wl" style="display:flex;flex-direction:column;justify-content:center"><div class="art" style="min-height:220px"><div class="bigtile wl-tile" style="width:150px;height:150px">${I('check')}</div></div>
+  <h1 class="h1" style="text-align:center">ลงชื่อรอเรียบร้อย</h1><p class="lead" style="text-align:center">EIGHT TEEN เปิดที่จุฬาฯ ก่อน พอเปิดที่${esc(name)}เมื่อไหร่ เราจะส่งอีเมลบอกคุณทันที</p>
+  <div class="box2 wl-card"><div class="wl-row"><span class="wl-ic">🏛</span><span class="t"><b>${esc(name)}</b><span>อยู่ในรายชื่อรอแล้ว</span></span><span class="wl-ok">${I('check','sm')}</span></div><div class="wl-row"><span class="wl-ic">✉️</span><span class="t"><b>${esc(w.email)}</b><span>แจ้งครั้งเดียวตอนเปิด ไม่มีสแปม</span></span></div></div></div>
+  ${foot(`<button class="btn primary block" data-act="obShare">ชวนเพื่อนมาลงชื่อด้วย</button><button class="lnk" data-act="obGo" data-arg="sso">ใช้บัญชีอื่น</button>`)}`}
  if(st==='ssoerr'){const m={personal:['นี่เป็นบัญชีส่วนตัว','Gmail, Outlook หรืออีเมลส่วนตัวใช้สมัครไม่ได้ ใช้อีเมลที่จุฬาฯ ออกให้'],notuni:['อีเมลนี้ไม่ใช่อีเมลมหาวิทยาลัย','ใช้อีเมลที่จุฬาฯ ออกให้ ที่ลงท้ายด้วย @student.chula.ac.th'],graduated:['บัญชีนี้สมัครไม่ได้','จุฬาฯ แจ้งว่าบัญชีนี้เป็นศิษย์เก่าหรือถูกระงับ ถ้าคิดว่าผิดพลาด ติดต่อทีมงาน']}[o.err];
   return `${obTop('ssoerr')}<div class="ob-body"><div class="banner bad" role="alert">${I('x')}<div><b>${m[0]}</b>${m[1]}</div></div></div>${foot(`<button class="btn primary block" data-act="obGo" data-arg="sso">ลองอีกครั้ง</button>`)}`}
  if(st==='dob'){const d=S.me.dob,months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],years=[];for(let y=2012;y>=1985;y--)years.push(y);
