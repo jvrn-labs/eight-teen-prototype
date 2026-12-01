@@ -349,7 +349,47 @@ svg.i.sm{width:18px;height:18px} svg.i.xs{width:15px;height:15px} svg.i.lg{width
 .prov .lg{position:absolute;left:20px;display:flex}
 .tips{background:var(--surface);border-radius:18px;padding:14px 16px;margin-top:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
 .tips div{display:flex;gap:10px}.tips svg.i{width:18px;height:18px;flex:none;margin-top:2px}
-.fine{display:flex;gap:8px;margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted)}.fine svg.i{width:15px;height:15px;flex:none;margin-top:2px}
+.fine{display:flex;gap:8px;margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.splash{position:absolute;inset:0;z-index:70;background:var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity 280ms var(--ease-out)}
+.splash .logo{font-size:46px;box-shadow:8px 8px 0 var(--lime);border-color:#0b1026}
+.splash .sp-cap{color:#fff;font:700 14px/1 var(--f-b);opacity:.92;display:flex;align-items:center;gap:6px}
+.splash.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.splash{transition:none}}
+.lang{margin-left:0}
+.lang button{min-width:44px;min-height:32px}
+.accept{font-size:13px;line-height:1.55;color:var(--ink2);margin-top:14px}
+.accept u{color:var(--brand);text-decoration:none;font-weight:700;cursor:pointer}
+.orline{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--muted);font:600 13px/1 var(--f-b)}
+.orline:before,.orline:after{content:"";flex:1;height:1px;background:var(--divider)}
+.unilink{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:10px;width:100%;font:700 14px/1 var(--f-b);color:var(--brand)}
+.unilist .row{cursor:default}
+.vchip{display:inline-flex;align-items:center;gap:6px;background:#e7f6ee;color:#14805a;border-radius:99px;padding:6px 12px;font:700 12.5px/1 var(--f-b);margin-bottom:10px;max-width:100%}
+.vchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vchip svg.i{width:14px;height:14px;flex:none;stroke-width:3}
+.uwrap{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:16px;background:var(--canvas);padding-left:14px}
+.uwrap:focus-within{border-color:var(--brand)}
+.uwrap b{font:700 16px/1 var(--f-b);color:var(--muted)}
+.uwrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px/1 var(--f-b);padding:15px 14px 15px 2px;color:var(--ink)}
+.uhint{font-size:12.5px;line-height:1.5;margin-top:6px;color:var(--muted)}
+.uhint.ok{color:#14805a}.uhint.bad{color:var(--danger)}
+.perm-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.perm-list div{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink2)}
+.perm-list svg.i{width:18px;height:18px;flex:none;margin-top:2px;color:#14805a}
+.shcard{border-radius:22px;background:var(--brand);color:#fff;padding:20px;box-shadow:8px 8px 0 var(--lime);margin:6px 4px 18px}
+.shcard .logo{font-size:20px;padding:6px 10px;border-width:3px;box-shadow:4px 4px 0 #0b1026;display:inline-block;transform:rotate(-4deg)}
+.shcard p{font:700 18px/1.4 var(--f-d);margin:16px 0 6px}
+.shcard small{opacity:.85;font-size:12.5px}
+.shlink{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:14px;padding:12px 14px;font:600 14px/1.3 var(--f-b)}
+.shlink span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reqrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--divider)}
+.reqrow .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.reqrow .t b{font:600 15px/1.3 var(--f-b)}.reqrow .t span{font-size:12.5px;color:var(--muted)}
+.reqrow .ok,.reqrow .no{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.reqrow .ok{background:var(--brand);color:#fff}.reqrow .no{background:var(--surface);color:var(--ink2)}
+.reqrow svg.i{width:18px;height:18px;stroke-width:2.6}
+.ag-pend{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ag-pend b{font:700 15px/1.35 var(--f-b)}.ag-pend span{font-size:12.5px;color:var(--muted)}
+.gcstrip .rq{background:#fff4d6;color:#8a5a00}.fine svg.i{width:15px;height:15px;flex:none;margin-top:2px}
 .input{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--border);padding:0 14px;font:500 16px var(--f-b);background:var(--canvas);color:var(--ink);appearance:none;-webkit-appearance:none}
 .input:focus{outline:none;border-color:var(--brand)}
 select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235f6378' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
@@ -1588,7 +1628,7 @@ function findNames(text){
 const maskNames=(text,hits)=>hits.reduce((x,h)=>x.split(h).join(h.startsWith('@')?'@●●●':TITLES.find(t=>h.startsWith(t))+'●●●'),text||'');
 const meLabel=()=>S.me&&S.me.fac&&S.me.year?`${S.me.fac} · ${S.me.year}`:'นักศึกษาจุฬาฯ';
 const FACS=['วิศวฯ','อักษรฯ','วิทยาศาสตร์','บัญชีฯ','นิติฯ','รัฐศาสตร์','เศรษฐศาสตร์','นิเทศฯ','ครุฯ','สถาปัตย์ฯ','แพทย์ฯ','ทันตะฯ','เภสัชฯ','สัตวแพทย์ฯ','จิตวิทยา','ศิลปกรรมฯ','สหเวชฯ','พยาบาลฯ','วิทยาศาสตร์การกีฬา','หลักสูตรอินเตอร์'];
-const YEARS=['ปี 1','ปี 2','ปี 3','ปี 4','ปี 5+','ป.โท / เอก'];
+const YEARS=['ปี 1','ปี 2','ปี 3','ปี 4','ปี 5+','ป.โท','ป.เอก'];
 /* Chula's academic year starts in August. We keep the intake year (รุ่น, พ.ศ.) and derive ปี N from it,
    so "ปี 2" becomes "ปี 3" by itself next August. Intake is pre-filled from the student ID in the email
    (6730012321@… → รุ่น 67 = 2567); the student can still correct it (repeat a year, transfer, etc.). */
@@ -1859,7 +1899,7 @@ function renderMe(){
 const facPicker=()=>`<div class="lbl2" style="margin-top:6px">คณะ</div><div class="chips">${FACS.map(f=>`<button class="pick ${S.me.fac===f?'on':''}" data-act="pickFac" data-arg="${f}">${f}</button>`).join('')}</div>
  <div class="lbl2">ชั้นปี</div><div class="chips">${YEARS.map(y=>`<button class="pick ${S.me.year===y?'on':''}" data-act="pickYear" data-arg="${y}">${y}</button>`).join('')}</div>
  <p class="cap yrcap" style="margin-top:8px">${yrCap()}</p>`;
-const yrCap=()=>S.me.intake?`รุ่น ${String(S.me.intake).slice(2)} (เข้าปี ${S.me.intake})${S.me.intakeAuto?' · รู้จากรหัสนิสิตในอีเมล':''} · ขึ้นชั้นปีให้อัตโนมัติทุกเปิดเทอมเดือน ส.ค.`:S.me.year==='ป.โท / เอก'?'ป.โท / เอก ไม่นับชั้นปี':'เลือกชั้นปี แล้วแอปจะขึ้นปีให้อัตโนมัติทุกเปิดเทอม';
+const yrCap=()=>S.me.intake?`รุ่น ${String(S.me.intake).slice(2)} (เข้าปี ${S.me.intake})${S.me.intakeAuto?' · รู้จากรหัสนิสิตในอีเมล':''} · ขึ้นชั้นปีให้อัตโนมัติทุกเปิดเทอมเดือน ส.ค.`:(S.me.year==='ป.โท'||S.me.year==='ป.เอก')?'ป.โท และ ป.เอก ไม่นับชั้นปี':'เลือกชั้นปี แล้วแอปจะขึ้นปีให้อัตโนมัติทุกเปิดเทอม';
 const RULES=[['mask','ชื่ออะไรก็ได้ แต่ไม่ใช่ล่องหน','ตั้งชื่อเองได้ แต่ทุกบัญชีผูกกับอีเมลจุฬาฯ ทีมงานเปิดเผยได้เฉพาะเมื่อมีคำสั่งตามกฎหมาย'],['cam','บ่นเรื่องได้ ไม่บ่นคน','บ่นคลาส อาหาร หรือบริการได้เต็มที่ แต่ห้ามระบุชื่อคน หรือโพสต์หน้าและเสียงของคนอื่นโดยเขาไม่ยินยอม'],['shield','ไม่หลอก ไม่สแปม','โพสต์หลอกลวงหรือสแปมถูกแบนถาวร']];
 const rulesHTML=()=>`<div class="box2">${RULES.map(r=>`<div class="rule"><span class="ic">${I(r[0],'sm')}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`;
 function renderSettings(){
@@ -1870,6 +1910,7 @@ function renderSettings(){
  <div class="sec">บัญชี</div><div class="card2">
   <div class="row"><span class="t"><b>อีเมลจุฬาฯ</b><span>${esc(S.me.email||'ยังไม่ได้ยืนยัน')}</span></span><span style="color:#14805a">${I('check','sm')}</span></div>
   ${row('editFac','','คณะและชั้นปี',`<span id="facRow">${esc(meLabel())}</span>`)}
+  ${row('editDob','','วันเกิด',S.me.dob&&S.me.dob.y?'ใส่แล้ว · ไม่มีใครเห็น':'ยังไม่ได้ใส่ · ไม่บังคับ')}
  </div>
  <div class="sec">โปรไฟล์และความเป็นส่วนตัว</div><div class="card2">
   ${row('tgl','showId','แสดงคณะและชั้นปีเป็นค่าเริ่มต้น',S.showId?`ทุกโพสต์ขึ้นว่า “${esc(meLabel())}”`:'ปิดอยู่ · ทุกโพสต์ขึ้นแค่ “นักศึกษาจุฬาฯ”',tg(S.showId))}
@@ -2534,6 +2575,7 @@ function paintProf(inplace){
  const up=PF.img&&PF.img.startsWith('data:'), ini=esc([...(PF.name.trim()||'?')][0]);
  const html=`<h2 class="h1">แก้โปรไฟล์</h2><p class="sub">ขึ้นในทุกโพสต์ คอมเมนต์ และแชทของคุณ · ชื่ออะไรก็ได้ที่คุณเลือก</p>
   <div class="lbl2" style="margin-top:0">ชื่อที่คนอื่นเห็น</div><input class="input" id="pfName" maxlength="20" placeholder="เช่น มิ้นท์ หรือ ปั้น วิศวะ" value="${esc(PF.name)}">
+  <label class="lbl2" for="pfUser">ชื่อผู้ใช้</label><div class="uwrap"><b>@</b><input id="pfUser" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(PF.user!=null?PF.user:(S.me.user||''))}"></div><div class="uhint" id="pfUh">เปลี่ยนได้ · a–z 0–9 . และ _</div>
   <div class="lbl2">รูปโปรไฟล์</div>${avPicker('pf')}
   <button class="row" id="pfSid" type="button" style="margin-top:6px"><span class="t"><b>แสดงคณะและชั้นปีในโพสต์</b><span>${PF.sid?`ขึ้นว่า “${meLabel()}” ในโพสต์`:'ปิดอยู่ · โพสต์ขึ้นแค่ “นิสิตจุฬาฯ”'}</span></span><span class="tg ${PF.sid?'on':''}"></span></button>
   <button class="btn primary block" style="margin-top:14px" data-act="pfSave">บันทึก</button>`;
@@ -2682,8 +2724,8 @@ function toast(msg,action){$$('.toast').forEach(t=>t.remove());clearTimeout(tT);
  if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{t.remove();action.fn()};t.appendChild(b)}app.appendChild(t);tT=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),170)},action?4500:2400)}
 
 /* ============ onboarding (v1.7 flow: Chula only, anonymity-first) ============ */
-const OB_ORDER=['sso','dob','fac','id','voice','notif'];
-const OB_PREV={rules:'welcome',sso:'rules',waitlist:'sso',ssoerr:'sso',dob:'sso',fac:'dob',id:'fac',voice:'id',notif:'voice'};
+const OB_ORDER=['sso','fac','id','voice','notif','loc'];
+const OB_PREV={rules:'welcome',sso:'rules',waitlist:'sso',ssoerr:'sso',fac:'sso',id:'fac',voice:'id',notif:'voice',loc:'notif'};
 const PERSONAL=['gmail.com','googlemail.com','outlook.com','hotmail.com','live.com','yahoo.com','icloud.com','me.com','proton.me'];
 const OTHER_UNI={'tu.ac.th':['ธรรมศาสตร์',154],'mahidol.ac.th':['มหิดล',212],'mahidol.edu':['มหิดล',212],'ku.ac.th':['เกษตรศาสตร์',98],'ku.th':['เกษตรศาสตร์',98],'kmutt.ac.th':['มจธ.',61],'cmu.ac.th':['ม.เชียงใหม่',87],'swu.ac.th':['มศว',57]};
 function classifyEmail(e){
@@ -2698,11 +2740,16 @@ function classifyEmail(e){
  return{k:'notuni'};
 }
 const OB_SLIDES=[
- {a:`<div class="bigtile logo"><div class="logo">EIGHT<br>TEEN</div><span class="vpill">${'✓'} นิสิตจุฬาฯ ตัวจริงเท่านั้น</span></div>`,h:'ที่ของ<span class="hl">เด็กจุฬาฯ</span><br>ตัวจริง',p:'ยืนยันด้วยอีเมลจุฬาฯ ครั้งเดียว ไม่มีบัญชีปลอม เปิดที่จุฬาฯ เป็นที่แรก'},
- {a:`<div class="bigtile">🪪</div>`,h:'ชื่อไหนก็ได้<br>ที่<span class="hl">คุณเลือกเอง</span>',p:'ตั้งชื่อและรูปโปรไฟล์เอง จะชื่อเล่น ชื่อลับ หรือชื่อจริงก็ได้ แต่ทุกบัญชีเป็นนิสิตจุฬาฯ ตัวจริงที่ยืนยันอีเมลแล้ว'},
- {a:`<div class="bigtile">📣</div>`,h:'โพสต์เดียว<br><span class="hl">ทั้งจุฬาฯ</span> ได้ยิน',p:'ไม่ต้องมีผู้ติดตาม ไม่ต้องรอยอดไลก์ ทุกโพสต์ไปถึงนิสิตจุฬาฯ ทั้งมหาลัย แม้จะเพิ่งสมัครวันแรก'},
- {a:`<div class="bigtile">💬</div>`,h:'เจอโพสต์โดนใจ<br><span class="hl">ทักแชท</span>ได้เลย',p:'แตะชื่อหรือรูปเพื่อดูโปรไฟล์และโพสต์ทั้งหมดของคนนั้น ส่งข้อความหรือแชร์โพสต์ให้เพื่อนได้ในแอป'},
- {a:`<div class="bigtile">🎙️</div>`,h:'เสียงของคุณ<br>แต่<span class="hl">ไม่มีใครจำได้</span>',p:'ใส่ฟิลเตอร์ปลอมเสียงได้ ทุกคลิปมีคำบรรยาย เปิดเสียงไม่ได้ก็อ่านได้ หรือฟัง 2× ก็ได้'}];
+ {a:`<div class="bigtile logo"><div class="logo">EIGHT<br>TEEN</div><span class="vpill">${'✓'} นิสิตจุฬาฯ ตัวจริงเท่านั้น</span></div>`,
+  th:['ที่ของ<span class="hl">เด็กจุฬาฯ</span><br>ตัวจริง','ยืนยันด้วยอีเมลจุฬาฯ ครั้งเดียว ตั้งชื่อและรูปเองได้ แต่ทุกบัญชีเป็นนิสิตจุฬาฯ ตัวจริง ไม่มีบัญชีปลอม'],
+  en:['Only <span class="hl">real Chula</span><br>students','Verify once with your Chula email. Pick any name and photo, but every account is a real, verified student.']},
+ {a:`<div class="bigtile">📣</div>`,
+  th:['โพสต์เดียว<br><span class="hl">ทั้งจุฬาฯ</span> ได้ยิน','ไม่ต้องมีผู้ติดตาม ไม่ต้องรอยอดไลก์ ทุกโพสต์ไปถึงนิสิตจุฬาฯ ทั้งมหาลัย แม้จะเพิ่งสมัครวันแรก'],
+  en:['One post,<br><span class="hl">all of Chula</span> hears it','No followers needed. Every post reaches students across the whole university, even on your first day.']},
+ {a:`<div class="bigtile">🫧</div>`,
+  th:['นัดเจอกันจริง<br>ใน<span class="hl">บับเบิล</span>','เห็นกิจกรรมรอบจุฬาฯ บนแผนที่ เข้าร่วมแล้วคุยในแชทกลุ่ม หรือทักแชทคนที่โพสต์โดนใจได้เลย'],
+  en:['Meet up for real<br>in <span class="hl">Bubble</span>','See activities around campus on a map, join and talk in the group chat, or message anyone whose post you like.']}];
+const OBT={th:{skip:'ข้าม',next:'ต่อไป',go:'เริ่มเลย',have:'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ'},en:{skip:'Skip',next:'Next',go:'Get started',have:'Already have an account? Sign in'}};
 function obTop(step){
  const i=OB_ORDER.indexOf(step),back=OB_PREV[step];
  return `<div class="ob-top">${back?`<button class="iconbtn" data-act="obGo" data-arg="${back}" aria-label="กลับ">${I('back')}</button>`:''}${i<0?'<div style="flex:1"></div>':`<div class="segbar">${OB_ORDER.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><span class="cap" style="min-width:28px;text-align:right;font-weight:700">${i+1}/${OB_ORDER.length}</span>`}</div>`;
@@ -2710,23 +2757,27 @@ function obTop(step){
 function obHTML(){
  const o=S.ob,st=o.step,foot=h=>`<div class="ob-foot">${h}</div>`;
  if(st==='welcome'){const k=o.slide,x=OB_SLIDES[k],last=k===OB_SLIDES.length-1;
-  return `<div class="ob-top"><div style="flex:1"></div><button class="btn soft sm" style="min-height:36px" data-act="obGo" data-arg="rules">ข้าม</button></div>
-  <div class="ob-body" data-act="obSlide" style="display:flex;flex-direction:column;cursor:pointer"><div class="art" style="flex:1">${x.a}</div><h1 class="display">${x.h}</h1><p class="lead">${x.p}</p><div class="idots" style="margin:0">${OB_SLIDES.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div></div>
-  ${foot(`<button class="btn primary block" data-act="${last?'obGo':'obSlide'}" data-arg="rules">${last?'เริ่มเลย':'ต่อไป'}</button><button class="lnk" data-act="obSignin">มีบัญชีอยู่แล้ว? เข้าสู่ระบบ</button>`)}`}
+  const L=S.lang==='en'?'en':'th',T=OBT[L],tx=x[L];
+  return `<div class="ob-top"><div class="seg lang" role="group" aria-label="ภาษา / Language"><button class="${L==='th'?'on':''}" data-act="obLang" data-arg="th" aria-pressed="${L==='th'}">TH</button><button class="${L==='en'?'on':''}" data-act="obLang" data-arg="en" aria-pressed="${L==='en'}">EN</button></div><div style="flex:1"></div><button class="btn soft sm" style="min-height:36px" data-act="obGo" data-arg="rules">${T.skip}</button></div>
+  <div class="ob-body" data-act="obSlide" style="display:flex;flex-direction:column;cursor:pointer"><div class="art" style="flex:1">${x.a}</div><h1 class="display">${tx[0]}</h1><p class="lead">${tx[1]}</p><div class="idots" style="margin:0">${OB_SLIDES.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div></div>
+  ${foot(`<button class="btn primary block" data-act="${last?'obGo':'obSlide'}" data-arg="rules">${last?T.go:T.next}</button><button class="lnk" data-act="obSignin">${T.have}</button>`)}`}
  if(st==='rules')return `${obTop('rules')}<div class="ob-body"><h1 class="h1">กติกาสั้น ๆ 3 ข้อ</h1><p class="lead">อ่านไม่ถึงนาที แล้วไปต่อกัน</p>${rulesHTML()}
-  <button class="ck ${o.terms?'on':''}" data-act="obTerms"><span class="bx">${o.terms?I('check'):''}</span><span>ฉันยอมรับ <u>เงื่อนไขการใช้งาน</u> และ <u>นโยบายความเป็นส่วนตัว</u> (PDPA)</span></button></div>
-  ${foot(`<button class="btn primary block" ${o.terms?'':'disabled style="opacity:.4"'} data-act="obGo" data-arg="sso">ยอมรับและไปต่อ</button>`)}`;
+  <p class="accept">เมื่อแตะ “ยอมรับและไปต่อ” แปลว่าคุณยอมรับ <u data-act="showRules">กติกาชุมชน</u> <u data-act="showRules">เงื่อนไขการใช้งาน</u> และ <u data-act="privacy">นโยบายความเป็นส่วนตัว</u> (PDPA)</p></div>
+  ${foot(`<button class="btn primary block" data-act="obAccept">ยอมรับและไปต่อ</button>`)}`;
  if(st==='sso'){const G='<svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   const M='<svg width="20" height="20" viewBox="0 0 22 22"><rect width="10" height="10" fill="#f25022"/><rect x="12" width="10" height="10" fill="#7fba00"/><rect y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>';
-  return `${obTop('sso')}<div class="ob-body"><h1 class="h1">เข้าสู่ระบบด้วย<br>บัญชีจุฬาฯ</h1><p class="lead">ใช้ Google หรือ Microsoft ด้วยอีเมล @student.chula.ac.th ไม่ต้องรอรหัสทางอีเมล</p>
-  <div style="display:flex;flex-direction:column;gap:10px"><button class="prov" data-act="obSso" data-arg="Google"><span class="lg">${G}</span>ดำเนินการต่อด้วย Google</button><button class="prov" data-act="obSso" data-arg="Microsoft"><span class="lg">${M}</span>ดำเนินการต่อด้วย Microsoft</button></div>
-  <div class="tips"><div><span style="color:#14805a">${I('check')}</span><span>ใช้อีเมลที่จุฬาฯ ออกให้</span></div><div><span style="color:var(--danger)">${I('x')}</span><span>Gmail หรือ Outlook ส่วนตัวใช้สมัครไม่ได้</span></div><div><span style="color:var(--warn)">${I('clock')}</span><span>มหาลัยอื่นยังไม่เปิด เราลงชื่อรอให้อัตโนมัติ</span></div></div>
+  return `${obTop('sso')}<div class="ob-body"><h1 class="h1">เข้าสู่ระบบด้วย<br>อีเมลมหาวิทยาลัย</h1><p class="lead">ใส่อีเมลที่มหาลัยออกให้ เราจะพาไปยืนยันกับ Microsoft หรือ Google ของมหาลัยคุณ ไม่ต้องรอรหัสทางอีเมล</p>
+  <label class="lbl2" for="obUe" style="margin-top:0">อีเมลมหาวิทยาลัย</label><input class="input" id="obUe" type="email" inputmode="email" autocapitalize="off" autocomplete="email" placeholder="6730012321@student.chula.ac.th">
+  <div style="height:10px"></div><button class="btn primary block" data-act="obUeGo">ดำเนินการต่อ</button>
+  <div class="orline">หรือ</div>
+  <div style="display:flex;flex-direction:column;gap:10px"><button class="prov" data-act="obSso" data-arg="Microsoft"><span class="lg">${M}</span>ดำเนินการต่อด้วย Microsoft</button><button class="prov" data-act="obSso" data-arg="Google"><span class="lg">${G}</span>ดำเนินการต่อด้วย Google</button></div>
+  <button class="unilink" data-act="uniList">${I('check','sm')} ดูรายชื่อมหาวิทยาลัยที่ใช้ได้</button>
   <div class="fine">${I('lock')}<span>อีเมลใช้ยืนยันว่าเป็นนิสิตเท่านั้น ไม่มีใครเห็น และไม่ผูกกับโพสต์ที่คนอื่นเห็น เราไม่เห็นรหัสผ่านของคุณ</span></div></div>`}
  if(st==='waitlist'){const w=o.wl,name=w.name||'มหาลัยของคุณ';
   return `${obTop('waitlist')}<div class="ob-body wl" style="display:flex;flex-direction:column;justify-content:center"><div class="art" style="min-height:220px"><div class="bigtile wl-tile" style="width:150px;height:150px">${I('check')}</div></div>
   <h1 class="h1" style="text-align:center">ลงชื่อรอเรียบร้อย</h1><p class="lead" style="text-align:center">EIGHT TEEN เปิดที่จุฬาฯ ก่อน พอเปิดที่${esc(name)}เมื่อไหร่ เราจะส่งอีเมลบอกคุณทันที</p>
   <div class="box2 wl-card"><div class="wl-row"><span class="wl-ic">🏛</span><span class="t"><b>${esc(name)}</b><span>อยู่ในรายชื่อรอแล้ว</span></span><span class="wl-ok">${I('check','sm')}</span></div><div class="wl-row"><span class="wl-ic">✉️</span><span class="t"><b>${esc(w.email)}</b><span>แจ้งครั้งเดียวตอนเปิด ไม่มีสแปม</span></span></div></div></div>
-  ${foot(`<button class="btn primary block" data-act="obShare">ชวนเพื่อนมาลงชื่อด้วย</button><button class="lnk" data-act="obGo" data-arg="sso">ใช้บัญชีอื่น</button>`)}`}
+  ${foot(`<button class="btn primary block" data-act="obShare">ชวนเพื่อนมาลงชื่อด้วย</button><button class="lnk" data-act="obOther">ใช้บัญชีอื่น</button>`)}`}
  if(st==='ssoerr'){const m={personal:['นี่เป็นบัญชีส่วนตัว','Gmail, Outlook หรืออีเมลส่วนตัวใช้สมัครไม่ได้ ใช้อีเมลที่จุฬาฯ ออกให้'],notuni:['อีเมลนี้ไม่ใช่อีเมลมหาวิทยาลัย','ใช้อีเมลที่จุฬาฯ ออกให้ ที่ลงท้ายด้วย @student.chula.ac.th'],graduated:['บัญชีนี้สมัครไม่ได้','จุฬาฯ แจ้งว่าบัญชีนี้เป็นศิษย์เก่าหรือถูกระงับ ถ้าคิดว่าผิดพลาด ติดต่อทีมงาน']}[o.err];
   return `${obTop('ssoerr')}<div class="ob-body"><div class="banner bad" role="alert">${I('x')}<div><b>${m[0]}</b>${m[1]}</div></div></div>${foot(`<button class="btn primary block" data-act="obGo" data-arg="sso">ลองอีกครั้ง</button>`)}`}
  if(st==='dob'){const d=S.me.dob,months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],years=[];for(let y=2012;y>=1985;y--)years.push(y);
@@ -2738,11 +2789,12 @@ function obHTML(){
   <div class="fine">${I('lock')}<span>วันเกิดเก็บเป็นความลับ ไม่แสดงให้ใครเห็น ใช้ดูแลความปลอดภัยของผู้ใช้อายุน้อย</span></div></div>
   ${foot(`<button class="btn primary block" ${ok?'':'disabled style="opacity:.4"'} data-act="obGo" data-arg="fac">ไปต่อ</button>`)}`}
  if(st==='fac'){const ok=S.me.fac&&S.me.year;
-  return `${obTop('fac')}<div class="ob-body"><h1 class="h1">เรียนคณะอะไร ปีไหน?</h1><p class="lead">ใช้แนะนำเรื่องใกล้ตัวคุณ ปกติซ่อนไว้ ทุกโพสต์ขึ้นแค่ “นักศึกษาจุฬาฯ” จะโชว์คณะในโพสต์ไหนก็เลือกเองตอนโพสต์</p>${facPicker()}</div>
+  return `${obTop('fac')}<div class="ob-body">${S.me.email?`<div class="vchip">${I('check')}<span>ยืนยันแล้ว · ${esc(S.me.email)}</span></div>`:''}<h1 class="h1">เรียนคณะอะไร ปีไหน?</h1><p class="lead">ใช้แนะนำเรื่องใกล้ตัวคุณ ปกติซ่อนไว้ ทุกโพสต์ขึ้นแค่ “นักศึกษาจุฬาฯ” จะโชว์คณะในโพสต์ไหนก็เลือกเองตอนโพสต์</p>${facPicker()}</div>
   ${foot(`<button class="btn primary block" ${ok?'':'disabled style="opacity:.4"'} data-act="obGo" data-arg="id">ไปต่อ</button>`)}`}
  if(st==='id'){const pf=S.me.prof;
   return `${obTop('id')}<div class="ob-body"><h1 class="h1">ตั้งชื่อและรูปโปรไฟล์</h1><p class="lead">ชื่ออะไรก็ได้ ชื่อเล่น ชื่อลับ หรือชื่อจริง ทุกโพสต์ คอมเมนต์ และแชทจะขึ้นชื่อนี้ คนที่แตะชื่อคุณจะเห็นโปรไฟล์และโพสต์ของคุณ</p>
   <div class="lbl2" style="margin-top:0">ชื่อที่คนอื่นเห็น</div><input class="input" id="obName" maxlength="20" placeholder="เช่น มิ้นท์ หรือ ปั้น วิศวะ" value="${esc(pf.name)}">
+  <label class="lbl2" for="obUser">ชื่อผู้ใช้</label><div class="uwrap"><b>@</b><input id="obUser" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(S.me.user||'')}"></div><div class="uhint ${uCheck(S.me.user).ok?'ok':'bad'}" id="obUh">${uCheck(S.me.user).m}</div>
   <div class="lbl2">รูปโปรไฟล์</div>${avPicker('ob')}
   <div class="fine">${I('lock')}<span>เปลี่ยนชื่อและรูปได้ทุกเมื่อในหน้า “ฉัน” · อีเมลและวันเกิดไม่มีใครเห็น</span></div></div>
   ${foot(`<button class="btn primary block" data-act="obIdNext">ไปต่อ</button>`)}`}
@@ -2751,13 +2803,23 @@ function obHTML(){
   <div class="banner bad obwarn" style="margin-top:6px" ${S.filter==='orig'?'':'hidden'}>${I('mask')}<div><b>เสียงจริงอาจทำให้คนจำคุณได้</b>ถ้าไม่อยากให้ใครจำเสียงได้ แนะนำเสียงลับ</div></div></div>
   ${foot(`<button class="btn primary block" data-act="obGo" data-arg="notif">ไปต่อ</button>`)}`;
  if(st==='notif')return `${obTop('notif')}<div class="ob-body" style="display:flex;flex-direction:column;justify-content:center"><div class="art" style="min-height:240px"><div class="bigtile" style="width:180px;height:180px;font-size:84px">🔔</div></div><h1 class="h1" style="text-align:center">รู้ทันทีเมื่อมีคนคอมเมนต์</h1><p class="lead" style="text-align:center">แจ้งเมื่อมีคนคอมเมนต์หรือ ATE โพสต์ของคุณ และตอนคำถามวันนี้มาแล้ว ไม่ส่งช่วง 00:00–07:00</p></div>
-  ${foot(`<button class="btn primary block" data-act="obFinish" data-arg="on">เปิดการแจ้งเตือน</button><button class="lnk" style="color:var(--ink2)" data-act="obFinish" data-arg="off">ไว้ทีหลัง</button>`)}`;
+  ${foot(`<button class="btn primary block" data-act="obNotif" data-arg="on">เปิดการแจ้งเตือน</button><button class="lnk" style="color:var(--ink2)" data-act="obNotif" data-arg="off">ไว้ทีหลัง</button>`)}`;
+ if(st==='loc')return `${obTop('loc')}<div class="ob-body" style="display:flex;flex-direction:column;justify-content:center"><div class="art" style="min-height:220px"><div class="bigtile" style="width:170px;height:170px;font-size:80px">📍</div></div><h1 class="h1" style="text-align:center">เห็นกิจกรรมใกล้ตัวคุณ</h1><p class="lead" style="text-align:center">ใช้ตำแหน่งเพื่อโชว์จุดของคุณบนแผนที่บับเบิล และแชร์สถานที่เมื่อคุณเลือกเองเท่านั้น</p>
+  <div class="box2 perm-list" style="padding:14px 16px"><div>${I('check')}<span>เห็นกิจกรรมที่ใกล้คุณที่สุดก่อน</span></div><div>${I('check')}<span>ติดสถานที่ให้โพสต์หรือส่งในแชทได้ในแตะเดียว</span></div><div>${I('lock')}<span>ไม่มีใครเห็นตำแหน่งของคุณตลอดเวลา ไม่เก็บประวัติการเดินทาง</span></div></div></div>
+  ${foot(`<button class="btn primary block" data-act="obLoc" data-arg="on">อนุญาตตำแหน่ง</button><button class="lnk" style="color:var(--ink2)" data-act="obLoc" data-arg="off">ไว้ทีหลัง</button>`)}`;
  o.step='welcome';return obHTML();
 }
-const OB_SEQ=['welcome','rules','sso','waitlist','ssoerr','dob','fac','id','voice','notif'];
+function obResult(e,r,prov){log('ob_signin',{result:r.k,provider:prov});
+ if(r.k==='ok'){S.me.email=e;const en=intakeFromEmail(e);if(en){S.me.intake=en;S.me.intakeAuto=true;S.me.year=yearFromIntake(en)}A.obGo('fac')}else if(r.k==='waitlist'){S.ob.wl={email:e,name:r.name,n:r.n};A.obGo('waitlist')}else{S.ob.err=r.k;A.obGo('ssoerr')}}
+const OB_SEQ=['welcome','rules','sso','waitlist','ssoerr','fac','id','voice','notif','loc'];
 function ob(anim){stopActive();let el=$('.ob');if(!el){el=document.createElement('div');el.className='ob';app.appendChild(el);anim=true}el.classList.toggle('still',!anim);el.dataset.dir=S.ob.dir||'fwd';el.innerHTML=obHTML();const b=$('.ob-body',el);if(b)b.scrollTop=0;
  $$('[data-dob]',el).forEach(x=>x.onchange=()=>{S.me.dob[x.dataset.dob]=x.value;save();ob()});
- const nm=$('#obName',el);if(nm)nm.oninput=()=>{S.me.prof.name=nm.value.trim();save();avRefresh()};}
+ const nm=$('#obName',el);if(nm)nm.oninput=()=>{S.me.prof.name=nm.value.trim();save();avRefresh()};
+ const un=$('#obUser',el);if(un)un.oninput=()=>{const v=un.value.toLowerCase().replace(/\s/g,'');if(v!==un.value)un.value=v;S.me.user=v;save();const c=uCheck(v),h=$('#obUh',el);h.textContent=c.m;h.className='uhint '+(c.ok?'ok':'bad')};}
+/* username: auto-generated, editable (a-z 0-9 . _ , 3-20, unique) */
+const U_TAKEN=['admin','eightteen','chula','support','mint','pun','official'];
+function genUser(){const a=['sunny','happy','chill','brave','sleepy','lucky','cozy','swift','quiet','bold','mellow','zesty'],b=['otter','panda','koala','tiger','gecko','owl','fox','duck','cat','bear','seal','crab'],r=n=>Math.floor(Math.random()*n);return `${a[r(a.length)]}.${b[r(b.length)]}${10+r(90)}`}
+function uCheck(v){v=v||'';if(v.length<3)return{ok:false,m:'อย่างน้อย 3 ตัว ใช้ได้เฉพาะ a–z 0–9 . และ _'};if(!/^[a-z0-9._]{3,20}$/.test(v))return{ok:false,m:'ใช้ได้เฉพาะ a–z 0–9 . และ _ ยาวไม่เกิน 20 ตัว'};if(/^[._]|[._]$|\.\./.test(v))return{ok:false,m:'ขึ้นต้นหรือลงท้ายด้วย . หรือ _ ไม่ได้'};if(U_TAKEN.includes(v))return{ok:false,m:'มีคนใช้ชื่อนี้แล้ว ลองชื่ออื่น'};return{ok:true,m:'✓ ใช้ได้ · สร้างให้อัตโนมัติ เปลี่ยนได้ตอนนี้และในหน้าแก้โปรไฟล์'}}
 const PREV={pcm:null,a:null};
 async function previewFx(id){
  try{if(PREV.a){PREV.a.pause();PREV.a=null}
@@ -2781,6 +2843,12 @@ const A={
  tab(t){S.tab=t;S.sub=null;save();render()},
  openSettings(){S.sub='settings';save();render();$('.pg').scrollTop=0},
  closeSettings(){S.sub=null;save();render()},
+ editDob(){const d=S.me.dob||{d:'',m:'',y:''},months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],years=[];for(let y=2012;y>=1985;y--)years.push(y);
+  const sel=(k,ph,opts)=>`<select class="input" id="dob_${k}"><option value="">${ph}</option>${opts.map(x=>`<option value="${x[0]}" ${String(d[k])===String(x[0])?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+  sheet(`<h2 class="h1">วันเกิด</h2><p class="sub">ไม่บังคับ · เก็บเป็นความลับ ไม่แสดงให้ใครเห็น ใช้ดูแลความปลอดภัยของผู้ใช้อายุน้อย</p>
+  <div style="display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:8px">${sel('d','วัน',Array.from({length:31},(_,i)=>[i+1,i+1]))}${sel('m','เดือน',months.map((m,i)=>[i+1,m]))}${sel('y','ปี พ.ศ.',years.map(y=>[y,y+543]))}</div>
+  <div class="fine">${I('lock')}<span>มีแค่คุณที่เห็นในหน้านี้</span></div><div style="height:14px"></div><button class="btn primary block" data-act="saveDob">บันทึก</button>`)},
+ saveDob(){const v=k=>($('#dob_'+k)||{}).value||'';const d={d:v('d'),m:v('m'),y:v('y')};if(!(d.d&&d.m&&d.y)){toast('เลือกวัน เดือน และปีให้ครบ');return}S.me.dob=d;save();log('dob_set');closeSheet(true);render(true);toast('บันทึกแล้ว')},
  editFac(){sheet(`<h2 class="h1">คณะและชั้นปี</h2><p class="sub">ซ่อนไว้เป็นค่าเริ่มต้น โชว์เฉพาะโพสต์ที่คุณเลือก</p>${facPicker()}<div style="height:16px"></div><button class="btn primary block" data-act="closeSheet">เสร็จ</button>`)},
  pickFac(f){S.me.fac=f;save();if($('.ob'))return ob();$$('[data-act=pickFac]').forEach(b=>b.classList.toggle('on',b.dataset.arg===f));const r=$('#facRow');if(r)r.textContent=meLabel()},
  pickYear(y){S.me.year=y;S.me.intake=intakeFromYear(y);S.me.intakeAuto=false;save();{const c=$('.yrcap');if(c)c.textContent=yrCap()}if($('.ob'))return ob();$$('[data-act=pickYear]').forEach(b=>b.classList.toggle('on',b.dataset.arg===y));const r=$('#facRow');if(r)r.textContent=meLabel()},
@@ -2788,10 +2856,24 @@ const A={
  privacy(){sheet(`<h2 class="h1">ความเป็นส่วนตัว</h2><p class="sub">สิ่งที่เราเก็บ และใครเห็นอะไร</p><div class="note" style="flex-direction:column;gap:6px"><div><b>คนอื่นเห็น</b> ชื่อและรูปที่คุณตั้งเอง โพสต์ในหน้าโปรไฟล์ และ “นิสิตจุฬาฯ” (คณะและชั้นปีบนโปรไฟล์ และในโพสต์ที่คุณเลือกโชว์)</div><div><b>คนอื่นไม่เห็น</b> อีเมล วันเกิด แชทของคุณ และสถิติ ATE ของโพสต์คุณ</div><div><b>ทีมงาน</b> เปิดดูตัวตนได้เฉพาะเมื่อมีคำสั่งตามกฎหมาย</div><div><b>เสียง</b> เก็บแค่คลิปที่ผ่านฟิลเตอร์แล้ว ไม่เก็บเสียงจริง</div></div>`)},
  replayOb(){S.onb=false;S.sub=null;S.ob={step:'welcome',slide:0,terms:false};save();render();ob(true)},
  signOut(){if(!confirm('ออกจากระบบ?'))return;S.onb=false;S.sub=null;S.tab='home';S.ob={step:'sso',slide:0,terms:true};save();log('sign_out');render();ob()},
- obGo(st){S.ob.dir=OB_SEQ.indexOf(st)>=OB_SEQ.indexOf(S.ob.step)?'fwd':'back';S.ob.step=st;save();log('ob_step',{step:st});ob(true)},
+ obGo(st){S.ob.dir=OB_SEQ.indexOf(st)>=OB_SEQ.indexOf(S.ob.step)?'fwd':'back';S.ob.step=st;if(st==='id'&&!S.me.user){let u=genUser();while(!uCheck(u).ok)u=genUser();S.me.user=u}save();log('ob_step',{step:st});ob(true)},
  obSlide(){if(S.ob.slide<OB_SLIDES.length-1){S.ob.slide++;S.ob.dir='fwd';save();ob(true)}else A.obGo('rules')},
  obSignin(){S.ob.terms=true;A.obGo('sso')},
  obTerms(){S.ob.terms=!S.ob.terms;save();ob()},
+ obAccept(){S.ob.terms=true;S.ob.termsAt=Date.now();S.ob.termsV='2026-11';save();log('terms_accepted',{version:'2026-11'});A.obGo('sso')},
+ obLang(l){S.lang=l;save();log('ob_lang',{lang:l});ob()},
+ obUeGo(){const e=(($('#obUe')||{}).value||'').trim().toLowerCase();if(!e){toast('ใส่อีเมลมหาวิทยาลัยก่อน');$('#obUe')&&$('#obUe').focus();return}
+  const r=classifyEmail(e);if(r.k==='invalid'){toast('ใส่อีเมลให้ถูกต้อง');return}
+  const prov=/gmail|googlemail/.test(e)?'Google':'Microsoft';S.ob.prov=prov;toast(`กำลังพาไปยืนยันกับ ${prov}…`);setTimeout(()=>obResult(e,r,prov),700)},
+ uniList(){sheet(`<h2 class="h1">มหาวิทยาลัยที่ใช้ได้</h2><p class="sub">ตอนนี้เปิดที่จุฬาฯ ที่แรก ใช้อีเมลที่มหาลัยออกให้เท่านั้น</p>
+  <div class="lbl2">เปิดแล้ว</div><div class="card2 unilist"><div class="row"><span class="t"><b>🏛 จุฬาลงกรณ์มหาวิทยาลัย</b><span>@student.chula.ac.th · @chula.ac.th</span></span><span style="color:#14805a">${I('check','sm')}</span></div></div>
+  <div class="lbl2">เร็ว ๆ นี้</div><p class="cap" style="margin:0">มหาลัยอื่นยังไม่เปิด ใส่อีเมลมหาลัยของคุณได้เลย เราจะลงชื่อรอให้ และส่งอีเมลบอกครั้งเดียวตอนเปิด</p>
+  <div style="height:14px"></div><button class="btn primary block" data-act="closeSheet">เข้าใจแล้ว</button>`);log('uni_list_opened')},
+ obOther(){sheet(`<h2 class="h1">ออกจากระบบเพื่อใช้บัญชีอื่น?</h2><p class="sub">${esc((S.ob.wl||{}).email||'บัญชีนี้')} จะออกจากระบบ ชื่อในรายชื่อรอยังอยู่ และเราจะแจ้งตอนเปิดเหมือนเดิม</p>
+  <button class="btn block" style="background:var(--danger);color:#fff" data-act="obOtherGo">ออกจากระบบ</button><div style="height:8px"></div><button class="btn soft block" data-act="closeSheet">ยกเลิก</button>`)},
+ obOtherGo(){closeSheet(true);log('waitlist_sign_out');S.ob.wl=null;A.obGo('sso')},
+ obNotif(v){S.notifOn=v==='on';if(v==='on'&&window.Notification&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}log('ob_notif',{on:S.notifOn});save();A.obGo('loc')},
+ obLoc(v){S.locOn=v==='on';save();log('ob_location',{on:S.locOn});if(v==='on')getPos(p=>{MEPOS=p},()=>{});A.obFinish(S.notifOn?'on':'off')},
  obSso(prov){S.ob.prov=prov;sheet(`<h2 class="h1">ดำเนินการต่อด้วย ${prov}</h2><p class="sub">ต้นแบบ: พิมพ์อีเมลอะไรก็ได้ ไม่มีการเข้าสู่ระบบจริง</p>
   <input class="input" id="obEmail" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="6730012321@student.chula.ac.th"><div style="height:12px"></div><button class="btn primary block" data-act="obEmail">ไปต่อ</button>
   <div class="lbl2" style="font-size:13px;color:var(--muted)">บัญชีทดสอบ</div>${[['6730012321@student.chula.ac.th','จุฬาฯ · เข้าได้'],['pim.r@dome.tu.ac.th','ธรรมศาสตร์ · ลงชื่อรอ'],['someone@gmail.com','บัญชีส่วนตัว · ไม่ผ่าน'],['old.grad@alumni.chula.ac.th','ศิษย์เก่า · ไม่ผ่าน']].map(x=>`<button class="row" data-act="obPick" data-arg="${x[0]}"><span class="t"><b style="font-size:14px">${x[0]}</b><span>${x[1]}</span></span>${I('chev','sm')}</button>`).join('')}`);
@@ -2799,9 +2881,14 @@ const A={
  obPick(e){$('#obEmail').value=e;A.obEmail()},
  obEmail(){const e=($('#obEmail').value||'').trim().toLowerCase(),r=classifyEmail(e);
   if(r.k==='invalid'){toast('ใส่อีเมลให้ถูกต้อง');return}
-  closeSheet();log('ob_signin',{result:r.k,provider:S.ob.prov});
-  if(r.k==='ok'){S.me.email=e;const en=intakeFromEmail(e);if(en){S.me.intake=en;S.me.intakeAuto=true;S.me.year=yearFromIntake(en)}A.obGo('dob')}else if(r.k==='waitlist'){S.ob.wl={email:e,name:r.name,n:r.n};A.obGo('waitlist')}else{S.ob.err=r.k;A.obGo('ssoerr')}},
- obShare(){try{navigator.clipboard.writeText(location.href)}catch(e){}toast('คัดลอกลิงก์ชวนเพื่อนแล้ว')},
+  closeSheet();obResult(e,r,S.ob.prov)},
+ obShare(){const w=S.ob.wl||{},uni=w.name||'มหาลัยของฉัน',link='eightteen.app/w/'+(hash(w.email||'x')%9e5).toString(36);
+  sheet(`<h2 class="h1">ชวนเพื่อนมาลงชื่อ</h2><p class="sub">เพื่อนจะเห็นการ์ดนี้ในแอปที่คุณแชร์ แตะแล้วไปหน้าดาวน์โหลดใน App Store หรือ Google Play</p>
+  <div class="shcard"><div class="logo">EIGHT<br>TEEN</div><p>ลงชื่อรอ EIGHT TEEN ที่${esc(uni)}แล้ว มาลงชื่อด้วยกัน 🙌</p><small>แอปของนิสิตตัวจริง · ใช้อีเมลมหาลัยสมัคร</small></div>
+  <div class="shlink">🔗<span>${link}</span></div><div style="height:14px"></div>
+  <button class="btn primary block" data-act="obShareGo" data-arg="${link}">แชร์…</button><div style="height:8px"></div><button class="btn soft block" data-act="obCopy" data-arg="${link}">คัดลอกลิงก์</button>`);log('waitlist_share_opened')},
+ obShareGo(l){const u='https://'+l;if(navigator.share){navigator.share({title:'EIGHT TEEN',text:'มาลงชื่อรอ EIGHT TEEN ด้วยกัน',url:u}).catch(()=>{})}else{try{navigator.clipboard.writeText(u)}catch(e){}toast('คัดลอกลิงก์แล้ว วางในแอปที่จะแชร์ได้เลย')}log('waitlist_shared')},
+ obCopy(l){try{navigator.clipboard.writeText('https://'+l)}catch(e){}toast('คัดลอกลิงก์ชวนเพื่อนแล้ว')},
  obFx(id){S.filter=id;save();$$('.ob .fxrow').forEach(r=>r.classList.toggle('on',r.dataset.arg===id));const w=$('.ob .obwarn');if(w)w.hidden=id!=='orig'},
  obPreview(id){A.obFx(id);previewFx(id)},
  obFinish(v){if(PREV.a)PREV.a.pause();S.notifOn=v==='on';if(v==='on'&&window.Notification&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}
@@ -3085,7 +3172,7 @@ function renderMe(){
  app.innerHTML=`<div class="scr" style="padding-top:0"><div class="pg">
  <div class="me-band" style="padding-top:var(--st)"><span class="c1"></span><span class="c2"></span><span class="c3"></span><button class="iconbtn gear" data-act="openSettings" aria-label="ตั้งค่า">${I('gear')}</button></div>
  <div class="me-av">${avHTML(a,'big')}</div>
- <div class="pad" style="margin-top:12px"><h1 class="h1">${a.n}</h1><div class="muted" style="font-size:13.5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap">${S.me.fac?meLabel()+' · ':''}นิสิตจุฬาฯ ${VERIFIED}</div></div>
+ <div class="pad" style="margin-top:12px"><h1 class="h1">${a.n}</h1>${S.me.user?`<div style="font:600 14px/1.4 var(--f-b);color:var(--ink2)">@${esc(S.me.user)}</div>`:''}<div class="muted" style="font-size:13.5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap">${S.me.fac?meLabel()+' · ':''}นิสิตจุฬาฯ ${VERIFIED}</div></div>
  <div class="me-acts"><button class="btn soft" data-act="editProf">แก้โปรไฟล์</button><button class="btn soft" data-act="shareProf" data-arg="me">แชร์โปรไฟล์</button></div>
  <div class="stats"><div><b>${mine.length}</b><span>โพสต์</span></div><div><b>${nf(ateGot)}</b><span>ATE ที่ได้</span></div><div><b>${myReplies}</b><span>คอมเมนต์</span></div></div>
  <p class="pf-note">${I('lock','xs')} คนอื่นเห็นหน้านี้เมื่อแตะชื่อคุณ · สถิติ ATE แยกคณะ/ปี เห็นแค่คุณ</p>
@@ -3207,7 +3294,7 @@ Object.assign(A,{
  openPost(pid){openStack(pid,0)},
  openMine(pid){openStack(pid,0)},
  editProfPost(){profSheet(()=>postSheet())},
- obIdNext(){const i=$('#obName');if(i)S.me.prof.name=i.value.trim();if(!S.me.prof.name){toast('ตั้งชื่อก่อนนะ ชื่ออะไรก็ได้');return}save();log('ob_identity',{photo:!!S.me.prof.img});A.obGo('voice')},
+ obIdNext(){const i=$('#obName');if(i)S.me.prof.name=i.value.trim();if(!S.me.prof.name){toast('ตั้งชื่อก่อนนะ ชื่ออะไรก็ได้');return}if(!uCheck(S.me.user).ok){toast('ชื่อผู้ใช้ยังใช้ไม่ได้');$('#obUser')&&$('#obUser').focus();return}save();log('ob_identity',{photo:!!S.me.prof.img});A.obGo('voice')},
  replyAs(){},
  placeSheet(){sheet(`<h2 class="h1">🫧 ลงบับเบิล</h2><p class="sub">บับเบิลคือสตอรี่ของแต่ละที่ในจุฬาฯ อยู่ 72 ชม. · เลือกเองว่าโพสต์นี้เกี่ยวกับที่ไหน ไม่ใช้ GPS และไม่แชร์ตำแหน่งของคุณ</p><div class="chips"><button class="pick ${!C.place?'on':''}" data-act="setPlace" data-arg="">ไม่ลงบับเบิล</button>${PLACES.map(p=>`<button class="pick ${C.place===p.id?'on':''}" data-act="setPlace" data-arg="${p.id}">${p.emoji||'🫧'} ${esc(p.n)}</button>`).join('')}</div>`)},
 });}
@@ -3369,8 +3456,8 @@ function gmsgHTML(m,prev){if(m.sys)return `<div class="gsys">${esc(m.t)}</div>`;
 function gcBody(id){const g=S.gc[id];const ms=g.msgs;const T=GCT[id];
  return `<div class="dmtime">${ago(ms.length?ms[0].at:g.at)}</div>`+ms.map((m,i)=>gmsgHTML(m,ms[i-1])).join('')+(T&&T.typing?`<div class="gm first"><span class="gav2">${avHTML(userAv(T.typing),'sm')}</span><div class="gmc"><b class="gn">${userAv(T.typing).n}</b><div class="msg typing">กำลังพิมพ์…</div></div></div>`:'')}
 const GCT={};
-function actStrip(aid){const a=actById(aid);if(!a)return '';const st=actStatus(a);
- return `<div class="gcstrip"><span class="st ${st}">${actTimeShort(a)}</span><button data-act="gmaps" data-arg="${aid}">📍 ${esc(a.loc.n)}</button>${st==='live'||st==='open'?`<button class="ci" data-act="checkIn" data-arg="${aid}">✋ ฉันถึงแล้ว</button>`:''}</div>`}
+function actStrip(aid){const a=actById(aid);if(!a)return '';const st=actStatus(a),rq=a.by==='me'?(a.reqs||[]).length:0;
+ return `<div class="gcstrip">${rq?`<button class="rq" data-act="actReqs" data-arg="${aid}">🙋 คำขอเข้าร่วม ${rq}</button>`:''}<span class="st ${st}">${actTimeShort(a)}</span><button data-act="gmaps" data-arg="${aid}">📍 ${esc(a.loc.n)}</button>${st==='live'||st==='open'?`<button class="ci" data-act="checkIn" data-arg="${aid}">✋ ฉันถึงแล้ว</button>`:''}</div>`}
 function gcHead(id){const g=S.gc[id];return `<button class="iconbtn" data-act="back" aria-label="กลับ">${I('back')}</button><button class="dmwho" data-act="gcInfo" data-arg="${id}">${gavHTML(g,'sm')}<span class="gw"><b>${esc(g.name)}</b><small>${nf(g.members.length)} คน${g.mute?' · 🔕':''}</small></span></button><button class="iconbtn" data-act="gcInfo" data-arg="${id}" aria-label="ข้อมูลกลุ่ม">${I('more')}</button>`}
 function openGC(id){const g=S.gc&&S.gc[id];if(!g)return;closeSheet(true);g.unread=0;save();
  const ex=PV.find(e=>e.dataset.gc===id);if(ex){paintGC(id);return}
@@ -3482,17 +3569,33 @@ function openAct(aid){const a=actById(aid);if(!a)return;closeSheet(true);
     <div class="agr"><span class="gi">🕔</span><span class="t"><b>${esc(actTime(a))}</b>${a.time?'':'<small>ปิดเองอัตโนมัติถ้าไม่มีใครคุยกัน 7 วัน</small>'}</span></div>
     <div class="agr"><span class="gi">📍</span><span class="t"><b>${esc(a.loc.n)}</b><small>${a.loc.exact?'พิกัด GPS จริงจากคนสร้าง':'สถานที่'}${MEPOS?' · ห่างคุณ '+distLbl(hav(MEPOS,a.loc)):''}</small></span><button class="gmb" data-act="gmaps" data-arg="${aid}">Google Maps ↗</button></div>
     <button class="agr" data-act="profile" data-arg="${a.by}">${avHTML(u,'sm')}<span class="t"><b>สร้างโดย ${u.n}</b><small>${esc(userOf(a.by).fac)} · ${esc(userOf(a.by).year)}</small></span></button>
-    <div class="agr"><span class="gi">👥</span><span class="t"><b>${nf(g.members.length)} คนเข้าร่วม</b><small>ไม่จำกัดจำนวน · ใครก็เข้าร่วมได้</small></span>${memStack(a,5)}</div>
+    <div class="agr"><span class="gi">👥</span><span class="t"><b>${nf(g.members.length)} คนเข้าร่วม</b><small>ไม่จำกัดจำนวน · คนสร้างอนุมัติคนเข้าร่วม</small></span>${memStack(a,5)}</div>
    </div>
    <div class="ag-lock">${I('lock','sm')}<span>แชทของกิจกรรมนี้เห็นเฉพาะคนที่เข้าร่วม · ตอนนี้มี ${g.msgs.filter(m=>!m.sys).length} ข้อความ</span></div>
    <p class="cap" style="margin:12px 20px 0">นัดเจอในที่สาธารณะ และบอกเพื่อนว่าไปไหน · ถ้าเจอเรื่องไม่โอเค แตะ ⋯ เพื่อรายงาน</p></div>
-  <div class="ag-foot"><button class="btn primary block" data-act="joinAct" data-arg="${aid}">เข้าร่วมและเปิดแชทกลุ่ม</button></div>`,'actp');
+  <div class="ag-foot">${actFoot(a)}</div>`,'actp');
  el.dataset.act=aid}
-function joinAct(aid){const a=actById(aid),g=a&&S.gc[a.gc];if(!g)return;if(!g.members.includes('me'))g.members.push('me');
+function actFoot(a){const p=(S.actReq||{})[a.id],u=userAv(a.by);
+ return p?`<div class="ag-pend"><b>⏳ ส่งคำขอแล้ว · รอ ${u.n} อนุมัติ</b><span>เราจะแจ้งเตือนเมื่อได้รับอนุมัติ แล้วเข้าแชทกลุ่มได้เลย</span><button class="lnk" data-act="actReqCancel" data-arg="${a.id}">ยกเลิกคำขอ</button></div>`
+ :`<button class="btn primary block" data-act="actRequest" data-arg="${a.id}">ขอเข้าร่วม</button><p class="cap" style="text-align:center;margin:8px 0 0">${u.n} จะเห็นโปรไฟล์ของคุณก่อนอนุมัติ</p>`}
+function actRepaint(aid){const el=PV.find(e=>e.dataset.act===aid),a=actById(aid);if(el&&a){const f=$('.ag-foot',el);if(f)f.innerHTML=actFoot(a)}}
+function actRequest(aid){const a=actById(aid);if(!a)return;S.actReq=S.actReq||{};S.actReq[aid]={at:Date.now()};save();log('activity_join_requested',{id:aid});actRepaint(aid);toast('ส่งคำขอแล้ว จะแจ้งเตือนเมื่อได้รับอนุมัติ');
+ setTimeout(()=>{if(!(S.actReq||{})[aid])return;delete S.actReq[aid];const u=userAv(a.by);joinAct(aid,{quiet:true});
+  S.notifs.push({id:uid('n'),kind:'act',text:`${u.n} อนุมัติให้คุณเข้าร่วม “${a.name}” แล้ว`,at:Date.now(),read:false});save();log('activity_join_approved',{id:aid});
+  toast(`✅ ${u.n} อนุมัติแล้ว · เข้าแชทกลุ่มได้เลย`,{label:'เปิดแชท',fn:()=>openGC(a.gc)})},7000)}
+function actReqCancel(aid){if(S.actReq)delete S.actReq[aid];save();log('activity_join_request_cancelled',{id:aid});actRepaint(aid)}
+function actReqSheet(aid){const a=actById(aid);if(!a)return;const rq=a.reqs||[];
+ sheet(`<h2 class="h1">คำขอเข้าร่วม</h2><p class="sub">${esc(a.name)} · คุณเป็นคนสร้าง อนุมัติแล้วเขาจะเข้าแชทกลุ่มได้ทันที</p>
+ ${rq.length?rq.map(by=>{const u=userAv(by),o=userOf(by);return `<div class="reqrow"><button data-act="profile" data-arg="${by}">${avHTML(u,'sm')}</button><span class="t"><b>${u.n}</b><span>${esc(o.fac)} · ${esc(o.year)}</span></span><button class="no" data-act="actReqNo" data-arg="${aid}|${by}" aria-label="ปฏิเสธ ${u.n}">${I('x')}</button><button class="ok" data-act="actReqOk" data-arg="${aid}|${by}" aria-label="อนุมัติ ${u.n}">${I('check')}</button></div>`}).join('')
+ :'<p class="cap" style="margin:16px 0">ยังไม่มีคำขอใหม่</p>'}`)}
+function actReqDecide(arg,ok){const [aid,by]=arg.split('|'),a=actById(aid);if(!a)return;a.reqs=(a.reqs||[]).filter(x=>x!==by);const g=S.gc[a.gc];
+ if(ok&&g&&!g.members.includes(by)){g.members.push(by);gcPush(a.gc,{sys:1,t:`${userOf(by).n} เข้าร่วมกิจกรรม`},{notify:false})}
+ save();log(ok?'activity_request_approved':'activity_request_declined',{id:aid});actReqSheet(aid);const s=$('.gcstrip');if(s){const d=document.createElement('div');d.innerHTML=actStrip(aid);s.replaceWith(d.firstElementChild)}}
+function joinAct(aid,o={}){const a=actById(aid),g=a&&S.gc[a.gc];if(!g)return;if(!g.members.includes('me'))g.members.push('me');
  g.msgs.push({sys:1,t:'คุณเข้าร่วมกิจกรรมนี้',at:Date.now()});const big=g.members.length>=30;if(big)g.mute=true;save();
  log('activity_joined',{id:aid,members:g.members.length,status:actStatus(a),muted:big});
  const el=PV.find(e=>e.dataset.act===aid);if(el){PV=PV.filter(e=>e!==el);el.remove()}
- openGC(a.gc);if(big)setTimeout(()=>toast('กลุ่มนี้คนเยอะ ปิดแจ้งเตือนไว้ให้ ยกเว้นตอนมีคน @ คุณ'),400);
+ if(o.quiet)return;openGC(a.gc);if(big)setTimeout(()=>toast('กลุ่มนี้คนเยอะ ปิดแจ้งเตือนไว้ให้ ยกเว้นตอนมีคน @ คุณ'),400);
  setTimeout(()=>{const o=g.members.filter(m=>m!=='me');gcPush(a.gc,{by:o[hash(aid)%o.length],t:'ยินดีต้อนรับบ 👋'})},2200)}
 
 /* create activity */
@@ -3517,9 +3620,10 @@ function caCreate(){const name=(CA.name||'').trim();if(!name){toast('ตั้�
  S.acts.push({id,e:CA.e,name,loc:CA.loc,time,by:'me',at:n,gc});
  S.gc[gc]={kind:'act',act:id,name,e:CA.e,members:['me'],by:'me',at:n,unread:0,msgs:[{sys:1,t:'คุณสร้างกิจกรรมนี้ · ขึ้นบนแผนที่บับเบิลแล้ว ใครก็เข้าร่วมได้',at:n}]};
  save();log('activity_created',{timed:!!time,exact:!!CA.loc.exact,loc_mode:CA.loc.mode,emoji:CA.e});CA=null;closeSheet(true);
- openGC(gc);toast('สร้างแล้ว 🫧 รอคนเข้าร่วมสักครู่');
- const pool=['v40','v41','v42','v43'];[[6000,0,'สวัสดีค้าบ ขอเข้าร่วมด้วยคน 🙋'],[15000,1,'ไปด้วยๆ ใกล้ถึงแล้ว'],[26000,2,'']].forEach(([ms,i,t])=>setTimeout(()=>{const g=S.gc[gc];if(!g)return;const by=pool[i];
-  if(!g.members.includes(by))g.members.push(by);gcPush(gc,{sys:1,t:`${userOf(by).n} เข้าร่วมกิจกรรม`},{notify:false});if(t)setTimeout(()=>gcPush(gc,{by,t}),900);else toast(`🫧 ${userOf(by).n} เข้าร่วม “${name}”`)},ms))}
+ openGC(gc);toast('สร้างแล้ว 🫧 รอคนส่งคำขอเข้าร่วมสักครู่');
+ const pool=['v40','v41','v42'];[[6000,0],[15000,1],[26000,2]].forEach(([ms,i])=>setTimeout(()=>{const a=actById(id);if(!a)return;const by=pool[i];a.reqs=a.reqs||[];if(a.reqs.includes(by))return;a.reqs.push(by);save();
+  const s=$('.gcstrip');if(s){const d=document.createElement('div');d.innerHTML=actStrip(id);s.replaceWith(d.firstElementChild)}
+  toast(`🙋 ${userOf(by).n} ขอเข้าร่วม “${name}”`,{label:'ดูคำขอ',fn:()=>actReqSheet(id)})},ms))}
 
 /* ---------- 3 · location picker ---------- */
 let LP=null,LMAP=null,LMK=null,LPT=0;
@@ -3636,7 +3740,7 @@ function openLoc(pid){const p=postById(pid),l=p&&locOf(p);if(!l)return;log('post
  avEmo(i){const t=avTarget();t.img=null;t.av={t:'emo',i:+i};avDone('character')},
  avClr(){avTarget().img=null;avDone('removed_photo')},
  avUp(){const f=$('#filein');f.value='';f.onchange=()=>{const file=f.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=256;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);URL.revokeObjectURL(img.src);avTarget().img=c.toDataURL('image/jpeg',.85);avDone('photo')};img.src=URL.createObjectURL(file)};f.click()},
- pfSave(){const n=($('#pfName').value||'').trim();if(!n){toast('ใส่ชื่อก่อน');return}S.me.prof={name:n,img:PF.img,av:PF.av||null};if(S.showId!==!!PF.sid)log('show_faculty_changed',{on:!!PF.sid});S.showId=!!PF.sid;save();log('profile_set',{photo:!!PF.img,av:PF.img?'photo':(PF.av&&PF.av.t)||'initials'});const after=PF.after;PF=null;closeSheet(true);if(after)after();else render(true);toast('บันทึกแล้ว')},
+ pfSave(){const n=($('#pfName').value||'').trim();if(!n){toast('ใส่ชื่อก่อน');return}{const ue=$('#pfUser');if(ue){const u=ue.value.trim().toLowerCase();if(u!==(S.me.user||'')){const c=uCheck(u);if(!c.ok){toast(c.m);ue.focus();return}S.me.user=u;log('username_changed')}}}S.me.prof={name:n,img:PF.img,av:PF.av||null};if(S.showId!==!!PF.sid)log('show_faculty_changed',{on:!!PF.sid});S.showId=!!PF.sid;save();log('profile_set',{photo:!!PF.img,av:PF.img?'photo':(PF.av&&PF.av.t)||'initials'});const after=PF.after;PF=null;closeSheet(true);if(after)after();else render(true);toast('บันทึกแล้ว')},
  /* chat */
  openGC(id){openGC(id)},
  gcInfo(id){gcInfo(id)},
@@ -3673,6 +3777,7 @@ function openLoc(pid){const p=postById(pid),l=p&&locOf(p);if(!l)return;log('post
  actCreateAt(k){const a=actsLive().find(x=>actKey(x)===k);closeSheet(true);actCreate(a?Object.assign({},a.loc):null)},
  openAct(id){openAct(id)},
  joinAct(id){joinAct(id)},
+ actRequest(id){actRequest(id)},actReqCancel(id){actReqCancel(id)},actReqs(id){actReqSheet(id)},actReqOk(x){actReqDecide(x,true)},actReqNo(x){actReqDecide(x,false)},
  actMore(id){sheet(`<h2 class="h1">กิจกรรมนี้</h2><button class="row" data-act="report" data-arg=""><span class="t"><b style="color:var(--danger)">รายงานกิจกรรม</b><span>ไม่ปลอดภัย หลอกลวง หรือไม่เหมาะสม · ทีมงานตรวจภายใน 24 ชม.</span></span></button>`)},
  actClose(id){const a=actById(id);a.closed=true;gcPush(a.gc,{sys:1,t:'คุณปิดกิจกรรมนี้แล้ว · เอาออกจากแผนที่'},{notify:false});log('activity_closed',{id});popPage();toast('ปิดกิจกรรมแล้ว')},
  caEmo(e){CA.e=e;$$('.emrow button').forEach(b=>b.classList.toggle('on',b.dataset.arg===e))},
@@ -3736,11 +3841,12 @@ function caCreate(){const name=(CA.name||'').trim();if(!name){toast('ตั้�
  let time=null;if(CA.timed){time=dtSpan();if(time.e<=Date.now()){toast('เวลานี้ผ่านไปแล้ว ลองเลือกใหม่');return}}
  const id=uid('a'),gc=uid('ga'),n=Date.now();
  S.acts.push({id,e:CA.e,name,loc:CA.loc,time,by:'me',at:n,gc});
- S.gc[gc]={kind:'act',act:id,name,e:CA.e,members:['me'],by:'me',at:n,unread:0,msgs:[{sys:1,t:'คุณสร้างกิจกรรมนี้ · ขึ้นบนแผนที่บับเบิลแล้ว ใครก็กดเข้าร่วมเองได้',at:n}]};
+ S.gc[gc]={kind:'act',act:id,name,e:CA.e,members:['me'],by:'me',at:n,unread:0,msgs:[{sys:1,t:'คุณสร้างกิจกรรมนี้ · ขึ้นบนแผนที่บับเบิลแล้ว คนที่อยากมาจะส่งคำขอ คุณเป็นคนอนุมัติ',at:n}]};
  save();log('activity_created',{timed:!!time,dur:time?CA.dur:null,day:time?CA.day:null,exact:!!CA.loc.exact,loc_mode:CA.loc.mode,emoji:CA.e});CA=null;closeSheet(true);
- openGC(gc);toast('สร้างแล้ว 🫧 รอคนเข้าร่วมสักครู่');
- const pool=['v40','v41','v42','v43'];[[6000,0,'สวัสดีค้าบ ขอเข้าร่วมด้วยคน 🙋'],[15000,1,'ไปด้วยๆ ใกล้ถึงแล้ว'],[26000,2,'']].forEach(([ms,i,t])=>setTimeout(()=>{const g=S.gc[gc];if(!g)return;const by=pool[i];
-  if(!g.members.includes(by))g.members.push(by);gcPush(gc,{sys:1,t:`${userOf(by).n} เข้าร่วมกิจกรรม`},{notify:false});if(t)setTimeout(()=>gcPush(gc,{by,t}),900);else toast(`🫧 ${userOf(by).n} เข้าร่วม “${name}”`)},ms))}
+ openGC(gc);toast('สร้างแล้ว 🫧 รอคนส่งคำขอเข้าร่วมสักครู่');
+ const pool=['v40','v41','v42'];[[6000,0],[15000,1],[26000,2]].forEach(([ms,i])=>setTimeout(()=>{const a=actById(id);if(!a)return;const by=pool[i];a.reqs=a.reqs||[];if(a.reqs.includes(by))return;a.reqs.push(by);save();
+  const s=$('.gcstrip');if(s){const d=document.createElement('div');d.innerHTML=actStrip(id);s.replaceWith(d.firstElementChild)}
+  toast(`🙋 ${userOf(by).n} ขอเข้าร่วม “${name}”`,{label:'ดูคำขอ',fn:()=>actReqSheet(id)})},ms))}
 
 /* ---------- chat media: photo, GIF, location, voice (DM, groups and activity chats) ---------- */
 const mprev=m=>!m?'':m.ik?'📷 รูปภาพ':m.gif?'GIF':m.loc?'📍 '+m.loc.n:m.voice?'🎙 ข้อความเสียง':m.act?'🫧 ชวนเข้ากิจกรรม':m.pid?'ส่งโพสต์':(m.t||'');
@@ -4286,7 +4392,11 @@ if(!S.seedAges&&S.posts.length>8){const old=S.posts.filter(p=>p.by!=='me').sort(
 (async()=>{
  const keys=[];S.posts.forEach(p=>{p.key&&keys.push(p.key);p.voice&&p.voice.key&&keys.push(p.voice.key);p.replies.forEach(r=>{r.key&&keys.push(r.key);r.voice&&r.voice.key&&keys.push(r.voice.key)})});
  await Promise.all(keys.map(async k=>{MEM[k]=await idb.get(k)}));
+ if(!S.onb){const keepT=!!S.ob.terms&&S.ob.step==='sso';S.ob={step:keepT?'sso':'welcome',slide:0,terms:keepT};S.me=Object.assign(S.me,{email:'',fac:null,year:null,intake:null,intakeAuto:false,user:'',prof:{name:'',img:null}});save()}
+ if(S.me&&S.me.year==='ป.โท / เอก'){S.me.year='ป.โท';save()}
  render(); if(!S.onb)ob();
+ const sp=document.createElement('div');sp.className='splash';sp.setAttribute('aria-hidden','true');sp.innerHTML='<div class="logo">EIGHT<br>TEEN</div><div class="sp-cap">✓ นิสิตจุฬาฯ ตัวจริงเท่านั้น</div>';app.appendChild(sp);
+ setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),320)},900);
 })();
 </script>
 </body>
