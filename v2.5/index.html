@@ -3169,13 +3169,14 @@ function cView(rid){const p=SV&&postById(SV.pid),r=p&&p.replies.find(x=>x.id===r
 
 /* ---------- profiles ---------- */
 function tileHTML(p){return `<button style="${thumbStyle(p)}" data-act="openPost" data-arg="${p.id}">${p.kind==='voice'?`<span>🎙 ${esc((p.text||'คลิปเสียง').slice(0,40))}</span>`:thumbText(p)}<span class="n">🔥 ${nf(p.ate)} · ${I('bubble','xs')} ${p.replies.length}</span></button>`}
+function handleOf(by){const A1=['sunny','happy','chill','brave','sleepy','lucky','cozy','swift','quiet','bold','mellow','zesty'],B1=['otter','panda','koala','tiger','gecko','owl','fox','duck','cat','bear','seal','crab'],h=hash(String(by));return `${A1[h%A1.length]}.${B1[(h>>>4)%B1.length]}${10+(h>>>8)%90}`}
 function openProfile(by){
  if(by==='me'){closePages();if(SV){const e=SV.el;SV=null;e.remove()}S.tab='me';S.sub=null;save();render();return}
  const u=userOf(by),a=userAv(by),posts=S.posts.filter(p=>p.by===by).sort((x,y)=>y.at-x.at);
  const ate=posts.reduce((t,p)=>t+p.ate,0),cm=S.posts.reduce((t,p)=>t+p.replies.filter(r=>r.by===by).length,0);
  log('profile_opened',{uid:by,posts:posts.length});
  pushPage(`<div class="pvh"><button class="iconbtn" data-act="back" aria-label="กลับ">${I('back')}</button><b>${a.n}</b><button class="iconbtn sm0" data-act="profMore" data-arg="${by}" aria-label="เพิ่มเติม">${I('more')}</button></div>
- <div class="pvb"><div class="pf-top"><div class="pf-av">${avHTML(a)}</div><div class="pf-id"><h1 class="h1">${a.n}</h1><span class="muted">${esc(u.fac)} · ${esc(u.year)} · นิสิตจุฬาฯ ${VERIFIED}</span></div></div>
+ <div class="pvb"><div class="pf-top"><div class="pf-av">${avHTML(a)}</div><div class="pf-id"><h1 class="h1">${a.n}</h1><span style="display:block;font:600 14px/1.4 var(--f-b);color:var(--ink2);margin-top:2px">@${esc(handleOf(by))}</span><span class="muted">${esc(u.fac)} · ${esc(u.year)} · นิสิตจุฬาฯ ${VERIFIED}</span></div></div>
   <div class="stats"><div><b>${posts.length}</b><span>โพสต์</span></div><div><b>${nf(ate)}</b><span>ATE ที่ได้</span></div><div><b>${cm}</b><span>คอมเมนต์</span></div></div>
   <div class="pf-acts"><button class="btn primary" data-act="dm" data-arg="${by}">${I('send','sm')} ส่งข้อความ</button><button class="btn soft" data-act="shareProf" data-arg="${by}">แชร์โปรไฟล์</button></div>
   <div class="sec">โพสต์</div>${posts.length?`<div class="mine">${posts.map(tileHTML).join('')}</div>`:`<div class="empty">ยังไม่มีโพสต์</div>`}</div>`,'prof')}
