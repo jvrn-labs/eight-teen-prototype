@@ -359,6 +359,7 @@ svg.i.sm{width:18px;height:18px} svg.i.xs{width:15px;height:15px} svg.i.lg{width
 .lang button{min-width:44px;min-height:32px}
 .accept{font-size:13px;line-height:1.55;color:var(--ink2);margin-top:14px}
 .accept u{color:var(--brand);text-decoration:none;font-weight:700;cursor:pointer}
+.authbar{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--surface);border-radius:10px;padding:8px 12px;margin:4px 0 14px;font:600 12.5px/1 var(--f-b);color:var(--ink2)}.authbar svg.i{width:14px;height:14px}
 .orline{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--muted);font:600 13px/1 var(--f-b)}
 .orline:before,.orline:after{content:"";flex:1;height:1px;background:var(--divider)}
 .unilink{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:10px;width:100%;font:700 14px/1 var(--f-b);color:var(--brand)}
@@ -1090,6 +1091,19 @@ button.popt:active{transform:scale(.97)}
 .me-av .av.big.nm{font-size:34px}.pf-av .av.nm{font-size:28px}
 .avp{margin-top:6px}
 .avp-top{display:flex;align-items:center;gap:16px}
+.avp-tap{position:relative;border-radius:50%;flex:none;transition:transform 140ms var(--ease-out)}
+.avp-tap:active{transform:scale(.96)}
+.avp-tap .badge-cam{position:absolute;right:-2px;bottom:-2px;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--canvas)}
+.avp-tap .badge-cam svg.i{width:18px;height:18px}
+.avp-hint{display:flex;flex-direction:column;gap:2px;min-width:0}
+.avp-hint b{font:600 15px/1.35 var(--f-b)}
+.avp-hint span{font:400 12.5px/1.45 var(--f-b);color:var(--muted)}
+.avp-hint .ul{align-self:flex-start;margin-top:4px}
+.avtabs2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border-radius:14px;padding:4px;margin:16px 0 12px}
+.avtabs2 button{min-height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px/1 var(--f-b);color:var(--ink2);transition:background 160ms ease,color 160ms ease}
+.avtabs2 button svg.i{width:18px;height:18px}
+.avtabs2 button.on{background:var(--brand);color:#fff}
+.avtabs2 .aa{font:800 15px/1 var(--f-d);letter-spacing:-.5px}
 .avp-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .avtabs{margin:16px 0 12px;width:max-content}
 .avgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
@@ -1543,6 +1557,7 @@ const ICON={
  stack:'<rect x="7" y="3" width="12" height="16" rx="3"/><path d="M4 7v10.5A3.5 3.5 0 0 0 7.5 21H15"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.2 4.2 0 0 0 7 0"/><path d="M9.2 9.6v.2M14.8 9.6v.2"/>',
  volOn:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
  volOff:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l4.5 4.5M21.5 9.5L17 14"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
@@ -2724,10 +2739,10 @@ function toast(msg,action){$$('.toast').forEach(t=>t.remove());clearTimeout(tT);
  if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{t.remove();action.fn()};t.appendChild(b)}app.appendChild(t);tT=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),170)},action?4500:2400)}
 
 /* ============ onboarding (v1.7 flow: Chula only, anonymity-first) ============ */
-const OB_ORDER=['sso','fac','id','voice','notif','loc'];
-const OB_PREV={rules:'welcome',sso:'rules',waitlist:'sso',ssoerr:'sso',fac:'sso',id:'fac',voice:'id',notif:'voice',loc:'notif'};
+const OB_ORDER=['sso','fac','id','notif','loc'];
+const OB_PREV={rules:'welcome',sso:'rules',waitlist:'sso',ssoerr:'sso',fac:'sso',id:'fac',notif:'id',loc:'notif'};
 const PERSONAL=['gmail.com','googlemail.com','outlook.com','hotmail.com','live.com','yahoo.com','icloud.com','me.com','proton.me'];
-const OTHER_UNI={'tu.ac.th':['ธรรมศาสตร์',154],'mahidol.ac.th':['มหิดล',212],'mahidol.edu':['มหิดล',212],'ku.ac.th':['เกษตรศาสตร์',98],'ku.th':['เกษตรศาสตร์',98],'kmutt.ac.th':['มจธ.',61],'cmu.ac.th':['ม.เชียงใหม่',87],'swu.ac.th':['มศว',57]};
+const OTHER_UNI={'dome.tu.ac.th':['ธรรมศาสตร์',154],'tu.ac.th':['ธรรมศาสตร์',154],'kmitl.ac.th':['สจล.',73],'mahidol.ac.th':['มหิดล',212],'mahidol.edu':['มหิดล',212],'ku.ac.th':['เกษตรศาสตร์',98],'ku.th':['เกษตรศาสตร์',98],'kmutt.ac.th':['มจธ.',61],'cmu.ac.th':['ม.เชียงใหม่',87],'swu.ac.th':['มศว',57]};
 function classifyEmail(e){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return{k:'invalid'};
  const d=e.split('@')[1];
@@ -2766,11 +2781,8 @@ function obHTML(){
   ${foot(`<button class="btn primary block" data-act="obAccept">ยอมรับและไปต่อ</button>`)}`;
  if(st==='sso'){const G='<svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   const M='<svg width="20" height="20" viewBox="0 0 22 22"><rect width="10" height="10" fill="#f25022"/><rect x="12" width="10" height="10" fill="#7fba00"/><rect y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>';
-  return `${obTop('sso')}<div class="ob-body"><h1 class="h1">เข้าสู่ระบบด้วย<br>อีเมลมหาวิทยาลัย</h1><p class="lead">ใส่อีเมลที่มหาลัยออกให้ เราจะพาไปยืนยันกับ Microsoft หรือ Google ของมหาลัยคุณ ไม่ต้องรอรหัสทางอีเมล</p>
-  <label class="lbl2" for="obUe" style="margin-top:0">อีเมลมหาวิทยาลัย</label><input class="input" id="obUe" type="email" inputmode="email" autocapitalize="off" autocomplete="email" placeholder="6730012321@student.chula.ac.th">
-  <div style="height:10px"></div><button class="btn primary block" data-act="obUeGo">ดำเนินการต่อ</button>
-  <div class="orline">หรือ</div>
-  <div style="display:flex;flex-direction:column;gap:10px"><button class="prov" data-act="obSso" data-arg="Microsoft"><span class="lg">${M}</span>ดำเนินการต่อด้วย Microsoft</button><button class="prov" data-act="obSso" data-arg="Google"><span class="lg">${G}</span>ดำเนินการต่อด้วย Google</button></div>
+  return `${obTop('sso')}<div class="ob-body"><h1 class="h1">เข้าสู่ระบบด้วย<br>บัญชีมหาวิทยาลัย</h1><p class="lead">เลือก Microsoft หรือ Google แล้วลงชื่อเข้าใช้ด้วยอีเมลที่มหาลัยออกให้ ไม่ต้องรอรหัสทางอีเมล</p>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><button class="prov" data-act="obSso" data-arg="Microsoft"><span class="lg">${M}</span>ดำเนินการต่อด้วย Microsoft</button><button class="prov" data-act="obSso" data-arg="Google"><span class="lg">${G}</span>ดำเนินการต่อด้วย Google</button></div>
   <button class="unilink" data-act="uniList">${I('check','sm')} ดูรายชื่อมหาวิทยาลัยที่ใช้ได้</button>
   <div class="fine">${I('lock')}<span>อีเมลใช้ยืนยันว่าเป็นนิสิตเท่านั้น ไม่มีใครเห็น และไม่ผูกกับโพสต์ที่คนอื่นเห็น เราไม่เห็นรหัสผ่านของคุณ</span></div></div>`}
  if(st==='waitlist'){const w=o.wl,name=w.name||'มหาลัยของคุณ';
@@ -2811,7 +2823,7 @@ function obHTML(){
 }
 function obResult(e,r,prov){log('ob_signin',{result:r.k,provider:prov});
  if(r.k==='ok'){S.me.email=e;const en=intakeFromEmail(e);if(en){S.me.intake=en;S.me.intakeAuto=true;S.me.year=yearFromIntake(en)}A.obGo('fac')}else if(r.k==='waitlist'){S.ob.wl={email:e,name:r.name,n:r.n};A.obGo('waitlist')}else{S.ob.err=r.k;A.obGo('ssoerr')}}
-const OB_SEQ=['welcome','rules','sso','waitlist','ssoerr','fac','id','voice','notif','loc'];
+const OB_SEQ=['welcome','rules','sso','waitlist','ssoerr','fac','id','notif','loc'];
 function ob(anim){stopActive();let el=$('.ob');if(!el){el=document.createElement('div');el.className='ob';app.appendChild(el);anim=true}el.classList.toggle('still',!anim);el.dataset.dir=S.ob.dir||'fwd';el.innerHTML=obHTML();const b=$('.ob-body',el);if(b)b.scrollTop=0;
  $$('[data-dob]',el).forEach(x=>x.onchange=()=>{S.me.dob[x.dataset.dob]=x.value;save();ob()});
  const nm=$('#obName',el);if(nm)nm.oninput=()=>{S.me.prof.name=nm.value.trim();save();avRefresh()};
@@ -2867,14 +2879,15 @@ const A={
   const prov=/gmail|googlemail/.test(e)?'Google':'Microsoft';S.ob.prov=prov;toast(`กำลังพาไปยืนยันกับ ${prov}…`);setTimeout(()=>obResult(e,r,prov),700)},
  uniList(){sheet(`<h2 class="h1">มหาวิทยาลัยที่ใช้ได้</h2><p class="sub">ตอนนี้เปิดที่จุฬาฯ ที่แรก ใช้อีเมลที่มหาลัยออกให้เท่านั้น</p>
   <div class="lbl2">เปิดแล้ว</div><div class="card2 unilist"><div class="row"><span class="t"><b>🏛 จุฬาลงกรณ์มหาวิทยาลัย</b><span>@student.chula.ac.th · @chula.ac.th</span></span><span style="color:#14805a">${I('check','sm')}</span></div></div>
-  <div class="lbl2">เร็ว ๆ นี้</div><p class="cap" style="margin:0">มหาลัยอื่นยังไม่เปิด ใส่อีเมลมหาลัยของคุณได้เลย เราจะลงชื่อรอให้ และส่งอีเมลบอกครั้งเดียวตอนเปิด</p>
+  <div class="lbl2">เร็ว ๆ นี้ · ลงชื่อรอได้</div><div class="card2 unilist">${[['ธรรมศาสตร์','@dome.tu.ac.th'],['มหิดล','@student.mahidol.ac.th'],['สจล. (พระจอมเกล้าลาดกระบัง)','@kmitl.ac.th'],['เกษตรศาสตร์','@ku.th']].map(u=>`<div class="row"><span class="t"><b>🏛 ${u[0]}</b><span>${u[1]}</span></span><span class="cap">ลงชื่อรอ</span></div>`).join('')}</div>
+  <p class="cap" style="margin:10px 0 0">ลงชื่อเข้าใช้ด้วยอีเมลมหาลัยเหล่านี้ เราจะลงชื่อรอให้ และส่งอีเมลบอกครั้งเดียวตอนเปิด</p>
   <div style="height:14px"></div><button class="btn primary block" data-act="closeSheet">เข้าใจแล้ว</button>`);log('uni_list_opened')},
  obOther(){sheet(`<h2 class="h1">ออกจากระบบเพื่อใช้บัญชีอื่น?</h2><p class="sub">${esc((S.ob.wl||{}).email||'บัญชีนี้')} จะออกจากระบบ ชื่อในรายชื่อรอยังอยู่ และเราจะแจ้งตอนเปิดเหมือนเดิม</p>
   <button class="btn block" style="background:var(--danger);color:#fff" data-act="obOtherGo">ออกจากระบบ</button><div style="height:8px"></div><button class="btn soft block" data-act="closeSheet">ยกเลิก</button>`)},
  obOtherGo(){closeSheet(true);log('waitlist_sign_out');S.ob.wl=null;A.obGo('sso')},
  obNotif(v){S.notifOn=v==='on';if(v==='on'&&window.Notification&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}log('ob_notif',{on:S.notifOn});save();A.obGo('loc')},
  obLoc(v){S.locOn=v==='on';save();log('ob_location',{on:S.locOn});if(v==='on')getPos(p=>{MEPOS=p},()=>{});A.obFinish(S.notifOn?'on':'off')},
- obSso(prov){S.ob.prov=prov;sheet(`<h2 class="h1">ดำเนินการต่อด้วย ${prov}</h2><p class="sub">ต้นแบบ: พิมพ์อีเมลอะไรก็ได้ ไม่มีการเข้าสู่ระบบจริง</p>
+ obSso(prov){S.ob.prov=prov;sheet(`<div class="authbar">${I('lock','sm')}<span>eightteen.au.auth0.com</span></div><h2 class="h1">ลงชื่อเข้าใช้ด้วย ${prov}</h2><p class="sub">Auth0 พาไปหน้าลงชื่อเข้าใช้ของ ${prov} · ต้นแบบ: พิมพ์อีเมลอะไรก็ได้ ไม่มีการเข้าสู่ระบบจริง</p>
   <input class="input" id="obEmail" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="6730012321@student.chula.ac.th"><div style="height:12px"></div><button class="btn primary block" data-act="obEmail">ไปต่อ</button>
   <div class="lbl2" style="font-size:13px;color:var(--muted)">บัญชีทดสอบ</div>${[['6730012321@student.chula.ac.th','จุฬาฯ · เข้าได้'],['pim.r@dome.tu.ac.th','ธรรมศาสตร์ · ลงชื่อรอ'],['someone@gmail.com','บัญชีส่วนตัว · ไม่ผ่าน'],['old.grad@alumni.chula.ac.th','ศิษย์เก่า · ไม่ผ่าน']].map(x=>`<button class="row" data-act="obPick" data-arg="${x[0]}"><span class="t"><b style="font-size:14px">${x[0]}</b><span>${x[1]}</span></span>${I('chev','sm')}</button>`).join('')}`);
   const i=$('#obEmail');i.onkeydown=e=>{if(e.key==='Enter')A.obEmail()}},
@@ -3294,7 +3307,7 @@ Object.assign(A,{
  openPost(pid){openStack(pid,0)},
  openMine(pid){openStack(pid,0)},
  editProfPost(){profSheet(()=>postSheet())},
- obIdNext(){const i=$('#obName');if(i)S.me.prof.name=i.value.trim();if(!S.me.prof.name){toast('ตั้งชื่อก่อนนะ ชื่ออะไรก็ได้');return}if(!uCheck(S.me.user).ok){toast('ชื่อผู้ใช้ยังใช้ไม่ได้');$('#obUser')&&$('#obUser').focus();return}save();log('ob_identity',{photo:!!S.me.prof.img});A.obGo('voice')},
+ obIdNext(){const i=$('#obName');if(i)S.me.prof.name=i.value.trim();if(!S.me.prof.name){toast('ตั้งชื่อก่อนนะ ชื่ออะไรก็ได้');return}if(!uCheck(S.me.user).ok){toast('ชื่อผู้ใช้ยังใช้ไม่ได้');$('#obUser')&&$('#obUser').focus();return}save();log('ob_identity',{photo:!!S.me.prof.img});A.obGo('notif')},
  replyAs(){},
  placeSheet(){sheet(`<h2 class="h1">🫧 ลงบับเบิล</h2><p class="sub">บับเบิลคือสตอรี่ของแต่ละที่ในจุฬาฯ อยู่ 72 ชม. · เลือกเองว่าโพสต์นี้เกี่ยวกับที่ไหน ไม่ใช้ GPS และไม่แชร์ตำแหน่งของคุณ</p><div class="chips"><button class="pick ${!C.place?'on':''}" data-act="setPlace" data-arg="">ไม่ลงบับเบิล</button>${PLACES.map(p=>`<button class="pick ${C.place===p.id?'on':''}" data-act="setPlace" data-arg="${p.id}">${p.emoji||'🫧'} ${esc(p.n)}</button>`).join('')}</div>`)},
 });}
@@ -3434,9 +3447,9 @@ const avTarget=()=>AVP.ctx==='ob'?S.me.prof:PF;
 function avPrev(){const t=avTarget();if(t.img)return{img:t.img};const v=t.av;
  if(v&&v.t==='emo')return{e:AEM[v.i],c:APB[v.i%APB.length],named:false};return{e:esc(ini2(t.name||'?')),c:AVC[v&&v.t==='ini'?v.c:0],named:true}}
 function avPicker(ctx){AVP.ctx=ctx;const t=avTarget();if(!t)return '';const v=t.av||{t:'ini',c:0},tab=AVP.tab||(v.t==='emo'?'emo':'ini'),n=esc(ini2(t.name||'?'));
- return `<div class="avp" id="avp"><div class="avp-top"><span class="avp-prev">${avHTML(avPrev(),'xl')}</span>
-  <div class="avp-b"><button class="btn soft sm" data-act="avUp">📷 ใช้รูปของคุณเอง</button>${t.img?`<button class="ul" data-act="avClr">เอารูปออก ใช้แบบด้านล่าง</button>`:`<span class="cap">หรือเลือกแบบด้านล่าง</span>`}</div></div>
-  <div class="seg avtabs"><button class="${tab==='ini'?'on':''}" data-act="avTab" data-arg="ini">ตัวอักษรย่อ</button><button class="${tab==='emo'?'on':''}" data-act="avTab" data-arg="emo">ตัวการ์ตูน</button></div>
+ return `<div class="avp" id="avp"><div class="avp-top"><button class="avp-tap" data-act="avUp" aria-label="เปลี่ยนรูปโปรไฟล์ ถ่ายรูปหรือเลือกจากคลังภาพ"><span class="avp-prev">${avHTML(avPrev(),'xl')}</span><span class="badge-cam">${I('cam')}</span></button>
+  <div class="avp-hint"><b>${t.img?'ใช้รูปของคุณอยู่':'แตะรูปเพื่อใส่รูปของคุณ'}</b><span>${t.img?'แตะรูปเพื่อเปลี่ยน':'ถ่ายรูปหรือเลือกจากคลังภาพ หรือเลือกแบบด้านล่าง'}</span>${t.img?`<button class="ul" data-act="avClr">เอารูปออก</button>`:''}</div></div>
+  <div class="avtabs2" role="tablist"><button role="tab" aria-selected="${tab==='ini'}" class="${tab==='ini'?'on':''}" data-act="avTab" data-arg="ini"><span class="aa">Aa</span>ตัวอักษรย่อ</button><button role="tab" aria-selected="${tab==='emo'}" class="${tab==='emo'?'on':''}" data-act="avTab" data-arg="emo">${I('smile')}ตัวการ์ตูน</button></div>
   <div class="avgrid">${tab==='ini'
    ?AVC.map((c,i)=>`<button class="${!t.img&&v.t==='ini'&&(v.c||0)===i?'on':''}" data-act="avIni" data-arg="${i}" style="background:${c}" aria-label="สี ${i+1}"><span>${n}</span></button>`).join('')
    :AEM.map((e,i)=>`<button class="emo ${!t.img&&v.t==='emo'&&v.i===i?'on':''}" data-act="avEmo" data-arg="${i}" style="background:${APB[i%APB.length]}">${e}</button>`).join('')}</div></div>`}
