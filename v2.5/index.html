@@ -1636,6 +1636,8 @@ textarea.input.cadsc{height:auto;min-height:104px;max-height:260px;padding:12px 
 .uc-pal.off button.on:not(:first-child){box-shadow:0 0 0 1px var(--border)}
 .uc-bglim{margin:8px 2px 0;font:400 12.5px/1.45 var(--f-b);color:var(--muted)}
 .uc-bglim.warn{color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:8px 10px;font-weight:600}
+
+.uc-cnt.max{color:var(--danger);font-weight:700}
 </style>
 </head>
 <body>
@@ -2546,7 +2548,7 @@ function renderComposer(){
     <div class="cap" style="text-align:left;margin-top:4px">หรือใช้รูปตัวอย่าง</div><div class="grid">${['../img/samyan.jpg','../img/library.jpg','../img/sala.jpg','../img/av/concert.jpg','../img/av/sneakers.jpg','../img/arts-library.jpg'].map(s=>`<button style="background-image:url('${s}')" data-act="sample" data-arg="${s}"></button>`).join('')}</div></div>`;
    shut=`<div class="shut"><button class="side" data-act="gallery" aria-label="คลังภาพ">${I('img')}</button><button class="shutter" data-act="snap" aria-label="ถ่าย"><i></i></button><button class="side" data-act="flip" aria-label="สลับกล้อง">${I('flip')}</button></div>`;
   } else if(C.mode==='text'){
-   light=true; const sh=(C.txt||'').length<=180, tb=C.tbg!=null?TBGS[C.tbg]:null, v=C.media&&C.media.kind==='text'&&C.media.voice;
+   light=true; const sh=glen(C.txt)<=180, tb=C.tbg!=null?TBGS[C.tbg]:null, v=C.media&&C.media.kind==='text'&&C.media.voice;
    stage=`<div class="tstage"><textarea id="ttx" class="${tb&&sh?'bgon':''}" style="${tb?'--tbg:'+tb.bg+';--tfg:'+tb.fg:''}" maxlength="600" placeholder="คิดอะไรอยู่? บ่น ถาม หรือขอความช่วยเหลือก็ได้">${esc(C.txt||'')}</textarea>
     <div class="tdots"><span style="white-space:nowrap">พื้นหลัง</span><div class="dots"><button class="${C.tbg==null?'on':''}" style="background:#fff" data-act="setTbg" data-arg="" aria-label="ไม่มีพื้นหลัง"></button>${TBGS.map((b,k)=>`<button class="${C.tbg===k?'on':''}" style="background:${b.bg}" data-act="setTbg" data-arg="${k}" aria-label="พื้นหลัง ${k+1}"></button>`).join('')}</div></div>
     ${v?`<div class="tvc">${I('mic','sm')}<b>เสียง ${mmss(Math.round(v.dur||0))}</b><span>${fx(v.filter).e} ${fx(v.filter).n}</span><button class="chip" data-act="rmVoiceT">${I('trash','xs')} ลบ</button></div>${v.text?`<p class="cap" style="margin:0">ถอดเสียง: ${esc(v.text)}</p>`:''}`:''}</div>`;
@@ -2566,7 +2568,7 @@ function renderComposer(){
   el.innerHTML=`<div class="cmp-stage ${light?'lightst':''} ${C.swap?'swap':''}">${stage}<div class="cmp-top"><button class="iconbtn w" data-act="closeCmp" aria-label="ปิด">${I('x')}</button>${topChip}</div></div><div class="cmp-bot">${C.mode==='gif'?'':shut}${modes}</div>`;
   C.swap=false; placePill(el,C.pillFrom); C.pillFrom=null;
   if(C.mode==='photo')startCam(); else stopCam();
-  const tt=$('#ttx',el); tt&&tt.addEventListener('input',e=>{C.txt=e.target.value;e.target.classList.toggle('bgon',C.tbg!=null&&C.txt.length<=180)});
+  const tt=$('#ttx',el); tt&&tt.addEventListener('input',e=>{C.txt=e.target.value;e.target.classList.toggle('bgon',C.tbg!=null&&glen(C.txt)<=180)});
   const gq=$('#gq',el); gq&&gq.addEventListener('input',e=>{C.gq=e.target.value;const pos=e.target.selectionStart;renderComposer();const n=$('#gq',C.el);n.focus();n.setSelectionRange(pos,pos)});
   return;
  }
@@ -3408,12 +3410,12 @@ Object.assign(A,{
    <button class="row" data-act="report" data-arg="${pid}"><span class="t"><b style="color:var(--danger)">รายงาน</b><span>ทีมงานตรวจภายใน 24 ชม.</span></span></button>`}`)},
  editPost(pid){const p=postById(pid);if(!p||p.by!=='me')return;const txt=p.kind==='text'?p.text:(p.text||'');
   sheet(`<h2 class="h1">แก้ไข${p.kind==='text'?'ข้อความ':'คำบรรยาย'}</h2><p class="sub">${p.kind==='text'?'':'รูปและเสียงเปลี่ยนไม่ได้ ถ้าอยากเปลี่ยนให้ลบแล้วโพสต์ใหม่ · '}คนอื่นจะเห็นว่า “แก้ไขแล้ว”</p>
-   <textarea class="input edtx" id="edtx" maxlength="600" rows="5" placeholder="${p.kind==='text'?'ข้อความโพสต์':'เขียนคำบรรยาย…'}">${esc(txt)}</textarea>
+   <textarea class="input edtx" id="edtx" rows="5" placeholder="${p.kind==='text'?'ข้อความโพสต์':'เขียนคำบรรยาย…'}">${esc(txt)}</textarea>
    <div style="height:12px"></div><button class="btn primary block" id="edsave" data-act="savePost" data-arg="${pid}">บันทึก</button><button class="lnk gskip" data-act="closeSheet">ยกเลิก</button>`);
   const t=$('#edtx'),b=$('#edsave'),sync=()=>{const v=t.value.trim();b.disabled=(p.kind==='text'&&!v)||v===(txt||'').trim();t.style.height='auto';t.style.height=Math.min(320,Math.max(120,t.scrollHeight+2))+'px'};
-  t.oninput=sync;sync();setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},80)},
+  t.oninput=()=>{clampG(t,POST_MAX);sync()};sync();setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},80)},
  savePost(pid){const p=postById(pid),t=$('#edtx');if(!p||!t)return;const v=t.value.trim();if(p.kind==='text'&&!v)return;
-  p.text=v;if(p.kind==='text'&&v.length>180)p.tb=null;p.edited=Date.now();save();closeSheet(true);log('post_edited',{pid,kind:p.kind,len:v.length});
+  p.text=v;if(p.kind==='text'&&glen(v)>180)p.tb=null;p.edited=Date.now();save();closeSheet(true);log('post_edited',{pid,kind:p.kind,len:v.length});
   if(SV)renderStack();else render(true);toast('แก้ไขโพสต์แล้ว')},
  deletePost(pid){const p=postById(pid);if(!p)return;const n=(p.replies||[]).length;
   sheet(`<h2 class="h1">ลบโพสต์นี้?</h2><p class="sub">ลบแล้วกู้คืนไม่ได้${n||p.ate?` · ${[n?n+' คอมเมนต์':'',p.ate?'🔥 '+nf(p.ate)+' ATE':''].filter(Boolean).join(' และ ')} จะหายไปด้วย`:''}</p>
@@ -4333,7 +4335,7 @@ const TBGS=[
  {bg:'#c6f43b',fg:'#0b1026'},{bg:'linear-gradient(160deg,#fde68a,#fca5a5)',fg:'#0b1026'},{bg:'linear-gradient(160deg,#e4d6ff,#c9f2ea)',fg:'#0b1026'},{bg:'#ffffff',fg:'#0b1026',line:1}];
 const tbOf=it=>it.tb!=null?TBGS[it.tb]:null;
 const tsize=n=>n<=40?'xl':n<=90?'l':n<=180?'m':n<=380?'s':'xs';
-function tpostHTML(it){const t=TBGS[it.tb??9]||TBGS[9];return `<div class="tpost ${t.line?'line':''}" style="background:${t.bg};color:${t.fg}"><p class="${tsize((it.text||'').length)}">${esc(it.text)}</p><button class="tmore" data-act="readMore" data-arg="${it.id}" style="color:${t.fg}">อ่านต่อ</button></div>${it.voice?pvoiceHTML(it):''}`}
+function tpostHTML(it){const t=TBGS[it.tb??9]||TBGS[9];return `<div class="tpost ${t.line?'line':''}" style="background:${t.bg};color:${t.fg}"><p class="${tsize(glen(it.text))}">${esc(it.text)}</p><button class="tmore" data-act="readMore" data-arg="${it.id}" style="color:${t.fg}">อ่านต่อ</button></div>${it.voice?pvoiceHTML(it):''}`}
 
 /* ---------- 6 · full-size image viewer (posts, comments, chat) ---------- */
 function openViewer(src,o={}){if(!src)return;log('image_viewer_opened',{from:o.from||''});
@@ -4370,7 +4372,7 @@ function postImgView(pid){const p=postById(pid);if(!p||p.kind!=='photo')return f
 
 function uniOK(){const m=C&&C.media;return !!(C&&((C.txt||'').trim()||(m&&(m.kind==='photo'||m.voice))))}
 const hasPhoto=()=>!!(C&&C.media&&C.media.kind==='photo');
-const bgAllowed=()=>!hasPhoto()&&(C.txt||'').length<=180;
+const bgAllowed=()=>!hasPhoto()&&glen(C.txt)<=180;
 function openUni(o={}){
  stopActive();closeSheet(true);
  C=Object.assign({uni:true,mode:'photo',step:'compose',media:null,stickers:[],filter:S.filter||'mask',pf:'orig',frame:'none',panel:null,txt:'',tbg:null,bg:Math.floor(Math.random()*BG.length),
@@ -4389,8 +4391,8 @@ function renderUni(){if(!C||!C.el)return;const el=C.el,a=userAv('me'),m=C.media,
   <div class="uc-who">${avHTML(a)}<div><b>${a.n}</b><span>${C.showId?esc(meLabel()):'นิสิตจุฬาฯ'}${C.loc?` · <button class="uc-loc" data-act="uniLoc">📍 ${esc(C.loc.n)}</button>`:''}</span></div></div>
   ${C.prompt?`<div class="uc-prompt">${PROMPT.e} ตอบคำถามวันนี้: ${esc(PROMPT.q)}</div>`:''}
   ${C.fromDraft?`<div class="uc-draft"><span>📝 เปิดฉบับร่างที่บันทึกไว้</span><button data-act="uniDropDraft">เริ่มใหม่</button></div>`:''}
-  <div class="uc-txw ${tb?'bgon':''}" ${tb?`style="background:${tb.bg};color:${tb.fg}"`:''}><textarea id="utx" maxlength="600" placeholder="${C.prompt?'พิมพ์คำตอบ หรือแนบรูป/เสียง…':ph?'เขียนคำบรรยายรูป…':'คิดอะไรอยู่? ถาม บ่น หรือเล่าเรื่องในจุฬาฯ ก็ได้'}" aria-label="ข้อความโพสต์">${esc(C.txt||'')}</textarea></div>
-  ${C.palette&&!ph?`<div class="uc-pal ${(C.txt||'').length>180?'off':''}"><button class="${C.tbg==null?'on':''}" data-act="uniTbg" data-arg="" aria-label="ไม่มีพื้นหลัง" style="background:#fff">Aa</button>${TBGS.map((b,k)=>`<button class="${C.tbg===k?'on':''}" data-act="uniTbg" data-arg="${k}" style="background:${b.bg}" aria-label="พื้นหลัง ${k+1}"></button>`).join('')}</div><p class="uc-bglim" id="ubgl" aria-live="polite"></p>`:''}
+  <div class="uc-txw ${tb?'bgon':''}" ${tb?`style="background:${tb.bg};color:${tb.fg}"`:''}><textarea id="utx" placeholder="${C.prompt?'พิมพ์คำตอบ หรือแนบรูป/เสียง…':ph?'เขียนคำบรรยายรูป…':'คิดอะไรอยู่? ถาม บ่น หรือเล่าเรื่องในจุฬาฯ ก็ได้'}" aria-label="ข้อความโพสต์">${esc(C.txt||'')}</textarea></div>
+  ${C.palette&&!ph?`<div class="uc-pal ${glen(C.txt)>180?'off':''}"><button class="${C.tbg==null?'on':''}" data-act="uniTbg" data-arg="" aria-label="ไม่มีพื้นหลัง" style="background:#fff">Aa</button>${TBGS.map((b,k)=>`<button class="${C.tbg===k?'on':''}" data-act="uniTbg" data-arg="${k}" style="background:${b.bg}" aria-label="พื้นหลัง ${k+1}"></button>`).join('')}</div><p class="uc-bglim" id="ubgl" aria-live="polite"></p>`:''}
   ${ph?`<div class="uc-photo"><button class="uc-img" data-act="uniEdit" aria-label="แต่งรูป"><img src="${m.src}" alt="รูปที่แนบ" style="${pfx(C.pf).css?'filter:'+pfx(C.pf).css:''}"><span class="uc-ed">${edited?'✓ แต่งแล้ว · ':''}✏️ แต่งรูป</span></button><button class="uc-x on" data-act="uniRmPhoto" aria-label="เอารูปออก">${I('x','sm')}</button></div>`:''}
   ${v?uniVoiceHTML(v):''}
   ${!S.uniTip?`<p class="uc-tip">🌏 โพสต์จะไปถึงนิสิตจุฬาฯ ทั้งมหาลัย ไม่ต้องมีผู้ติดตาม · คนนอกจุฬาฯ มองไม่เห็น</p>`:''}
@@ -4404,7 +4406,7 @@ function renderUni(){if(!C||!C.el)return;const el=C.el,a=userAv('me'),m=C.media,
   <span class="uc-cnt" id="ucnt"></span></div>`;
  const t=$('#utx',el),post=$('.uc-post',el),cnt=$('#ucnt',el);
  const grow=()=>{t.style.height='auto';t.style.height=Math.max(tb?220:ph?60:140,t.scrollHeight)+'px'};
- bgLim(); t.oninput=()=>{const wasBg=C.tbg!=null&&bgAllowed();C.txt=t.value;bgLim();post.disabled=!uniOK();cnt.textContent=t.value.length>450?`${t.value.length}/600`:'';
+ bgLim(); t.oninput=()=>{clampG(t,POST_MAX);const wasBg=C.tbg!=null&&bgAllowed();C.txt=t.value;bgLim();post.disabled=!uniOK();{const n=glen(t.value);cnt.textContent=n>POST_MAX-150?`${n.toLocaleString()}/${POST_MAX.toLocaleString()}`:'';cnt.classList.toggle('max',n>=POST_MAX)}
   if((C.tbg!=null&&bgAllowed())!==wasBg){const pos=t.selectionStart;renderUni();const n=$('#utx',C.el);n.focus();n.setSelectionRange(pos,pos);return}grow()};
  grow();if(C.focus){C.focus=false;setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},60)}}
 
@@ -4430,7 +4432,7 @@ function toEdit(media){const v=C&&C.uni&&C.media&&C.media.voice;C.media=media;if
  uniGallery(){C.txt=($('#utx')||{}).value??C.txt;A.gallery()},
  uniVoice(){C.txt=($('#utx')||{}).value??C.txt;if(!C.media)C.media={kind:'text'};log('composer_attach',{type:'voice'});pvRecord()},
  uniPalette(){if(hasPhoto())return;if(C.palette||C.tbg!=null){C.palette=false;C.tbg=null}else{C.palette=true;if(bgAllowed())C.tbg=1}C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
- uniTbg(k){if(k!==''&&(C.txt||'').length>180){toast('ข้อความยาวเกิน 180 ตัวอักษร · ย่อให้สั้นลงเพื่อใช้พื้นหลังสี');return}C.tbg=k===''?null:+k;C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
+ uniTbg(k){if(k!==''&&glen(C.txt)>180){toast('ข้อความยาวเกิน 180 ตัวอักษร · ย่อให้สั้นลงเพื่อใช้พื้นหลังสี');return}C.tbg=k===''?null:+k;C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
  uniLoc(){C.txt=($('#utx')||{}).value??C.txt;locPicker({init:C.loc||null,title:'ติดตำแหน่งให้โพสต์',where:'post',allowNone:true,done:l=>{C.loc=l;closeSheet(true);renderUni()},cancel:()=>closeSheet(),none:()=>{C.loc=null;closeSheet(true);renderUni()}})},
  uniEdit(){C.step='edit';renderComposer()},
  uniRmPhoto(){const v=C.media&&C.media.voice;C.media=v?{kind:'text',voice:v}:null;C.pf='orig';C.frame='none';C.stickers=C.stickers.filter(s=>s.t==='prompt');renderUni()},
@@ -4450,7 +4452,7 @@ function toEdit(media){const v=C&&C.uni&&C.media&&C.media.voice;C.media=media;if
  uniPost(){const t=$('#utx');if(t)C.txt=t.value;if(!uniOK())return;const x=(C.txt||'').trim(),m=C.media,v=m&&m.voice;
   if(m&&m.kind==='photo'){m.text=x;C.tb=null}
   else if(v&&!x){C.media={kind:'voice',blob:v.blob,dur:v.dur,text:v.text||'',src:v.src};C.filter=v.filter||C.filter;C.tb=null}
-  else{C.media={kind:'text',text:x,voice:v||null};C.tb=C.tbg!=null&&x.length<=180?C.tbg:9;C.bg=null}
+  else{C.media={kind:'text',text:x,voice:v||null};C.tb=C.tbg!=null&&glen(x)<=180?C.tbg:9;C.bg=null}
   if(C.media.kind!=='photo')C.stickers=C.stickers.filter(s=>s.t==='prompt');
   log('composer_post',{kind:C.media.kind,voice:!!v,bg:C.tb,loc:!!C.loc,len:x.length,draft:!!C.fromDraft});
   S.uniTip=1;S.draft=null;save();guardPost()},
@@ -4710,12 +4712,21 @@ function peekHTML(){const list=actsLive().sort(actSort),live=list.filter(a=>actS
 });}
 
 /* composer: say plainly when the text is too long for a coloured background */
-function bgLim(){if(!C||!C.el)return;const l=$('#ubgl',C.el),pal=$('.uc-pal',C.el);if(!l)return;const n=(C.txt||'').length,over=n>180;
+function bgLim(){if(!C||!C.el)return;const l=$('#ubgl',C.el),pal=$('.uc-pal',C.el);if(!l)return;const n=glen(C.txt),over=n>180;
  pal&&pal.classList.toggle('off',over);l.classList.toggle('warn',over);
  l.textContent=over?`พื้นหลังสีใช้กับข้อความสั้นเท่านั้น · ตอนนี้ ${n}/180 ตัวอักษร ลบอีก ${n-180} ตัวเพื่อใช้พื้นหลัง`:`พื้นหลังสีใช้กับข้อความไม่เกิน 180 ตัวอักษร · เหลือ ${180-n} ตัว`}
 /* long text: re-measure cards when they get their real size (pages slide in at 0 height) */
 {const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>fitTposts()):null,seen=new WeakSet();
  const _fit=fitTposts;fitTposts=function(){_fit();if(ro)$$('.tpost').forEach(t=>{if(!seen.has(t)){seen.add(t);ro.observe(t)}})}}
+
+/* text length counts what people see as one letter: "ที่" and "น้ำ" count 1, an emoji counts 1 */
+const POST_MAX=1000;
+const _seg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+function glen(s){s=s||'';if(!_seg)return Array.from(s).length;let n=0;for(const _ of _seg.segment(s))n++;return n}
+function gcut(s,max){if(!_seg)return Array.from(s).slice(0,max).join('');let out='',n=0;for(const g of _seg.segment(s)){if(n++>=max)break;out+=g.segment}return out}
+let _clampT=0;
+function clampG(t,max){if(glen(t.value)<=max)return;const end=t.selectionStart===t.value.length;t.value=gcut(t.value,max);if(end)t.setSelectionRange(t.value.length,t.value.length);
+ if(Date.now()-_clampT>3000){_clampT=Date.now();toast(`โพสต์ยาวได้ไม่เกิน ${max.toLocaleString()} ตัวอักษร`)}}
 
 (async()=>{
  const keys=[];S.posts.forEach(p=>{p.key&&keys.push(p.key);p.voice&&p.voice.key&&keys.push(p.voice.key);p.replies.forEach(r=>{r.key&&keys.push(r.key);r.voice&&r.voice.key&&keys.push(r.voice.key)})});
