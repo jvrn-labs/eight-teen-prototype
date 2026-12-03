@@ -1623,6 +1623,19 @@ textarea.input.cadsc{height:auto;min-height:104px;max-height:260px;padding:12px 
 .abub.own .c{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--brand),0 8px 18px rgba(11,16,38,.25)}
 .abub .rqb{position:absolute;top:-8px;left:-8px;min-width:22px;height:22px;border-radius:11px;background:#ffb020;color:var(--ink);font:800 11px/22px var(--f-n);padding:0 6px;box-shadow:0 0 0 2px #fff}
 .ktag.rq{background:var(--warn-bg);color:var(--warn)}
+
+/* post page: long text shows in full, no fixed tile, no "read more" */
+.pd-media:has(.tpost p.s),.pd-media:has(.tpost p.xs){height:auto;background:none;overflow:visible}
+.pd-media:has(.tpost p.s) .fr,.pd-media:has(.tpost p.xs) .fr{position:relative;inset:auto;background:none;border-radius:20px;overflow:hidden}
+.pd-media .tpost:has(p.s),.pd-media .tpost:has(p.xs){position:relative;inset:auto;padding:18px 20px;border-radius:20px;align-items:flex-start}
+.pd-media .tpost:has(p.s):has(+ .pvoice),.pd-media .tpost:has(p.xs):has(+ .pvoice){padding-bottom:110px}
+.pd-media .tpost.long p{max-height:none;-webkit-mask-image:none;mask-image:none}
+.pd-media .tpost .tmore{display:none!important}
+/* composer: background swatches when the text is too long */
+.uc-pal.off button:not(:first-child){opacity:.35;filter:saturate(.4)}
+.uc-pal.off button.on:not(:first-child){box-shadow:0 0 0 1px var(--border)}
+.uc-bglim{margin:8px 2px 0;font:400 12.5px/1.45 var(--f-b);color:var(--muted)}
+.uc-bglim.warn{color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:8px 10px;font-weight:600}
 </style>
 </head>
 <body>
@@ -4377,7 +4390,7 @@ function renderUni(){if(!C||!C.el)return;const el=C.el,a=userAv('me'),m=C.media,
   ${C.prompt?`<div class="uc-prompt">${PROMPT.e} ตอบคำถามวันนี้: ${esc(PROMPT.q)}</div>`:''}
   ${C.fromDraft?`<div class="uc-draft"><span>📝 เปิดฉบับร่างที่บันทึกไว้</span><button data-act="uniDropDraft">เริ่มใหม่</button></div>`:''}
   <div class="uc-txw ${tb?'bgon':''}" ${tb?`style="background:${tb.bg};color:${tb.fg}"`:''}><textarea id="utx" maxlength="600" placeholder="${C.prompt?'พิมพ์คำตอบ หรือแนบรูป/เสียง…':ph?'เขียนคำบรรยายรูป…':'คิดอะไรอยู่? ถาม บ่น หรือเล่าเรื่องในจุฬาฯ ก็ได้'}" aria-label="ข้อความโพสต์">${esc(C.txt||'')}</textarea></div>
-  ${C.palette&&!ph?`<div class="uc-pal"><button class="${C.tbg==null?'on':''}" data-act="uniTbg" data-arg="" aria-label="ไม่มีพื้นหลัง" style="background:#fff">Aa</button>${TBGS.map((b,k)=>`<button class="${C.tbg===k?'on':''}" data-act="uniTbg" data-arg="${k}" style="background:${b.bg}" aria-label="พื้นหลัง ${k+1}"></button>`).join('')}</div>${(C.txt||'').length>180?'<p class="cap" style="margin:6px 2px 0">พื้นหลังใช้ได้กับข้อความไม่เกิน 180 ตัวอักษร</p>':''}`:''}
+  ${C.palette&&!ph?`<div class="uc-pal ${(C.txt||'').length>180?'off':''}"><button class="${C.tbg==null?'on':''}" data-act="uniTbg" data-arg="" aria-label="ไม่มีพื้นหลัง" style="background:#fff">Aa</button>${TBGS.map((b,k)=>`<button class="${C.tbg===k?'on':''}" data-act="uniTbg" data-arg="${k}" style="background:${b.bg}" aria-label="พื้นหลัง ${k+1}"></button>`).join('')}</div><p class="uc-bglim" id="ubgl" aria-live="polite"></p>`:''}
   ${ph?`<div class="uc-photo"><button class="uc-img" data-act="uniEdit" aria-label="แต่งรูป"><img src="${m.src}" alt="รูปที่แนบ" style="${pfx(C.pf).css?'filter:'+pfx(C.pf).css:''}"><span class="uc-ed">${edited?'✓ แต่งแล้ว · ':''}✏️ แต่งรูป</span></button><button class="uc-x on" data-act="uniRmPhoto" aria-label="เอารูปออก">${I('x','sm')}</button></div>`:''}
   ${v?uniVoiceHTML(v):''}
   ${!S.uniTip?`<p class="uc-tip">🌏 โพสต์จะไปถึงนิสิตจุฬาฯ ทั้งมหาลัย ไม่ต้องมีผู้ติดตาม · คนนอกจุฬาฯ มองไม่เห็น</p>`:''}
@@ -4391,7 +4404,7 @@ function renderUni(){if(!C||!C.el)return;const el=C.el,a=userAv('me'),m=C.media,
   <span class="uc-cnt" id="ucnt"></span></div>`;
  const t=$('#utx',el),post=$('.uc-post',el),cnt=$('#ucnt',el);
  const grow=()=>{t.style.height='auto';t.style.height=Math.max(tb?220:ph?60:140,t.scrollHeight)+'px'};
- t.oninput=()=>{const wasBg=C.tbg!=null&&bgAllowed();C.txt=t.value;post.disabled=!uniOK();cnt.textContent=t.value.length>450?`${t.value.length}/600`:'';
+ bgLim(); t.oninput=()=>{const wasBg=C.tbg!=null&&bgAllowed();C.txt=t.value;bgLim();post.disabled=!uniOK();cnt.textContent=t.value.length>450?`${t.value.length}/600`:'';
   if((C.tbg!=null&&bgAllowed())!==wasBg){const pos=t.selectionStart;renderUni();const n=$('#utx',C.el);n.focus();n.setSelectionRange(pos,pos);return}grow()};
  grow();if(C.focus){C.focus=false;setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},60)}}
 
@@ -4417,7 +4430,7 @@ function toEdit(media){const v=C&&C.uni&&C.media&&C.media.voice;C.media=media;if
  uniGallery(){C.txt=($('#utx')||{}).value??C.txt;A.gallery()},
  uniVoice(){C.txt=($('#utx')||{}).value??C.txt;if(!C.media)C.media={kind:'text'};log('composer_attach',{type:'voice'});pvRecord()},
  uniPalette(){if(hasPhoto())return;if(C.palette||C.tbg!=null){C.palette=false;C.tbg=null}else{C.palette=true;if(bgAllowed())C.tbg=1}C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
- uniTbg(k){C.tbg=k===''?null:+k;C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
+ uniTbg(k){if(k!==''&&(C.txt||'').length>180){toast('ข้อความยาวเกิน 180 ตัวอักษร · ย่อให้สั้นลงเพื่อใช้พื้นหลังสี');return}C.tbg=k===''?null:+k;C.focus=true;log('text_background',{bg:C.tbg});renderUni()},
  uniLoc(){C.txt=($('#utx')||{}).value??C.txt;locPicker({init:C.loc||null,title:'ติดตำแหน่งให้โพสต์',where:'post',allowNone:true,done:l=>{C.loc=l;closeSheet(true);renderUni()},cancel:()=>closeSheet(),none:()=>{C.loc=null;closeSheet(true);renderUni()}})},
  uniEdit(){C.step='edit';renderComposer()},
  uniRmPhoto(){const v=C.media&&C.media.voice;C.media=v?{kind:'text',voice:v}:null;C.pf='orig';C.frame='none';C.stickers=C.stickers.filter(s=>s.t==='prompt');renderUni()},
@@ -4507,7 +4520,7 @@ Object.assign(A,{expandText(_,b){const btn=b||(event&&event.target.closest('.mor
  log('text_expanded',{where:m?'chat':'comment'})}});
 function fitTposts(){fitClamp();$$('.tpost').forEach(t=>{const p=t.querySelector('p');if(!p||!t.clientHeight)return;const cs=getComputedStyle(t),room=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);t.classList.toggle('long',p.scrollHeight>room+2)})}
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitTposts()})}).observe(app,{childList:true,subtree:true});addEventListener('resize',fitTposts)}
-Object.assign(A,{readMore(id){let it=postById(id);if(!it)S.posts.some(p=>(it=p.replies.find(r=>r.id===id)));if(!it)return;const a=userAv(it.by);log('text_read_more',{pid:id,len:(it.text||'').length});
+Object.assign(A,{readMore(id,b){if(postById(id)&&!(b&&b.closest&&b.closest('.pd-media'))){log('text_read_more',{pid:id,to:'post'});openStack(id,0);return}let it=postById(id);if(!it)S.posts.some(p=>(it=p.replies.find(r=>r.id===id)));if(!it)return;const a=userAv(it.by);log('text_read_more',{pid:id,len:(it.text||'').length});
  sheet(`<div class="rdm"><div class="who">${avHTML(a)}<span>${a.n}</span></div><p>${esc(it.text)}</p></div>`)}});
 
 rollYear();
@@ -4695,6 +4708,14 @@ function peekHTML(){const list=actsLive().sort(actSort),live=list.filter(a=>actS
   toast(`อนุมัติ ${list.length} คนแล้ว · เข้าแชทกลุ่มได้ทันที`);rqAfter(aid)},
  openNotif(id){const n=S.notifs.find(x=>x.id===id);if(n&&n.kind==='act'&&n.aid){n.read=true;save();const a=actById(n.aid);if(!a){toast('กิจกรรมนี้จบไปแล้ว');return}if(joined(a))openGC(a.gc);else openAct(a.id);return}_on(id)},
 });}
+
+/* composer: say plainly when the text is too long for a coloured background */
+function bgLim(){if(!C||!C.el)return;const l=$('#ubgl',C.el),pal=$('.uc-pal',C.el);if(!l)return;const n=(C.txt||'').length,over=n>180;
+ pal&&pal.classList.toggle('off',over);l.classList.toggle('warn',over);
+ l.textContent=over?`พื้นหลังสีใช้กับข้อความสั้นเท่านั้น · ตอนนี้ ${n}/180 ตัวอักษร ลบอีก ${n-180} ตัวเพื่อใช้พื้นหลัง`:`พื้นหลังสีใช้กับข้อความไม่เกิน 180 ตัวอักษร · เหลือ ${180-n} ตัว`}
+/* long text: re-measure cards when they get their real size (pages slide in at 0 height) */
+{const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>fitTposts()):null,seen=new WeakSet();
+ const _fit=fitTposts;fitTposts=function(){_fit();if(ro)$$('.tpost').forEach(t=>{if(!seen.has(t)){seen.add(t);ro.observe(t)}})}}
 
 (async()=>{
  const keys=[];S.posts.forEach(p=>{p.key&&keys.push(p.key);p.voice&&p.voice.key&&keys.push(p.voice.key);p.replies.forEach(r=>{r.key&&keys.push(r.key);r.voice&&r.voice.key&&keys.push(r.voice.key)})});
