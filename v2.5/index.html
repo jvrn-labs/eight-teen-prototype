@@ -3374,9 +3374,9 @@ function openShare(pid){const p=postById(pid);if(!p)return;SHS=new Set();log('sh
   <div class="lbl2">แชร์ไปแอปอื่น</div><div class="shx"><button data-act="shareOut" data-arg="${pid}|more"><span class="ic">${I('send')}</span>แอปอื่น</button><button data-act="shareOut" data-arg="${pid}|copy"><span class="ic">🔗</span>คัดลอกลิงก์</button><button data-act="shareOut" data-arg="${pid}|line"><span class="ic" style="background:#06c755;color:#fff">LINE</span>LINE</button><button data-act="shareOut" data-arg="${pid}|ig"><span class="ic" style="background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);color:#fff">IG</span>IG Story</button></div>
   <p class="cap" style="margin:12px 0 0">คนนอกจุฬาฯ ที่เปิดลิงก์เห็นแค่ตัวอย่างโพสต์ ต้องยืนยันอีเมลจุฬาฯ ก่อนดูคอมเมนต์</p>`);
  const i=$('#shq');i.oninput=()=>{$('#shl').innerHTML=shareRows(pid,i.value)}}
-async function shareOut(pid,to){const p=postById(pid),url=location.origin+location.pathname+'#post='+pid,cap=p?((p.stickers||[]).filter(x=>x.t==='text').map(x=>x.s).join(' ')||p.text||'โพสต์ใน EIGHT TEEN'):'';
+async function shareOut(pid,to){const url=location.origin+location.pathname+'#post='+pid; /* KAN-203: share the link only, never the post text */
  log('share_external',{pid,to});
- if(to!=='copy'&&navigator.share){try{await navigator.share({title:'EIGHT TEEN',text:cap,url});closeSheet();return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(to!=='copy'&&navigator.share){try{await navigator.share({url});closeSheet();return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url)}catch(e){}
  closeSheet();toast(to==='line'||to==='ig'?`คัดลอกลิงก์แล้ว · ในแอปจริงจะเปิด ${to==='ig'?'IG Story':'LINE'} ให้เลย`:'คัดลอกลิงก์แล้ว')}
 
