@@ -1348,6 +1348,7 @@ button.popt:active{transform:scale(.97)}
 .tabbar.pill .tab.on svg.i{stroke-width:2.5;color:var(--brand)}
 .tabbar.pill .tab:active .tp{transform:scale(.92)}
 .tabbar.pill .tab .dot{top:4px;left:calc(50% + 6px)}
+.tab .dot.wide,.bdot.wide{padding:0 4px;font-size:10px}
 .tabbar.pill .livedot:after{content:'';position:absolute;top:9px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px #fff}
 .tabbar.pill .tplus span{width:54px;height:42px;border-radius:999px;box-shadow:none;background:var(--brand)}
 @media (prefers-reduced-transparency:reduce){.tabbar.pill{background:var(--canvas)}}
@@ -1653,7 +1654,11 @@ textarea.input.cadsc{height:auto;min-height:104px;max-height:260px;padding:12px 
 /* ============ helpers ============ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=n=>n>=10000?(n/1000).toFixed(0)+'K':n>=1000?(n/1000).toFixed(1).replace('.0','')+'K':String(n);
+/* counts: 999 · 1.2K · 12K · 128K · 1.2M · 12M (round down so 999,999 never shows as 1000K) */
+const nf=n=>{n=Math.max(0,Math.floor(+n||0));const d=(v,k)=>(Math.floor(v*10)/10).toFixed(1).replace('.0','')+k;
+ if(n<1000)return String(n);if(n<10000)return d(n/1e3,'K');if(n<1e6)return Math.floor(n/1e3)+'K';if(n<1e7)return d(n/1e6,'M');return Math.floor(n/1e6)+'M'};
+/* badges: exact up to 99, then "99+" */
+const badgeN=n=>n>99?'99+':String(n);
 const uid=p=>p+Math.random().toString(36).slice(2,9);
 /* relative time like IG/X/FB: now · 5 นาที · 3 ชม. · เมื่อวาน · 4 วัน · then a date (year only if not this year) */
 const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
@@ -2034,7 +2039,7 @@ function renderMe(){
 const facPicker=()=>`<div class="lbl2" style="margin-top:6px">คณะ</div><div class="chips">${FACS.map(f=>`<button class="pick ${S.me.fac===f?'on':''}" data-act="pickFac" data-arg="${f}">${f}</button>`).join('')}</div>
  <div class="lbl2">ชั้นปี</div><div class="chips">${YEARS.map(y=>`<button class="pick ${S.me.year===y?'on':''}" data-act="pickYear" data-arg="${y}">${y}</button>`).join('')}</div>
  <p class="cap yrcap" style="margin-top:8px">${yrCap()}</p>`;
-const yrCap=()=>S.me.intake?`รุ่น ${String(S.me.intake).slice(2)} (เข้าปี ${S.me.intake})${S.me.intakeAuto?' · รู้จากรหัสนิสิตในอีเมล':''} · ขึ้นชั้นปีให้อัตโนมัติทุกเปิดเทอมเดือน ส.ค.`:(S.me.year==='ป.โท'||S.me.year==='ป.เอก')?'ป.โท และ ป.เอก ไม่นับชั้นปี':'เลือกชั้นปี แล้วแอปจะขึ้นปีให้อัตโนมัติทุกเปิดเทอม';
+const yrCap=()=>S.me.intakeAuto?'เลือกให้จากรหัสนิสิตในอีเมล · เปลี่ยนได้ และแก้ได้ภายหลังในแก้โปรไฟล์':'เปลี่ยนชั้นปีได้ภายหลังในแก้โปรไฟล์';
 const RULES=[['mask','ชื่ออะไรก็ได้ แต่ไม่ใช่ล่องหน','ตั้งชื่อเองได้ แต่ทุกบัญชีผูกกับอีเมลจุฬาฯ ทีมงานเปิดเผยได้เฉพาะเมื่อมีคำสั่งตามกฎหมาย'],['cam','บ่นเรื่องได้ ไม่บ่นคน','บ่นคลาส อาหาร หรือบริการได้เต็มที่ แต่ห้ามระบุชื่อคน หรือโพสต์หน้าและเสียงของคนอื่นโดยเขาไม่ยินยอม'],['shield','ไม่หลอก ไม่สแปม','โพสต์หลอกลวงหรือสแปมถูกแบนถาวร']];
 const rulesHTML=()=>`<div class="box2">${RULES.map(r=>`<div class="rule"><span class="ic">${I(r[0],'sm')}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`;
 function renderSettings(){
@@ -2066,6 +2071,7 @@ function renderSettings(){
  </div>
  <div class="sec">สำหรับทีมทดสอบ</div><div class="card2">
   ${row('testlog','','ผลการทดสอบในเครื่องนี้','โพสต์ คอมเมนต์ เวลาถึงโพสต์แรก')}
+  ${row('bigNums','','จำลองตัวเลขสูง',S.bigNums?'เปิดอยู่ · ยอดเห็น 12K–1.2M · แจ้งเตือน 99+':'ดูยอดเห็น 10K / 100K / 1M และป้าย 99+')}
   ${row('replayOb','','ดูขั้นตอนสมัครอีกครั้ง','โพสต์ที่มีอยู่ยังอยู่ครบ')}
   ${row('reset','','<span style="color:var(--danger)">ล้างข้อมูลต้นแบบ</span>','เริ่มใหม่เหมือนคนเพิ่งติดตั้ง','')}
  </div>
@@ -2139,12 +2145,15 @@ function doAte(pid,only,e,rid){
    Prototype time is compressed: your own post fills its first 300 in ~45 s (real app: ~30 min). */
 const GUAR=300, GUAR_MS=45000;
 function seenOf(p){
+ if(S.bigNums&&BIGV[p.id]!=null)return BIGV[p.id];
  const age=Math.max(0,Date.now()-p.at), eng=(p.ate||0)*6+(p.same||0)*10+p.replies.length*30;
  if(p.by==='me'){if(age<GUAR_MS)return Math.floor(GUAR*Math.pow(age/GUAR_MS,.85));
   return GUAR+Math.min(2400,Math.floor((age-GUAR_MS)/2500))+eng*2}
  const j=.9+(hash(p.id)%20)/100, ramp=Math.min(1,age/1.8e6);
  return Math.round((GUAR*ramp+eng*2*Math.min(1,age/3.6e6))*j)+(ramp>=1?Math.round(age/60000*3*j):0);
 }
+/* test switch: big view counts on a few seed posts */
+const BIGV={p6:12400,p1:128000,p2:1240000,p3:999999,p4:10000,p5:23500000};
 const underGuar=p=>seenOf(p)<GUAR;
 const seenTxt=(p,fmt)=>{const n=seenOf(p);return fmt==='long'?`👁 ${n.toLocaleString('en-US')} คนเห็น`:`👁 ${nf(n)}`};
 const seenBtn=(p,fmt)=>`<button class="seenb ${fmt==='long'?'fbseen':''}" data-act="seenSheet" data-arg="${p.id}" data-seen="${p.id}" data-fmt="${fmt}" aria-label="จำนวนคนเห็น">${seenTxt(p,fmt)}</button>`;
@@ -2942,7 +2951,7 @@ function obHTML(){
  o.step='welcome';return obHTML();
 }
 function obResult(e,r,prov){log('ob_signin',{result:r.k,provider:prov});
- if(r.k==='ok'){S.me.email=e;const en=intakeFromEmail(e);if(en){S.me.intake=en;S.me.intakeAuto=true;S.me.year=yearFromIntake(en)}A.obGo('fac')}else if(r.k==='waitlist'){S.ob.wl={email:e,name:r.name,n:r.n};A.obGo('waitlist')}else{S.ob.err=r.k;A.obGo('ssoerr')}}
+ if(r.k==='ok'){S.me.email=e;const en=intakeFromEmail(e);if(en){S.me.intakeAuto=true;S.me.year=yearFromIntake(en)}A.obGo('fac')}else if(r.k==='waitlist'){S.ob.wl={email:e,name:r.name,n:r.n};A.obGo('waitlist')}else{S.ob.err=r.k;A.obGo('ssoerr')}}
 const OB_SEQ=['welcome','rules','sso','waitlist','ssoerr','fac','id','notif','loc'];
 function ob(anim){stopActive();let el=$('.ob');if(!el){el=document.createElement('div');el.className='ob';app.appendChild(el);anim=true}el.classList.toggle('still',!anim);el.dataset.dir=S.ob.dir||'fwd';el.innerHTML=obHTML();const b=$('.ob-body',el);if(b)b.scrollTop=0;
  $$('[data-dob]',el).forEach(x=>x.onchange=()=>{S.me.dob[x.dataset.dob]=x.value;save();ob()});
@@ -2966,7 +2975,7 @@ const A={
  seenSheet(pid){openSeenSheet(pid)},
  pqVote(id){pqActed('prompt_vote',{option:id,from:'feed',first_action:!S.log.some(l=>l.e==='post_created'||l.e==='reply_created'||l.e==='same_here')});S.vote=id;save();pqRefresh();
   $$('.pqh .pdot').forEach(d=>d.remove());toast('โหวตแล้ว แบบไม่ระบุตัวตน 🎭',{label:'ตอบเอง',fn:()=>A.pqAnswer()})},
- pqAnswer(){S.pq.opened=true;save();pqActed('prompt_card_answer');openRitual('how')},
+ pqAnswer(){S.pq.opened=true;save();pqActed('prompt_card_answer');openComposer({mode:'text',prompt:true,fromRit:true})}, /* Dec 4: the card answers in the normal composer too (no voice/photo-only steps) */
  pqPeek(){pqActed('prompt_card_peek');A.openPrompt()},
  promptHub(){log('prompt_header_opened',{answered:iAnswered()});if(iAnswered())A.openPrompt();else{S.pq.opened=true;save();openRitual()}},
  reachInfo(){reachInfo()},
@@ -2983,7 +2992,7 @@ const A={
  saveDob(){const v=k=>($('#dob_'+k)||{}).value||'';const d={d:v('d'),m:v('m'),y:v('y')};if(!(d.d&&d.m&&d.y)){toast('เลือกวัน เดือน และปีให้ครบ');return}S.me.dob=d;save();log('dob_set');closeSheet(true);render(true);toast('บันทึกแล้ว')},
  editFac(){sheet(`<h2 class="h1">คณะและชั้นปี</h2><p class="sub">ซ่อนไว้เป็นค่าเริ่มต้น โชว์เฉพาะโพสต์ที่คุณเลือก</p>${facPicker()}<div style="height:16px"></div><button class="btn primary block" data-act="closeSheet">เสร็จ</button>`)},
  pickFac(f){S.me.fac=f;save();if($('.ob'))return ob();$$('[data-act=pickFac]').forEach(b=>b.classList.toggle('on',b.dataset.arg===f));const r=$('#facRow');if(r)r.textContent=meLabel()},
- pickYear(y){S.me.year=y;S.me.intake=intakeFromYear(y);S.me.intakeAuto=false;save();{const c=$('.yrcap');if(c)c.textContent=yrCap()}if($('.ob'))return ob();$$('[data-act=pickYear]').forEach(b=>b.classList.toggle('on',b.dataset.arg===y));const r=$('#facRow');if(r)r.textContent=meLabel()},
+ pickYear(y){S.me.year=y;S.me.intakeAuto=false;save();{const c=$('.yrcap');if(c)c.textContent=yrCap()}if($('.ob'))return ob();$$('[data-act=pickYear]').forEach(b=>b.classList.toggle('on',b.dataset.arg===y));const r=$('#facRow');if(r)r.textContent=meLabel()},
  showRules(){sheet(`<h2 class="h1">กติกาชุมชน</h2><p class="sub">ใช้กับทุกโพสต์และคอมเมนต์</p>${rulesHTML()}`)},
  privacy(){sheet(`<h2 class="h1">ความเป็นส่วนตัว</h2><p class="sub">สิ่งที่เราเก็บ และใครเห็นอะไร</p><div class="note" style="flex-direction:column;gap:6px"><div><b>คนอื่นเห็น</b> ชื่อและรูปที่คุณตั้งเอง โพสต์ในหน้าโปรไฟล์ และ “นิสิตจุฬาฯ” (คณะและชั้นปีบนโปรไฟล์ และในโพสต์ที่คุณเลือกโชว์)</div><div><b>คนอื่นไม่เห็น</b> อีเมล วันเกิด แชทของคุณ และสถิติ ATE ของโพสต์คุณ</div><div><b>ทีมงาน</b> เปิดดูตัวตนได้เฉพาะเมื่อมีคำสั่งตามกฎหมาย</div><div><b>เสียง</b> เก็บแค่คลิปที่ผ่านฟิลเตอร์แล้ว ไม่เก็บเสียงจริง</div></div>`)},
  replayOb(){S.onb=false;S.sub=null;S.ob={step:'welcome',slide:0,terms:false};save();render();ob(true)},
@@ -3831,9 +3840,9 @@ function renderChat(){
  const gpv=m=>!m?'':m.sys?m.t:m.pid?'ส่งโพสต์':(m.by==='me'?'คุณ':userOf(m.by).n)+': '+mprev(m);
  app.innerHTML=`<div class="scr"><div class="hdr"><div class="hdr-row"><div class="uni">แชท</div><button class="iconbtn" data-act="newChat" aria-label="แชทใหม่">${I('plus')}</button></div></div>
  <div class="pg" style="padding-top:8px">${rows.length?rows.map(r=>{
-  if(r.k==='dm'){const a=userAv(r.id),m=r.t.msgs[r.t.msgs.length-1];return `<button class="nrow ${r.t.unread?'unread':''}" data-act="dm" data-arg="${r.id}">${avHTML(a)}<span class="t"><b>${a.n}</b><i>${esc(pv(m))}</i><span>${ago(m.at)}</span></span>${r.t.unread?`<span class="udot">${r.t.unread}</span>`:''}</button>`}
+  if(r.k==='dm'){const a=userAv(r.id),m=r.t.msgs[r.t.msgs.length-1];return `<button class="nrow ${r.t.unread?'unread':''}" data-act="dm" data-arg="${r.id}">${avHTML(a)}<span class="t"><b>${a.n}</b><i>${esc(pv(m))}</i><span>${ago(m.at)}</span></span>${r.t.unread?`<span class="udot">${badgeN(r.t.unread)}</span>`:''}</button>`}
   const g=r.g,m=g.msgs[g.msgs.length-1],a=g.kind==='act'&&actById(g.act),ended=a&&actStatus(a)==='ended';
-  return `<button class="nrow ${g.unread?'unread':''} ${ended?'ended':''}" data-act="openGC" data-arg="${r.id}">${gavHTML(g)}<span class="t"><b>${esc(g.name)}</b><i>${g.kind==='act'?`${(()=>{const n=a&&a.by==='me'&&!ended?(a.reqs||[]).length:0;return `<em class="ktag ${n?'rq':''}">${n?'🙋 '+n+' คำขอรอ':'🫧 กิจกรรม'}${ended?' · จบแล้ว':''}</em> `})()}`:`<em class="ktag">👥 ${nf(g.members.length)}</em> `}${esc(gpv(m))}</i><span>${ago(r.at)}${g.mute?' · 🔕':''}</span></span>${g.unread?`<span class="udot">${g.unread}</span>`:''}</button>`}).join('')
+  return `<button class="nrow ${g.unread?'unread':''} ${ended?'ended':''}" data-act="openGC" data-arg="${r.id}">${gavHTML(g)}<span class="t"><b>${esc(g.name)}</b><i>${g.kind==='act'?`${(()=>{const n=a&&a.by==='me'&&!ended?(a.reqs||[]).length:0;return `<em class="ktag ${n?'rq':''}">${n?'🙋 '+n+' คำขอรอ':'🫧 กิจกรรม'}${ended?' · จบแล้ว':''}</em> `})()}`:`<em class="ktag">👥 ${nf(g.members.length)}</em> `}${esc(gpv(m))}</i><span>${ago(r.at)}${g.mute?' · 🔕':''}</span></span>${g.unread?`<span class="udot">${badgeN(g.unread)}</span>`:''}</button>`}).join('')
  :`<div class="empty" style="margin-top:20px">ยังไม่มีแชท<button class="btn primary sm" data-act="newChat">เริ่มแชท</button></div>`}
  <p class="cap pad" style="margin-top:14px">แชทส่วนตัวเห็นกันแค่สองคน · กลุ่มและกิจกรรมเห็นเฉพาะสมาชิก · เพิ่มสมาชิกได้ไม่จำกัด</p></div>${tabbarHTML()}</div>`}
 
@@ -4088,7 +4097,7 @@ function farCheck(){const b=$('.afar');if(!b||!AMAP)return;const c=AMAP.getCente
    ＋ on Bubble creates an activity; anywhere else it asks: post or activity. */
 ICON.bub='<circle cx="9.5" cy="9.5" r="6.5"/><circle cx="17.5" cy="17" r="3.8"/><path d="M7 7.5a3 3 0 0 1 2.5-1.3"/>';
 S.view='uni';if(S.tab==='home'&&S.lastView==='bubble')S.tab='bubble';
-const bellBtn=()=>{const u=S.notifs.filter(n=>!n.read).length;return `<button class="iconbtn bell" data-act="tab" data-arg="notif" aria-label="แจ้งเตือน${u?' '+u+' รายการใหม่':''}">${I('bell')}${u?`<span class="bdot">${u}</span>`:''}</button>`};
+const bellBtn=()=>{const u=S.bigNums?150:S.notifs.filter(n=>!n.read).length;return `<button class="iconbtn bell" data-act="tab" data-arg="notif" aria-label="แจ้งเตือน${u?' '+u+' รายการใหม่':''}">${I('bell')}${u?`<span class="bdot ${u>99?'wide':''}">${badgeN(u)}</span>`:''}</button>`};
 function render(keep){stopActive();const pv=[...PV];
  if(AMAP&&S.tab!=='bubble'){try{AMAP.remove()}catch(e){}AMAP=null}
  if(S.tab==='home')renderHome(keep);else if(S.tab==='bubble')renderActMap();else if(S.tab==='notif')renderNotif();else if(S.tab==='chat')renderChat();else if(S.sub==='settings')renderSettings();else renderMe();
@@ -4190,12 +4199,14 @@ function dtHTML(){const n=nowMin(),wd=d=>d.toLocaleDateString('th-TH',{weekday:'
 
 /* ---------- floating pill tab bar (icon-only, like Instagram / Threads); ＋ always makes a post ---------- */
 function tabbarHTML(){
- const dm=Object.values(S.dm||{}).reduce((a,t)=>a+(t.unread||0),0)+Object.values(S.gc||{}).filter(g=>g.members.includes('me')).reduce((a,g)=>a+(g.unread||0),0);
+ /* chat badge = unread messages in chats I'm in, muted chats not counted; shows up to 99, then 99+ */
+ const dm=S.bigNums?128:Object.values(S.dm||{}).filter(t=>!t.mute).reduce((a,t)=>a+(t.unread||0),0)+Object.values(S.gc||{}).filter(g=>g.members.includes('me')&&!g.mute).reduce((a,g)=>a+(g.unread||0),0);
  const live=actsLive().filter(a=>actStatus(a)==='live').length;
- const t=(k,ic,l,dot,cls='')=>`<button class="tab ${cls} ${S.tab===k?'on':''}" data-act="tab" data-arg="${k}" aria-label="${l}${dot?' · '+dot+' ใหม่':''}" ${S.tab===k?'aria-current="page"':''}><span class="tp">${I(ic)}</span>${dot?`<span class="dot">${dot}</span>`:''}</button>`;
+ const t=(k,ic,l,dot,cls='')=>`<button class="tab ${cls} ${S.tab===k?'on':''}" data-act="tab" data-arg="${k}" aria-label="${l}${dot?' · '+dot+' ใหม่':''}" ${S.tab===k?'aria-current="page"':''}><span class="tp">${I(ic)}</span>${dot?`<span class="dot ${dot>99?'wide':''}">${badgeN(dot)}</span>`:''}</button>`;
  return `<nav class="tabbar pill" aria-label="เมนูหลัก">${t('home','home','หน้าแรก')}${t('bubble','bub','บับเบิล',0,live?'livedot':'')}<button class="tab tplus" data-act="compose" aria-label="สร้างโพสต์${S.draft?' · มีฉบับร่างรออยู่':''}"><span>${I('plus')}${S.draft?'<i class="ddot"></i>':''}</span></button>${t('chat','send','แชท',dm)}${t('me','user','ฉัน')}</nav>`}
 
 {Object.assign(A,{
+ bigNums(){S.bigNums=!S.bigNums;save();log('test_big_numbers',{on:S.bigNums});toast(S.bigNums?'เปิดจำลองตัวเลขสูงแล้ว':'ปิดจำลองตัวเลขสูงแล้ว');render()},
  dtDur(m){CA.endMode='dur';CA.dur=+m;log('activity_duration',{min:+m});paintDT(false)},
  dtCustom(){CA.endMode='custom';const e=CA.st+CA.dur;CA.eday=CA.day+Math.floor(e/1440);CA.et=Math.min(23*60+30,Math.round((e%1440)/30)*30);if(CA.eday===CA.day&&CA.et<=CA.st){CA.eday=CA.day+1}log('activity_duration',{custom:true});paintDT(false);
   requestAnimationFrame(()=>{const r=$('#erow'),on=r&&$('.on',r);if(on)r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.clientWidth/2;const s=$('#esrow'),o2=s&&$('.on',s);if(o2)s.scrollLeft=o2.offsetLeft-s.clientWidth/2+o2.clientWidth/2})},
@@ -4525,7 +4536,7 @@ function fitTposts(){fitClamp();$$('.tpost').forEach(t=>{const p=t.querySelector
 Object.assign(A,{readMore(id,b){if(postById(id)&&!(b&&b.closest&&b.closest('.pd-media'))){log('text_read_more',{pid:id,to:'post'});openStack(id,0);return}let it=postById(id);if(!it)S.posts.some(p=>(it=p.replies.find(r=>r.id===id)));if(!it)return;const a=userAv(it.by);log('text_read_more',{pid:id,len:(it.text||'').length});
  sheet(`<div class="rdm"><div class="who">${avHTML(a)}<span>${a.n}</span></div><p>${esc(it.text)}</p></div>`)}});
 
-rollYear();
+/* year roll-over removed (Dec 4): ชั้นปี never changes by itself */
 /* seed: age a few older posts (and their comments) so hours / เมื่อวาน / days / dates show up */
 if(!S.seedAges&&S.posts.length>8){const old=S.posts.filter(p=>p.by!=='me').sort((x,y)=>x.at-y.at).slice(0,5),H=36e5,ages=[40*24*H,9*24*H,4*24*H,2*24*H,26*H];
  const shift=(r,d)=>{r.at-=d;(r.replies||[]).forEach(c=>shift(c,d))};
